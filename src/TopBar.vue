@@ -4,7 +4,7 @@ import ToggleSwitch from "./ToggleSwitch.vue";
 
 defineProps<{
   /** The page it's on, marked current in the navigation. */
-  page: "compare" | "libraries";
+  page: "compare" | "libraries" | "examples";
   /** On phones the theme switch is in the page's settings instead (see Shell.vue). */
   themeInSettings?: boolean;
 }>();
@@ -12,6 +12,7 @@ defineProps<{
 const PAGES = [
   { id: "compare", href: import.meta.env.BASE_URL },
   { id: "libraries", href: `${import.meta.env.BASE_URL}libraries/` },
+  { id: "examples", href: `${import.meta.env.BASE_URL}examples/` },
 ] as const;
 </script>
 

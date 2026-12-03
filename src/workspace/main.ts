@@ -1,0 +1,18 @@
+import "../tokens.css";
+import { createApp } from "vue";
+import { createWebHistory, type Router } from "vue-router";
+import { handleHotUpdate, resolver } from "vue-router/auto-resolver";
+import { DataLoaderPlugin, experimental_createRouter } from "vue-router/experimental";
+import App from "./App.vue";
+
+// The experimental router: routes come from the file-based resolver (src/workspace/pages, with the
+// param parsers in src/workspace/params), so `/examples/<kind>/<lib>/` only matches real libraries.
+const router = experimental_createRouter({ history: createWebHistory(import.meta.env.BASE_URL), resolver });
+if (import.meta.hot) handleHotUpdate(router);
+
+const app = createApp(App);
+// The data loaders (see the library page) run on the experimental router too, but their options are
+// still typed for the classic one.
+app.use(DataLoaderPlugin, { router: router as unknown as Router });
+app.use(router);
+app.mount("#app");

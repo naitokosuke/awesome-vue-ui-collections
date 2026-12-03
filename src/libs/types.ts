@@ -1,4 +1,4 @@
-import type { DeepReadonly } from "vue";
+import type { Component, DeepReadonly } from "vue";
 
 export const DEMOS = ["button", "input", "select", "switch", "dialog"] as const;
 export type DemoKey = (typeof DEMOS)[number];
@@ -66,6 +66,11 @@ export interface MountContext {
   controls: DeepReadonly<LibraryControls>;
   /** Shows an error the library's app ran into after mounting (in a render, watcher or handler) in its column header. */
   reportError: (error: unknown) => void;
+  /**
+   * Mounted in place of the library's Demos.vue when given: the workspace page mounts its workspace,
+   * built from the library's kit (src/workspace/kit.ts), with the library's own plugins and workarounds.
+   */
+  root?: Component;
 }
 
 /** The library's own component behind one demo row, as its docs name it. */
