@@ -5,33 +5,12 @@ import {
   getCurrentScope,
   onBeforeUnmount,
   onMounted,
-  reactive,
-  readonly,
   shallowReactive,
-  toRefs,
   watch,
 } from "vue";
 import { libraries } from "./libs";
-import {
-  DARK_COLORS,
-  DEMOS,
-  type DemoKey,
-  type Kind,
-  type Library,
-  type LibraryModule,
-  type MountContext,
-} from "./libs/types";
-import { controls } from "./store";
-
-/** The shell's controls as every library reads them: live, read-only, and the color as shown in the current mode. */
-const libraryControls: MountContext["controls"] = readonly(
-  reactive({
-    ...toRefs(controls),
-    color: computed(() =>
-      controls.color && controls.isDark ? (DARK_COLORS[controls.color] ?? controls.color) : controls.color,
-    ),
-  }),
-);
+import { DEMOS, type DemoKey, type Kind, type Library, type LibraryModule, type MountContext } from "./libs/types";
+import { libraryControls } from "./store";
 
 /** Where one library is in its lifecycle. */
 type LibraryState =

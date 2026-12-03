@@ -1,0 +1,338 @@
+/*
+ * The workspace kits' shared look for the headless libraries (src/libs/<id>/kit/), built on the
+ * tokens of headless-theme.css, so every headless workspace looks alike and only the primitives
+ * differ. Kits put these `hk-*` classes on the library's parts; state selectors list each
+ * library's way of marking it (data-state, aria-*, data-*) side by side.
+ */
+:where(
+  [data-lib="vize-ui"],
+  [data-lib="reka-ui"],
+  [data-lib="vuetify0"],
+  [data-lib="akaza-ui"],
+  [data-lib="ui-sdk"],
+  [data-lib="ark-ui"]
+) {
+  /* Tag tones: one lightness pair per mode, hue and chroma per tone. */
+  --hl-tone-bg-l: 94%;
+  --hl-tone-fg-l: 42%;
+  --hl-tone-chroma: 0.1;
+  --hl-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
+  --hl-popup-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+
+  & .hk-root {
+    color: var(--hl-fg);
+    font:
+      14px / 1.4 system-ui,
+      sans-serif;
+  }
+
+  /* Portalled parts live in the overlay host, outside .hk-root, so they set their own font. */
+  & .hk-popup {
+    box-sizing: border-box;
+    border: 1px solid var(--hl-border);
+    border-radius: 6px;
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    font:
+      14px / 1.4 system-ui,
+      sans-serif;
+    box-shadow: var(--hl-popup-shadow);
+  }
+
+  & .hk-control {
+    box-sizing: border-box;
+    min-block-size: 32px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--hl-border);
+    border-radius: var(--hl-radius);
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    font: inherit;
+  }
+
+  & :is(.hk-control, .hk-checkbox, .hk-tab, .hk-icon-button):focus-visible {
+    outline: 2px solid var(--hl-focus);
+    outline-offset: 1px;
+  }
+
+  & :is(.hk-control, .hk-button):is(:disabled, [data-disabled]:not([data-disabled="false"])) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  & .hk-field {
+    inline-size: 100%;
+  }
+
+  & .hk-textarea {
+    display: block;
+    min-block-size: 5rem;
+    padding-block: 6px;
+    resize: vertical;
+  }
+
+  & .hk-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:not(:disabled):hover {
+      background: var(--hl-hover);
+    }
+
+    &[data-variant="primary"] {
+      border-color: var(--hl-accent);
+      background: var(--hl-accent);
+      color: var(--hl-accent-fg);
+
+      &:not(:disabled):hover {
+        background: var(--hl-accent);
+        opacity: 0.85;
+      }
+    }
+
+    &:is([data-variant="ghost"], [data-variant="danger"]) {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    &[data-variant="danger"] {
+      color: var(--hl-danger);
+    }
+  }
+
+  /* A select's trigger (or a date field's wrapper): the value, then a chevron. */
+  & .hk-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    inline-size: 100%;
+    text-align: start;
+    cursor: pointer;
+
+    &[data-placeholder] {
+      color: var(--hl-muted);
+    }
+  }
+
+  & .hk-chevron {
+    color: var(--hl-muted);
+  }
+
+  & .hk-listbox {
+    z-index: 1100;
+    min-inline-size: 8rem;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+  }
+
+  & .hk-option {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+
+    &:is([data-highlighted]:not([data-highlighted="false"]), :hover, :focus-visible) {
+      background: var(--hl-hover);
+    }
+
+    &:is([data-state="checked"], [aria-selected="true"], [data-selected]:not([data-selected="false"])) {
+      font-weight: 600;
+    }
+  }
+
+  & .hk-checkbox {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 16px;
+    block-size: 16px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--hl-muted);
+    border-radius: 3px;
+    background: var(--hl-bg);
+    color: var(--hl-accent-fg);
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:is([data-state="checked"], [aria-checked="true"], [data-checked]:not([data-checked="false"])) {
+      border-color: var(--hl-accent);
+      background: var(--hl-accent);
+    }
+  }
+
+  & .hk-tag {
+    --hk-hue: 0;
+    --hk-chroma: var(--hl-tone-chroma);
+
+    display: inline-flex;
+    align-items: center;
+    max-inline-size: 100%;
+    padding: 1px 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: oklch(var(--hl-tone-bg-l) calc(var(--hk-chroma) * 0.35) var(--hk-hue));
+    color: oklch(var(--hl-tone-fg-l) var(--hk-chroma) var(--hk-hue));
+    font-size: 12px;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-tone="gray"] {
+      --hk-chroma: 0;
+    }
+
+    &[data-tone="blue"] {
+      --hk-hue: 250;
+    }
+
+    &[data-tone="green"] {
+      --hk-hue: 150;
+    }
+
+    &[data-tone="orange"] {
+      --hk-hue: 60;
+    }
+
+    &[data-tone="red"] {
+      --hk-hue: 25;
+    }
+  }
+
+  & .hk-tablist {
+    display: flex;
+    gap: 4px;
+    border-block-end: 1px solid var(--hl-border);
+  }
+
+  & .hk-tab {
+    margin: 0 0 -1px;
+    padding: 6px 10px;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    background: none;
+    color: var(--hl-muted);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--hl-fg);
+    }
+
+    &:is([data-state="active"], [aria-selected="true"], [data-selected]:not([data-selected="false"])) {
+      border-block-end-color: var(--hl-accent);
+      color: var(--hl-fg);
+      font-weight: 600;
+    }
+  }
+
+  & .hk-card {
+    padding: 10px 12px;
+    border: 1px solid var(--hl-border);
+    border-radius: 6px;
+    background: var(--hl-bg);
+    box-shadow: var(--hl-shadow);
+  }
+
+  & .hk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  & .hk-dialog {
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    inline-size: min(560px, calc(100vw - 32px));
+    max-block-size: calc(100dvh - 32px);
+    margin: 0;
+    padding: 20px;
+    overflow: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  & .hk-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  & .hk-dialog-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  & .hk-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  & .hk-icon-button {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hl-radius);
+    background: none;
+    color: var(--hl-muted);
+    font: inherit;
+    font-size: 18px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--hl-hover);
+      color: var(--hl-fg);
+    }
+  }
+
+  & .hk-progress {
+    position: relative;
+    block-size: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--hl-off);
+  }
+
+  & .hk-progress-bar {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--hl-accent);
+    transition: inline-size 0.2s;
+  }
+}
+
+:where(
+  [data-lib="vize-ui"],
+  [data-lib="reka-ui"],
+  [data-lib="vuetify0"],
+  [data-lib="akaza-ui"],
+  [data-lib="ui-sdk"],
+  [data-lib="ark-ui"]
+)[data-theme="dark"] {
+  --hl-tone-bg-l: 30%;
+  --hl-tone-fg-l: 84%;
+  --hl-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --hl-popup-shadow: 0 4px 16px rgb(0 0 0 / 0.5);
+}

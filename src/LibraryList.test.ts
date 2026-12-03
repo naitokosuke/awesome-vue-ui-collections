@@ -62,3 +62,15 @@ test("marks itself current in the top bar's navigation", () => {
   const host = mount();
   expect(host.querySelector("nav [aria-current=page]")!.textContent!.trim()).toBe("libraries");
 });
+
+test("links each library with demos to its example workspace", () => {
+  const host = mount();
+  const libs = groups.flatMap((group) => group.columns);
+  const rows = [...host.querySelectorAll("tbody tr")];
+  for (const [i, lib] of libs.entries()) {
+    const hrefs = [...rows[i]!.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    const example = `/examples/${lib.kind}/${lib.id}/`;
+    if (lib.load) expect(hrefs, lib.id).toContain(example);
+    else expect(hrefs, lib.id).not.toContain(example);
+  }
+});

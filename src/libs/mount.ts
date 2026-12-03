@@ -20,7 +20,7 @@ let appCount = 0;
  * mounting fails: an error while mounting is thrown from here, after anything already rendered.
  */
 export function mountLibrary(context: MountContext, Demos: Component, install: (app: App) => void = () => {}) {
-  const app = createApp(Demos);
+  const app = createApp(context.root ?? Demos);
   // Every app's useId() would otherwise start at `v-0`, so ids (label `for`, aria-*) collide across apps.
   app.config.idPrefix = `app${appCount++}`;
   app.provide(contextKey, context);

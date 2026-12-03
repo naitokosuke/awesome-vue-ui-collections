@@ -1,0 +1,56 @@
+import { type EffectScope, effectScope } from "vue";
+import { libraries } from "../libs";
+import { DEMOS, type DemoKey, type Library, type LibraryModule } from "../libs/types";
+import { libraryControls } from "../store";
+import type { Kit } from "./kit";
+import { workspaceRoot } from "./useKit";
+
+const kits = import.meta.glob<Kit>("../libs/*/kit/index.ts", { import: "default" });
+
+export interface WorkspaceLibrary extends Library {
+  load: () => Promise<LibraryModule>;
+  loadKit: () => Promise<Kit>;
+}
+
+/**
+ * Every library with a kit (src/libs/<id>/kit/index.ts). Every library with demos must have one;
+ * Workspace.test.ts checks that.
+ */
+export const workspaceLibraries: WorkspaceLibrary[] = libraries.flatMap((lib) => {
+  const loadKit: (() => Promise<Kit>) | undefined = kits[`../libs/${lib.id}/kit/index.ts`];
+  return lib.load && loadKit !== undefined ? [{ ...lib, load: lib.load, loadKit }] : [];
+});
+
+/**
+ * Mounts `lib`'s workspace into `scope` (an element carrying its `data-lib`), through the library's
+ * own adapter, so its plugins, theme and workarounds are the ones the compare page uses. Stop the
+ * returned effect scope to unmount it; a failed mount is undone before it throws.
+ */
+export async function mountWorkspace(
+  lib: WorkspaceLibrary,
+  scope: HTMLElement,
+  reportError: (error: unknown) => void,
+): Promise<EffectScope> {
+  const [mod, kit] = await Promise.all([lib.load(), lib.loadKit()]);
+  const effects = effectScope(true);
+  try {
+    effects.run(() =>
+      mod.mount({
+        // Its demo cells and overlay host are all the one scope element.
+        cells: Object.fromEntries(DEMOS.map((demo) => [demo, scope])) as Record<DemoKey, HTMLElement>,
+        overlay: scope,
+        controls: libraryControls,
+        reportError,
+        root: workspaceRoot(kit, lib.name),
+      }),
+    );
+  } catch (error) {
+    effects.stop();
+    throw error;
+  }
+  return effects;
+}
+
+/** Where a library's example is: `/examples/<kind>/<id>/`. */
+export const examplePath = (lib: Pick<Library, "kind" | "id">) =>
+  `${import.meta.env.BASE_URL}examples/${lib.kind}/${lib.id}/`;

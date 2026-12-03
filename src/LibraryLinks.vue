@@ -1,15 +1,27 @@
 <script setup lang="ts">
 import IconBookOpen from "~icons/lucide/book-open";
 import IconGithub from "~icons/lucide/github";
+import IconLayoutDashboard from "~icons/lucide/layout-dashboard";
 import IconPackage from "~icons/lucide/package";
 import type { Column } from "./board";
 
-defineProps<{ lib: Pick<Column, "name" | "docs" | "package" | "github"> }>();
+defineProps<{ lib: Pick<Column, "id" | "kind" | "name" | "docs" | "package" | "github" | "load"> }>();
+
+const base = import.meta.env.BASE_URL;
 </script>
 
 <template>
-  <!-- Links leave the page: the icons say where to, the tooltip says it opens a new tab. -->
+  <!-- External links leave the page: the icons say where to, the tooltip says it opens a new tab. -->
   <span class="links">
+    <!-- The library's workspace example (src/workspace), for libraries with an app of their own. -->
+    <a
+      v-if="lib.load"
+      :href="`${base}examples/${lib.kind}/${lib.id}/`"
+      :title="`${lib.name} example workspace`"
+      :aria-label="`${lib.name} example workspace`"
+    >
+      <IconLayoutDashboard aria-hidden="true" />
+    </a>
     <a
       :href="lib.docs"
       rel="noopener noreferrer"

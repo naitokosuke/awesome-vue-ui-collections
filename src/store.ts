@@ -1,5 +1,5 @@
-import { reactive, watch } from "vue";
-import { COLORS, type Controls, DEMOS, type DemoKey, KINDS, SIZES } from "./libs/types";
+import { computed, reactive, readonly, toRefs, watch } from "vue";
+import { COLORS, type Controls, DARK_COLORS, DEMOS, type DemoKey, KINDS, type MountContext, SIZES } from "./libs/types";
 
 const STORAGE_KEY = "awesome-vue-ui-collections:controls";
 
@@ -66,3 +66,13 @@ export function parseControls(saved: unknown): Partial<Controls> {
 function oneOf<T>(values: readonly T[], value: unknown): value is T {
   return values.includes(value as T);
 }
+
+/** The shell's controls as every library reads them: live, read-only, and the color as shown in the current mode. */
+export const libraryControls: MountContext["controls"] = readonly(
+  reactive({
+    ...toRefs(controls),
+    color: computed(() =>
+      controls.color && controls.isDark ? (DARK_COLORS[controls.color] ?? controls.color) : controls.color,
+    ),
+  }),
+);

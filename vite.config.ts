@@ -3,8 +3,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import ui from "@nuxt/ui/vite";
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 import Icons from "unplugin-icons/vite";
+import VueRouter from "vue-router/vite";
 import { lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
+import { exampleRoutes } from "./build/example-routes.ts";
 import { installedVersions } from "./build/installed-versions.ts";
 import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
@@ -21,6 +23,9 @@ const metas: LibraryMeta[] = await Promise.all(
 
 /** Components a library's CLI copied in (shadcn-vue, Inspira UI, …), kept as upstream wrote them. */
 const vendored = "src/libs/*/ui/**";
+
+/** Route types Vue Router generates from src/workspace/pages. */
+const generated = "src/workspace/typed-router.d.ts";
 
 /** Shared by Oxfmt (TS/JSON/CSS…) and Vize (`.vue`), so both write the same style. */
 const style = {
@@ -51,12 +56,12 @@ export default defineConfig({
         "script/define-props-destructuring": "off",
       },
     },
-    ignorePatterns: ["dist/**", vendored],
+    ignorePatterns: ["dist/**", vendored, generated],
   },
   fmt: {
     ...style,
     vue: style,
-    ignorePatterns: ["dist/**", "pnpm-lock.yaml", vendored],
+    ignorePatterns: ["dist/**", "pnpm-lock.yaml", vendored, generated],
   },
   run: {
     tasks: {
@@ -64,6 +69,16 @@ export default defineConfig({
     },
   },
   plugins: lazyPlugins(() => [
+    // File-based routes for the examples page (src/workspace/pages), with the experimental resolver and
+    // param parsers (src/workspace/params), so `/examples/<kind>/<lib>/` only matches real libraries.
+    VueRouter({
+      routesFolder: "src/workspace/pages",
+      dts: "src/workspace/typed-router.d.ts",
+      caseSensitive: true,
+      trailingSlash: "always",
+      experimental: { paramParsers: { dir: "src/workspace/params" } },
+    }),
+    exampleRoutes(metas.filter((meta) => !meta.withoutDemos).map((meta) => `${meta.kind}/${meta.id}`)),
     // Iconify icons as Vue components (`~icons/<set>/<name>`), inlined at build time.
     Icons({ compiler: "vue3" }),
     // Nuxt UI (Tailwind CSS v4 + auto-imported `U*` components). Its CSS is scoped like any other library.
@@ -103,7 +118,7 @@ export default defineConfig({
   optimizeDeps: {
     // Adapters are lazy-loaded; scan them up front so the dev server doesn't
     // re-optimize mid-load and end up with two copies of Vue.
-    entries: ["index.html", "src/libs/*/index.ts"],
+    entries: ["index.html", "examples/index.html", "src/libs/*/index.ts", "src/libs/*/kit/index.ts"],
     // The browser test's import, which the entries above don't reach. On a cold cache (CI), its late discovery
     // re-optimized while the libraries were loading, so they got a second copy of Vue and never unmounted.
     include: ["vite-plus/test/browser"],
@@ -113,10 +128,13 @@ export default defineConfig({
   css: {
     transformer: "lightningcss",
   },
-  // Two pages: the comparison (index.html) and the list of libraries (libraries/index.html).
+  // Three pages: the comparison (index.html), the list of libraries (libraries/index.html) and the
+  // examples, the workspace built from each library's kit (examples/index.html).
   build: {
     rolldownOptions: {
-      input: ["index.html", "libraries/index.html"].map((page) => fileURLToPath(new URL(page, import.meta.url))),
+      input: ["index.html", "libraries/index.html", "examples/index.html"].map((page) =>
+        fileURLToPath(new URL(page, import.meta.url)),
+      ),
     },
   },
   test: {
@@ -126,7 +144,12 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["{build,src}/**/*.test.ts"],
-          exclude: ["src/Shell.test.ts", "src/LibraryList.test.ts", "build/production-css.test.ts"],
+          exclude: [
+            "src/Shell.test.ts",
+            "src/LibraryList.test.ts",
+            "src/workspace/Workspace.test.ts",
+            "build/production-css.test.ts",
+          ],
           // Without a backing file, Node's localStorage only warns; store.ts copes with none at all.
           execArgv: ["--no-experimental-webstorage"],
         },
@@ -144,7 +167,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "browser",
-          include: ["src/Shell.test.ts", "src/LibraryList.test.ts"],
+          include: ["src/Shell.test.ts", "src/LibraryList.test.ts", "src/workspace/Workspace.test.ts"],
           // In a real browser: what's tested is how every library's CSS and DOM side effects play out on one page.
           browser: {
             enabled: true,
@@ -191,6 +214,8 @@ export default defineConfig({
         "src/libs/vuetify0/Demos.vue",
         "src/libs/akaza-ui/Demos.vue",
         "src/libs/ui-sdk/Demos.vue",
+        // Workspace kits (src/workspace/kit.ts) style their teleported popups the same way.
+        "src/libs/*/kit/**",
       ],
       linter: { rules: { "vue/require-scoped-style": "off" } },
     },
