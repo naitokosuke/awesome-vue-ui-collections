@@ -16,6 +16,25 @@ Column headers show npm stats (version, release age, weekly downloads) fetched a
 A second page, `/libraries/`, lists every library by kind with those stats and links to its docs, npm and GitHub, without loading any of them
 A library's name there links to its column on the comparison (`/?lib=<id>` opens its tab and scrolls to it)
 
+## Examples
+
+`/examples/<kind>/<id>/` (e.g. `/examples/styled/vuetify/`) shows one library building the same Notion-like task workspace: a task database with table, board, list and calendar views, quick add, search, a status filter, progress, and a dialog to edit a task
+The tasks are shared by every example (and kept in the browser), so switching libraries compares like for like
+`/examples/` lists them all, and each library's links (on the compare and libraries pages) include its example
+
+The workspace (`src/workspace/Workspace.vue` and `src/workspace/views/`) is written once against a kit interface, `src/workspace/kit.ts`
+Each library implements that interface in `src/libs/<id>/kit/` with its own components, one per primitive
+
+- `Root` wraps the workspace in the library's theme or config provider
+- `Button`, `TextInput`, `Textarea`, `Select`, `Checkbox`, `DateInput` are the controls, named by their `ariaLabel`
+- `Tag`, `Tabs`, `Card`, `Dialog`, `Progress` are the rest of the page
+
+The example is mounted through the library's own adapter (`mount()` with a `root`), so its plugins, theme and workarounds are the compare page's
+`src/workspace/Workspace.test.ts` drives every kit through the same steps in a browser (add, check off, switch views, edit in the dialog), and fails for a library with demos but no kit
+
+The page is one app routed by [Vue Router](https://router.vuejs.org/) 5 with its experimental features: file-based routes from `src/workspace/pages`, the experimental resolver (`experimental_createRouter`), param parsers (`src/workspace/params`) that only match a real kind and library, and a data loader that loads the library before its page shows
+The site is static, so the build copies `examples/index.html` to every route's path (`build/example-routes.ts`)
+
 ## How libraries share one page
 
 Each library is mounted as its own Vue app, so its plugins and global config stay inside it
@@ -72,6 +91,8 @@ Create `src/libs/<id>/` with three files
 - `meta.ts` holds the library's static info (name, package, kind, column order, the CSS files to scope, dark-mode attributes)
 - `index.ts` exports `mount(context)`, which creates the library's app with `mountLibrary()` and pushes the shared primary color into it
 - `Demos.vue` renders `<DemoCells>` with one slot per demo row, using `<NotProvided>` for a row the library has no component for
+
+Then add its example kit in `src/libs/<id>/kit/` (see Examples above), with `src/libs/vuetify/kit/` as a reference
 
 Anything `mount()` changes outside its app goes through `workaround()` (`src/libs/mount.ts`): why it's needed, what it relies on in the library (checked first, so an upgrade that breaks it shows as an error in the column), and how to undo it
 Then run `vp test run`, which fails if the library's CSS or DOM side effects leak, or if a demo is taller than `ROW_HEIGHTS` in `src/Shell.vue` allows
