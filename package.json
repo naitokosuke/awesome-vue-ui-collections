@@ -42,7 +42,9 @@
     "vuetify": "^4.3.3"
   },
   "devDependencies": {
+    "@iconify-json/logos": "^1.2.21",
     "@iconify-json/lucide": "^1.2.154",
+    "@iconify-json/simple-icons": "^1.2.105",
     "@types/node": "^26.6.6",
     "@vitest/browser-playwright": "5.1.0",
     "@vizejs/vite-plugin": "0.763.0",
