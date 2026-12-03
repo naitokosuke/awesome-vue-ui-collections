@@ -6,7 +6,6 @@ minimumReleaseAgeExclude:
 allowBuilds:
   esbuild: true
   vue-demi: false
-  core-js: false
   better-sqlite3: false
   sharp: false
   workerd: true
