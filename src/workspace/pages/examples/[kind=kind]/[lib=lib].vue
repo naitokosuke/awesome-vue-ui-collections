@@ -23,7 +23,8 @@ const { data: lib } = useExample();
 
 const scopeEl = useTemplateRef<HTMLElement>("scope");
 const error = ref<string | null>(null);
-let scope: EffectScope | null = null;
+/** The library's app, as an effect scope (not named `scope`: that is the template ref's key). */
+let effects: EffectScope | null = null;
 let unmounted = false;
 
 function report(cause: unknown) {
@@ -34,8 +35,8 @@ function report(cause: unknown) {
 onMounted(async () => {
   document.title = `${lib.value.name} · Examples · awesome-vue-ui-collections`;
   try {
-    scope = await mountWorkspace(lib.value, scopeEl.value!, report);
-    if (unmounted) scope.stop();
+    effects = await mountWorkspace(lib.value, scopeEl.value!, report);
+    if (unmounted) effects.stop();
   } catch (cause) {
     report(cause);
   }
@@ -43,7 +44,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   unmounted = true;
-  scope?.stop();
+  effects?.stop();
 });
 </script>
 
