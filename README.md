@@ -8,7 +8,7 @@ The libraries are grouped into four tabs
 - Styled libraries ship a complete visual design as a package (Vuetify, Element Plus, Naive UI, Quasar, …)
 - Copy-paste libraries are styled components a CLI copies into your project (shadcn-vue, Inspira UI, AI Elements Vue)
 - Headless libraries are unstyled, accessible primitives (Reka UI, Vuetify0, Vize UI, Akaza UI, UI SDK, Hamur)
-- Fancy libraries are animated, effect-first components (Vue Bits)
+- Fancy libraries are animated, effect-first components (Vue Bits, nxui)
 
 The page can switch dark mode (the OS's setting until one is picked), size, primary color, the button label and each row's disabled state
 Columns can be reordered per tab, by dragging a column's grip or with its arrow keys, and the order is kept

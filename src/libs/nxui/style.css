@@ -1,0 +1,40 @@
+/*
+ * The components use Tailwind v4 utilities, the class-based `dark:` variant, and two animations
+ * from nxui's own stylesheet (app/assets/css/main.css), which ShimmerButton needs.
+ * `source(none)` + `@source` so only this adapter is scanned.
+ * Scoped under [data-lib="nxui"] by build/scope-library-css.ts.
+ */
+@import "tailwindcss" source(none);
+
+/* Only scan this adapter for utility classes. */
+@source "./";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
