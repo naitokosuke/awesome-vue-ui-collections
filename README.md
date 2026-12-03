@@ -1,6 +1,6 @@
 # awesome-vue-ui-collections
 
-A side-by-side comparison of Vue UI libraries on one page: <https://awesome-vue-ui-collections.naitokosuke.workers.dev/>
+A side-by-side comparison of Vue UI libraries on one page: <https://awesome-vue-ui-collections.void.app/>
 Every library renders the same five demos (button, input, select, switch, dialog) in its own column, so their look and behavior can be compared row by row
 
 The libraries are grouped into four tabs
