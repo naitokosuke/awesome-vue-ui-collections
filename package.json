@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@arco-design/web-vue": "^2.59.0",
+    "@ark-ui/vue": "^5.40.1",
     "@astryx-vue/core": "^0.7.20",
     "@astryx-vue/themes": "^0.7.20",
     "@inspira-ui/plugins": "^0.0.2",
