@@ -21,6 +21,7 @@
     "@vueuse/core": "^15.0.0",
     "ai": "^7.0.173",
     "akaza-ui": "0.0.10-alpha",
+    "ant-design-vue": "^4.2.6",
     "bootstrap": "^5.3.9",
     "bootstrap-vue-next": "^1.2.4",
     "class-variance-authority": "^0.7.1",
