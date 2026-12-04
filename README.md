@@ -18,9 +18,14 @@ A library's name there links to its column on the comparison (`/?lib=<id>` opens
 
 ## Examples
 
-`/examples/<kind>/<id>/` (e.g. `/examples/styled/vuetify/`) shows one library building the same Notion-like task workspace: a task database with table, board, list and calendar views, quick add, search, a status filter, progress, and a dialog to edit a task
-The tasks are shared by every example (and kept in the browser), so switching libraries compares like for like
-`/examples/` lists them all, and each library's links (on the compare and libraries pages) include its example
+Examples are small apps that every library builds from its own components, at `/examples/<example>/<id>/`
+`/examples/` lists the examples, `/examples/<example>/` lists the libraries building one, and each page links back up a level
+
+- `todos` (e.g. `/examples/todos/vuetify/`) is a Notion-like task workspace: a task database with table, board, list and calendar views, quick add, search, a status filter, progress, and a dialog to edit a task
+
+The tasks are shared by every library (and kept in the browser), so switching libraries compares like for like
+Each library's links (on the compare and libraries pages) include its todos example
+Examples are listed in `src/workspace/examples.ts`
 
 The workspace (`src/workspace/Workspace.vue` and `src/workspace/views/`) is written once against a kit interface, `src/workspace/kit.ts`
 Each library implements that interface in `src/libs/<id>/kit/` with its own components, one per primitive
@@ -32,7 +37,7 @@ Each library implements that interface in `src/libs/<id>/kit/` with its own comp
 The example is mounted through the library's own adapter (`mount()` with a `root`), so its plugins, theme and workarounds are the compare page's
 `src/workspace/Workspace.test.ts` drives every kit through the same steps in a browser (add, check off, switch views, edit in the dialog), and fails for a library with demos but no kit
 
-The page is one app routed by [Vue Router](https://router.vuejs.org/) 5 with its experimental features: file-based routes from `src/workspace/pages`, the experimental resolver (`experimental_createRouter`), param parsers (`src/workspace/params`) that only match a real kind and library, and a data loader that loads the library before its page shows
+The page is one app routed by [Vue Router](https://router.vuejs.org/) 5 with its experimental features: file-based routes from `src/workspace/pages`, the experimental resolver (`experimental_createRouter`), param parsers (`src/workspace/params`) that only match a real example and library, and a data loader that loads the library before its page shows
 The site is static, so the build copies `examples/index.html` to every route's path (`build/example-routes.ts`)
 
 ## How libraries share one page

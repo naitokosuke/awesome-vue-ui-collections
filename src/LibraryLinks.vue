@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
     <!-- The library's workspace example (src/workspace), for libraries with an app of their own. -->
     <a
       v-if="lib.load"
-      :href="`${base}examples/${lib.kind}/${lib.id}/`"
+      :href="`${base}examples/todos/${lib.id}/`"
       :title="`${lib.name} example workspace`"
       :aria-label="`${lib.name} example workspace`"
     >

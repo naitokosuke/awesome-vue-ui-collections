@@ -69,7 +69,7 @@ test("links each library with demos to its example workspace", () => {
   const rows = [...host.querySelectorAll("tbody tr")];
   for (const [i, lib] of libs.entries()) {
     const hrefs = [...rows[i]!.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    const example = `/examples/${lib.kind}/${lib.id}/`;
+    const example = `/examples/todos/${lib.id}/`;
     if (lib.load) expect(hrefs, lib.id).toContain(example);
     else expect(hrefs, lib.id).not.toContain(example);
   }
