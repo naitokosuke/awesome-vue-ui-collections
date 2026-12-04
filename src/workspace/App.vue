@@ -1,24 +1,41 @@
 <script setup lang="ts">
 import { computed, watchEffect } from "vue";
-import { RouterLink, RouterView, useRoute } from "vue-router";
+import { RouterLink, RouterView, useRoute, useRouter } from "vue-router";
 import IconArrowLeft from "~icons/lucide/arrow-left";
 import IconChevronRight from "~icons/lucide/chevron-right";
 import { controls } from "../store";
 import TopBar from "../TopBar.vue";
 import type { Example } from "./examples";
 import { examplePath, type WorkspaceLibrary } from "./kits";
+import { travelName, useTravel } from "./travel";
+import LibraryLogo from "../LibraryLogo.vue";
 
 const route = useRoute();
+const router = useRouter();
+
+/**
+ * The URL's route, resolved at once (the parsers are synchronous) for the first page, whose
+ * navigation waits on lazy components and loaders: the breadcrumb is complete from the first frame.
+ */
+const initial = router.resolve(location.pathname.slice(import.meta.env.BASE_URL.length - 1));
 
 /** Where the page is under `/examples/`, from the parsed params: Examples › Todos › Vuetify. */
 const crumbs = computed(() => {
-  const { example, lib } = route.params as { example?: Example; lib?: WorkspaceLibrary };
+  const { example, lib } = (route.matched.length > 0 ? route : initial).params as {
+    example?: Example;
+    lib?: WorkspaceLibrary;
+  };
   return [
     { label: "Examples", to: examplePath() },
-    ...(example ? [{ label: example.name, to: examplePath(example.id) }] : []),
-    ...(example && lib ? [{ label: lib.name, to: examplePath(example.id, lib) }] : []),
+    ...(example ? [{ label: example.name, to: examplePath(example.id), travel: travelName.example(example.id) }] : []),
+    ...(example && lib
+      ? [{ label: lib.name, to: examplePath(example.id, lib), travel: travelName.libName(lib.id), lib }]
+      : []),
   ];
 });
+
+// The example's name, and a library's logo and name, travel between its card and its crumb.
+useTravel(router);
 /** One level up, none on `/examples/` itself. */
 const parent = computed(() => crumbs.value.at(-2));
 
@@ -45,8 +62,19 @@ watchEffect(() => {
       <ol>
         <li v-for="(crumb, i) in crumbs" :key="crumb.to">
           <IconChevronRight v-if="i > 0" aria-hidden="true" class="separator" />
-          <span v-if="i === crumbs.length - 1" aria-current="page">{{ crumb.label }}</span>
-          <RouterLink v-else :to="crumb.to">{{ crumb.label }}</RouterLink>
+          <component
+            :is="i === crumbs.length - 1 ? 'span' : RouterLink"
+            v-bind="i === crumbs.length - 1 ? { 'aria-current': 'page' } : { to: crumb.to }"
+            class="crumb"
+          >
+            <LibraryLogo
+              v-if="crumb.lib"
+              :lib="crumb.lib"
+              class="crumb-logo"
+              :data-travel="travelName.libLogo(crumb.lib.id)"
+            />
+            <span class="crumb-label" :data-travel="crumb.travel">{{ crumb.label }}</span>
+          </component>
         </li>
       </ol>
     </nav>
@@ -97,13 +125,16 @@ watchEffect(() => {
     white-space: nowrap;
   }
 
-  & li > a,
-  & li > [aria-current] {
+  & .crumb {
+    display: flex;
+    align-items: center;
+    gap: var(--avc-space-2);
+    min-inline-size: 0;
     padding: var(--avc-space-1) var(--avc-space-2);
     border-radius: var(--avc-radius-sm);
   }
 
-  & li > a {
+  & a.crumb {
     color: var(--avc-color-text-muted);
     text-decoration: none;
 
@@ -119,11 +150,21 @@ watchEffect(() => {
   }
 
   & [aria-current] {
-    overflow: hidden;
     color: var(--avc-color-text);
     font-weight: var(--avc-weight-semibold);
-    text-overflow: ellipsis;
   }
+}
+
+.crumb-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crumb-logo {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0.1875rem;
+  border-radius: var(--avc-radius-sm);
 }
 
 .separator {
