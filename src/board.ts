@@ -4,14 +4,11 @@ import npm from "virtual:npm-stats";
 import { libraries } from "./libs";
 import { type DemoKey, type Kind, KINDS, type Library } from "./libs/types";
 
-export const KIND_LABELS: Record<Kind, { name: string; description: string }> = {
-  "styled": { name: "Styled", description: "Ships a complete visual design" },
-  "copy-paste": {
-    name: "Copy-paste",
-    description: "Styled components a CLI copies into your project — you own the code",
-  },
-  "fancy": { name: "Fancy", description: "Animated, effect-first components a CLI copies into your project" },
-  "headless": { name: "Headless", description: "Unstyled, accessible primitives — styling is up to you" },
+export const KIND_LABELS: Record<Kind, { name: string }> = {
+  "styled": { name: "Styled" },
+  "copy-paste": { name: "Copy-paste" },
+  "fancy": { name: "Fancy" },
+  "headless": { name: "Headless" },
 };
 
 export const DEMO_LABELS: Record<DemoKey, string> = {

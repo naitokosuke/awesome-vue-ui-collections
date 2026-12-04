@@ -27,5 +27,5 @@ const sections = computed(() =>
 </script>
 
 <template>
-  <IndexPage :title="example.name" lead="Pick a library to see it built from that library's components." :sections />
+  <IndexPage :title="example.name" :sections />
 </template>
