@@ -11,6 +11,18 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/main.ts"></script>
     <style>
+      /* Every page is as wide as the window less a scrollbar, whether it scrolls or not, so moving
+         between pages moves nothing sideways. In dark mode the page behind the app, that gutter
+         included, is dark too (--avc-color-bg, tokens.css). */
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      html:has(.shell.is-dark) {
+        color-scheme: dark;
+        background: oklch(14% 0 0);
+      }
+
       body {
         margin: 0;
       }

@@ -6,15 +6,32 @@ Every library renders the same five demos (button, input, select, switch, dialog
 The libraries are grouped into four tabs
 
 - Styled libraries ship a complete visual design as a package (Vuetify, Element Plus, Naive UI, Quasar, …)
-- Copy-paste libraries are styled components a CLI copies into your project (shadcn-vue, Volt, Inspira UI, AI Elements Vue)
+- Copy-paste libraries are styled components a CLI copies into your project (shadcn-vue, Volt, AI Elements Vue)
 - Headless libraries are unstyled, accessible primitives (Reka UI, Vuetify0, Vize UI, Akaza UI, UI SDK, Hamur)
-- Fancy libraries are animated, effect-first components (Vue Bits, nxui)
+- Fancy libraries are animated, effect-first components (Vue Bits, nxui, Inspira UI), copied in by a CLI too
 
 The page can switch dark mode (the OS's setting until one is picked), size, primary color, the button label and each row's disabled state
 Columns can be reordered per tab, by dragging a column's grip or with its arrow keys, and the order is kept
 Column headers show npm stats (version, release age, weekly downloads) fetched at build time
 A second page, `/libraries/`, lists every library by kind with those stats and links to its docs, npm and GitHub, without loading any of them
 A library's name there links to its column on the comparison (`/?lib=<id>` opens its tab and scrolls to it)
+
+## Code
+
+`/code/` compares the code it takes to build the same small UI with two libraries of one kind, side by side, part by part. The parts follow the kind's role (`KIND_PARTS`, `src/code/sources.ts`): styled, copy-paste and headless libraries build an app's UI, so they are compared on its parts (button, text input, select, dialog, …); fancy libraries bring a page to life, so they are compared on the effects they lead with (text animation, background, animation, and their effect buttons and cards)
+It is laid out like the compare page: the same kind tabs (the choice is shared), the part, then the two libraries, by default the kind's first two columns
+The view is kept in the address (`/code/?part=Dialog&libs=vuetify,element-plus`), and every library's links on the other pages open it (`/code/?libs=<id>`)
+
+- Each library's code is its usage file, `src/libs/<id>/usage/<Part>.vue`: the UI written the way that library's own docs would, with its own components and nothing of the kit
+- Under the code, the library's components it uses, each with its docs and its implementation on GitHub at the installed version (`src/libs/<id>/usage/refs.ts`)
+- The code can be edited: it is compiled in the browser (`vue/compiler-sfc`, TypeScript stripped by Sucrase) as it is typed, and what it renders is shown under it, with its line count beside the library's name
+- What it renders runs in an iframe of its own (`code/frame.html`, `src/code/frame.ts`), a window like an app's: the code is written as for a plain app, and what it teleports to `<body>`, fixes or opens in the top layer (popups, dialogs and their scrims) stays in that frame; the page's dark switch is the frame's `prefers-color-scheme`
+- Headless libraries ship no look, so their usage files style themselves from CSS variables (`--accent`, `--accent-text`, `--radius`, `--space`), which the headless tab's style controls set (`src/code/theme.ts`): both libraries restyle alike as they change
+- Setup shows how each library is installed in a Vite + Vue app, as its own docs say: the files in `src/libs/<id>/usage/setup/` (`install.sh`, then the files of that app it adds or changes), shown, not run or type-checked
+- Code is highlighted by [Shiki](https://shiki.style) with its WebAssembly engine
+- `src/code/usage.test.ts` checks every library with a kit has usage files for the parts it provides and a setup with nothing of this site, that each usage compiles, that it imports only what the page can load (`build/usage-modules.ts` lists the packages they import), and that its refs list every part's components as the code names them
+
+Every page shares the top bar, the page edges and the tab row (`src/chrome.css`), so moving between them moves nothing
 
 ## Examples
 

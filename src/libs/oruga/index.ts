@@ -1,3 +1,4 @@
+import "@mdi/font/css/materialdesignicons.css";
 import "@oruga-ui/theme-oruga/style.css";
 import "./dark.css";
 import { createOruga } from "@oruga-ui/oruga-next";

@@ -32,6 +32,8 @@ export async function mountExample(
   example: Example,
   scope: HTMLElement,
   reportError: (error: unknown) => void,
+  /** It has the document to itself (see MountContext.standalone). */
+  standalone = false,
 ): Promise<EffectScope> {
   const [mod, kit, app] = await Promise.all([lib.load(), lib.loadKit(), example.load()]);
   const effects = effectScope(true);
@@ -44,6 +46,7 @@ export async function mountExample(
         controls: libraryControls,
         reportError,
         root: exampleRoot(kit, app, lib.name),
+        standalone,
       }),
     );
   } catch (error) {

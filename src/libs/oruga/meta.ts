@@ -15,7 +15,8 @@ export const meta: LibraryMeta = {
     switch: { name: "OSwitch", docs: "https://oruga-ui.com/components/Switch.html" },
     dialog: { name: "ODialog", docs: "https://oruga-ui.com/components/Dialog.html" },
   },
-  cssMatch: ["/node_modules/@oruga-ui/"],
+  // Oruga's default icon pack (mdi) is the Material Design Icons font
+  cssMatch: ["/node_modules/@oruga-ui/", "/node_modules/@mdi/font/"],
   // theme-oruga has no dark mode; ./dark.css remaps its tokens on this attribute
   darkAttrs: { "data-theme": "dark" },
 };

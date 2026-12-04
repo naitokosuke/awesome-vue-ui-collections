@@ -4,7 +4,7 @@ import ToggleSwitch from "./ToggleSwitch.vue";
 
 defineProps<{
   /** The page it's on, marked current in the navigation. */
-  page: "compare" | "libraries" | "examples";
+  page: "compare" | "libraries" | "examples" | "code";
   /** On phones the theme switch is in the page's settings instead (see Shell.vue). */
   themeInSettings?: boolean;
 }>();
@@ -13,6 +13,7 @@ const PAGES = [
   { id: "compare", href: import.meta.env.BASE_URL },
   { id: "libraries", href: `${import.meta.env.BASE_URL}libraries/` },
   { id: "examples", href: `${import.meta.env.BASE_URL}examples/` },
+  { id: "code", href: `${import.meta.env.BASE_URL}code/` },
 ] as const;
 </script>
 
@@ -31,8 +32,12 @@ const PAGES = [
     <!-- The page's own controls, before the theme switch. -->
     <slot />
     <!-- Theme is a page setting, not part of what is compared, so it lives up here. -->
-    <ToggleSwitch v-model="controls.isDark" class="theme" :class="{ 'in-settings': themeInSettings }"
-    >dark</ToggleSwitch>
+    <ToggleSwitch
+      v-model="controls.isDark"
+      aria-label="dark"
+      class="theme"
+      :class="{ 'in-settings': themeInSettings }"
+    ><span aria-hidden="true" class="theme-label">dark</span></ToggleSwitch>
   </header>
 </template>
 
@@ -115,12 +120,15 @@ const PAGES = [
     padding-inline: var(--avc-space-4);
   }
 
-  .brand-name {
+  /* The pages and the theme switch need the whole width: no brand, the switch without its word. */
+  .brand,
+  .theme-label {
     display: none;
   }
 
   .nav {
     flex-shrink: 0;
+    gap: var(--avc-space-3);
   }
 
   .theme.in-settings {

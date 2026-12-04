@@ -8,6 +8,7 @@ import { lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 import { exampleRoutes } from "./build/example-routes.ts";
 import { installedVersions } from "./build/installed-versions.ts";
+import { usageModules } from "./build/usage-modules.ts";
 import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
@@ -99,6 +100,8 @@ export default defineConfig({
     // Tests don't hit the npm registry: every package's stats are missing, as if the fetch had failed.
     npmStats(process.env.VITEST ? [] : metas.flatMap((meta) => meta.package ?? [])),
     installedVersions(metas.flatMap((meta) => meta.package ?? [])),
+    // The packages the code page's usage files import, for compiling them in the browser.
+    usageModules(),
     {
       // The pages' view transition snapshots the first frame, which must have the app in it. Added
       // here because the build rewrites the entry's <script> and drops the attribute.
@@ -132,6 +135,8 @@ export default defineConfig({
     entries: [
       "index.html",
       "examples/index.html",
+      "code/index.html",
+      "code/frame.html",
       "src/libs/*/index.ts",
       "src/libs/*/kit/index.ts",
       "src/workspace/examples/*/index.vue",
@@ -149,8 +154,8 @@ export default defineConfig({
   // examples, the workspace built from each library's kit (examples/index.html).
   build: {
     rolldownOptions: {
-      input: ["index.html", "libraries/index.html", "examples/index.html"].map((page) =>
-        fileURLToPath(new URL(page, import.meta.url)),
+      input: ["index.html", "libraries/index.html", "examples/index.html", "code/index.html", "code/frame.html"].map(
+        (page) => fileURLToPath(new URL(page, import.meta.url)),
       ),
     },
   },

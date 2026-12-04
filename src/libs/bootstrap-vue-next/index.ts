@@ -5,6 +5,7 @@ import { createBootstrap } from "bootstrap-vue-next";
 import { mix, rgbChannels, shade, tint } from "../color";
 import { bindScopeVars, mountLibrary } from "../mount";
 import type { MountContext } from "../types";
+import { watchEffect } from "vue";
 import Demos from "./Demos.vue";
 
 /** The `--bvn-*` vars read by primary.css, with Bootstrap's own tint/shade amounts. */
@@ -34,6 +35,11 @@ function primaryVars(hex: string, dark: boolean) {
 
 export function mount(context: MountContext) {
   const { controls } = context;
+  // With a document to itself, the theme is set once for the page, as an app sets it on its root
+  // (on <body>: Bootstrap's scoped `[data-bs-theme]` rules match below <html>), modals included.
+  if (context.standalone) {
+    watchEffect(() => document.body.setAttribute("data-bs-theme", controls.isDark ? "dark" : "light"));
+  }
   bindScopeVars(context, () => (controls.color ? primaryVars(controls.color, controls.isDark) : null));
   mountLibrary(context, Demos, (app) => {
     app.use(

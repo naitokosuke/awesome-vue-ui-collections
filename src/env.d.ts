@@ -17,3 +17,9 @@ declare module "virtual:installed-versions" {
 }
 
 declare module "virtual:naive-ui-preflight.css";
+
+declare module "virtual:usage-modules" {
+  /** A loader for each package the libraries' usage files import, by name (see build/usage-modules.ts). */
+  const modules: Record<string, () => Promise<Record<string, unknown>>>;
+  export default modules;
+}

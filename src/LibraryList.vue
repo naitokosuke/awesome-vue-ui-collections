@@ -26,11 +26,11 @@ useLibraryTravel(
 </script>
 
 <template>
-  <div class="shell list" :class="{ 'is-dark': controls.isDark }">
+  <div class="shell" :class="{ 'is-dark': controls.isDark }">
     <TopBar page="libraries" />
 
-    <main class="page">
-      <h1 class="visually-hidden">Libraries</h1>
+    <main class="page avc-page">
+      <h1 class="avc-visually-hidden">Libraries</h1>
       <p class="muted">
         {{ total }} libraries ·
         {{ npmFetchedAt ? `npm data as of ${npmFetchedAt}` : "npm data unavailable" }}
@@ -81,19 +81,8 @@ useLibraryTravel(
 <style scoped>
 /* Uses the shell's --avc-* tokens (./tokens.css), like the compare page. */
 
-.list {
-  min-block-size: 100dvh;
-  background: var(--avc-color-bg);
-  color: var(--avc-color-text);
-  font-family: var(--avc-font-mono);
-  font-size: var(--avc-text-md);
-  line-height: var(--avc-leading-normal);
-  -webkit-font-smoothing: antialiased;
-}
-
 .page {
   max-inline-size: 64rem;
-  padding: var(--avc-space-4) var(--avc-space-6) var(--avc-space-6);
 }
 
 .muted {
@@ -104,15 +93,6 @@ useLibraryTravel(
 p {
   margin: 0;
   font-size: var(--avc-text-sm);
-}
-
-.visually-hidden {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 section {
@@ -162,7 +142,7 @@ thead th {
   }
 
   &:nth-child(5) {
-    inline-size: 6.5rem;
+    inline-size: 8rem;
   }
 }
 
@@ -217,10 +197,6 @@ thead .links-cell {
 /* Phones: each library on two lines, its name with its docs and GitHub links, then version ·
    release · downloads. */
 @media (width < 40rem) {
-  .page {
-    padding-inline: var(--avc-space-4);
-  }
-
   thead {
     position: absolute;
     inline-size: 1px;
@@ -229,15 +205,24 @@ thead .links-cell {
     clip-path: inset(50%);
   }
 
+  /* Two lines that don't share columns: the name and its links, a break, then the numbers. */
   tbody tr {
-    display: grid;
-    grid-template-areas: "name name name links"
-      "version released weekly weekly";
-    grid-template-columns: auto auto 1fr auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     column-gap: var(--avc-space-2);
     padding-block: var(--avc-space-2);
     border-block-end: 1px solid var(--avc-color-border);
+
+    &::after {
+      content: "";
+      flex-basis: 100%;
+      order: 1;
+    }
+
+    & > :is(.version, .released, .weekly) {
+      order: 2;
+    }
   }
 
   tbody th,
@@ -247,26 +232,22 @@ thead .links-cell {
     white-space: nowrap;
   }
 
+  /* A long name gives way to the links, cut short rather than pushing them off the screen. */
   .name {
-    grid-area: name;
-  }
-
-  .version {
-    grid-area: version;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .released {
-    grid-area: released;
-
     &::before {
       content: "· ";
     }
   }
 
   .weekly {
-    grid-area: weekly;
     color: var(--avc-color-text-muted);
-    text-align: start;
 
     &::before {
       content: "· ";
@@ -278,8 +259,6 @@ thead .links-cell {
   }
 
   .links-cell {
-    grid-area: links;
-
     & :deep(.npm) {
       display: none;
     }

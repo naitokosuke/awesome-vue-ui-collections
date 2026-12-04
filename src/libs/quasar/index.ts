@@ -1,6 +1,7 @@
 import "quasar/dist/quasar.css";
 import "@quasar/extras/material-icons/material-icons.css";
-import { Quasar } from "quasar";
+import { Dark, Quasar } from "quasar";
+import { watchEffect } from "vue";
 import { bindScopeVars, mountLibrary, workaround } from "../mount";
 import type { MountContext } from "../types";
 import Demos from "./Demos.vue";
@@ -50,6 +51,10 @@ export function mount(context: MountContext) {
       return () => observer.disconnect();
     },
   });
+
+  // With a document to itself, dark mode is Quasar's own, as in an app: its Dark plugin (`$q.dark`),
+  // which every component follows and which sets `body--dark`.
+  if (context.standalone) watchEffect(() => Dark.set(controls.isDark));
 
   // quasar.css reads `--q-primary` everywhere (bg/text-primary, toggle, focused field,
   // active item); its `:root` default is scoped onto these same elements.

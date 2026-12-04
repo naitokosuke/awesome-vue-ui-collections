@@ -17,22 +17,22 @@ const open = ref(false);
 <template>
   <DemoCells class="v0-demo" :class="`v0-size-${controls.size}`">
     <template #button="{ disabled }">
-      <Button.Root class="control button primary" :disabled>{{ controls.label }}</Button.Root>
+      <Button.Root class="v0-control v0-button v0-primary" :disabled>{{ controls.label }}</Button.Root>
     </template>
 
     <template #input="{ disabled }">
-      <Input.Root :id="`${id}-name`" v-model="name" class="field" :disabled>
-        <label class="label" :for="`${id}-name`">Name</label>
-        <Input.Control class="control input" placeholder="Name" />
+      <Input.Root :id="`${id}-name`" v-model="name" class="v0-field" :disabled>
+        <label class="v0-label" :for="`${id}-name`">Name</label>
+        <Input.Control class="v0-control v0-input" placeholder="Name" />
       </Input.Root>
     </template>
 
     <template #select="{ disabled }">
       <Select.Root v-model="fruit" :disabled>
-        <Select.Activator class="control trigger" label="Fruit">
-          <Select.Placeholder class="placeholder">Fruit</Select.Placeholder>
+        <Select.Activator class="v0-control v0-trigger" label="Fruit">
+          <Select.Placeholder class="v0-placeholder">Fruit</Select.Placeholder>
           <Select.Value />
-          <Select.Cue class="chevron">▾</Select.Cue>
+          <Select.Cue class="v0-chevron">▾</Select.Cue>
         </Select.Activator>
         <!--
           Select.Content renders in place as a native [popover] (top layer, CSS
@@ -40,7 +40,7 @@ const open = ref(false);
         -->
         <Teleport :to="overlay">
           <Select.Content class="v0-popup v0-listbox">
-            <Select.Item v-for="item in fruits" :key="item" class="option" :value="item">
+            <Select.Item v-for="item in fruits" :key="item" class="v0-option" :value="item">
               {{ item }}
             </Select.Item>
           </Select.Content>
@@ -49,18 +49,18 @@ const open = ref(false);
     </template>
 
     <template #switch="{ disabled }">
-      <div class="field row">
-        <Switch.Root :id="`${id}-switch`" v-model="enabled" class="switch" :disabled>
-          <Switch.Thumb class="thumb" />
+      <div class="v0-field v0-row">
+        <Switch.Root :id="`${id}-switch`" v-model="enabled" class="v0-switch" :disabled>
+          <Switch.Thumb class="v0-thumb" />
         </Switch.Root>
-        <label class="label" :for="`${id}-switch`">Notifications</label>
+        <label class="v0-label" :for="`${id}-switch`">Notifications</label>
       </div>
     </template>
 
     <template #dialog="{ disabled }">
       <Dialog.Root v-model="open">
         <!-- Dialog.Activator has no disabled prop; the attribute falls through to the <button>. -->
-        <Dialog.Activator class="control button" :disabled>Open dialog</Dialog.Activator>
+        <Dialog.Activator class="v0-control v0-button" :disabled>Open dialog</Dialog.Activator>
         <!--
           Dialog.Content is a native <dialog> opened with showModal(): top layer,
           ::backdrop and inertness come from the browser, no body locks. It has no
@@ -68,12 +68,12 @@ const open = ref(false);
         -->
         <Teleport :to="overlay">
           <Dialog.Content class="v0-popup v0-dialog">
-            <Dialog.Title class="title">Vuetify0</Dialog.Title>
-            <Dialog.Description class="text">
+            <Dialog.Title class="v0-title">Vuetify0</Dialog.Title>
+            <Dialog.Description class="v0-text">
               This dialog is teleported into the Vuetify0 overlay host.
             </Dialog.Description>
-            <div class="actions">
-              <Dialog.Close class="control button">Close</Dialog.Close>
+            <div class="v0-actions">
+              <Dialog.Close class="v0-control v0-button">Close</Dialog.Close>
             </div>
           </Dialog.Content>
         </Teleport>
@@ -151,7 +151,7 @@ const open = ref(false);
     --v0-font: 16px;
   }
 
-  .control {
+  .v0-control {
     box-sizing: border-box;
     height: var(--v0-height);
     padding: 0 12px;
@@ -162,64 +162,64 @@ const open = ref(false);
     font: inherit;
   }
 
-  .control:focus-visible,
-  .switch:focus-visible {
+  .v0-control:focus-visible,
+  .v0-switch:focus-visible {
     outline: 2px solid var(--v0-focus);
     outline-offset: 1px;
   }
 
-  .control:disabled,
-  .control[data-disabled],
-  .switch[data-disabled] {
+  .v0-control:disabled,
+  .v0-control[data-disabled],
+  .v0-switch[data-disabled] {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  .button {
+  .v0-button {
     cursor: pointer;
   }
 
-  .button:not(:disabled):hover {
+  .v0-button:not(:disabled):hover {
     background: var(--v0-hover);
   }
 
-  .primary {
+  .v0-primary {
     border-color: var(--v0-accent);
     background: var(--v0-accent);
     color: var(--v0-accent-fg);
   }
 
-  .primary:not(:disabled):hover {
+  .v0-primary:not(:disabled):hover {
     background: var(--v0-accent);
     opacity: 0.85;
   }
 
-  .field {
+  .v0-field {
     display: flex;
     flex-direction: column;
     gap: 4px;
     width: 100%;
   }
 
-  .field.row {
+  .v0-field.row {
     flex-direction: row;
     align-items: center;
     gap: 8px;
   }
 
-  .label {
+  .v0-label {
     color: var(--v0-muted);
   }
 
-  .row .label {
+  .v0-row .v0-label {
     color: inherit;
   }
 
-  .input {
+  .v0-input {
     width: 100%;
   }
 
-  .trigger {
+  .v0-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
@@ -228,12 +228,12 @@ const open = ref(false);
     cursor: pointer;
   }
 
-  .placeholder,
-  .chevron {
+  .v0-placeholder,
+  .v0-chevron {
     color: var(--v0-muted);
   }
 
-  .switch {
+  .v0-switch {
     position: relative;
     flex: none;
     width: calc(var(--v0-height) * 1.5);
@@ -245,11 +245,11 @@ const open = ref(false);
     cursor: pointer;
   }
 
-  .switch[data-state='checked'] {
+  .v0-switch[data-state='checked'] {
     background: var(--v0-accent);
   }
 
-  .thumb {
+  .v0-thumb {
     display: block;
     width: calc(var(--v0-height) * 0.75 - 4px);
     height: calc(var(--v0-height) * 0.75 - 4px);
@@ -259,36 +259,36 @@ const open = ref(false);
     transition: transform 0.15s;
   }
 
-  .thumb[data-state='checked'] {
+  .v0-thumb[data-state='checked'] {
     transform: translateX(calc(var(--v0-height) * 0.75 + 2px));
   }
 
-  .option {
+  .v0-option {
     padding: 6px 8px;
     border-radius: 4px;
     cursor: pointer;
   }
 
-  .option:hover,
-  .option[data-highlighted] {
+  .v0-option:hover,
+  .v0-option[data-highlighted] {
     background: var(--v0-hover);
   }
 
-  .option[data-selected] {
+  .v0-option[data-selected] {
     font-weight: 600;
   }
 
-  .title {
+  .v0-title {
     margin: 0 0 8px;
     font-size: 18px;
   }
 
-  .text {
+  .v0-text {
     margin: 0;
     color: var(--v0-muted);
   }
 
-  .actions {
+  .v0-actions {
     display: flex;
     justify-content: flex-end;
     margin-top: 16px;

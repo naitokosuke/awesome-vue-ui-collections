@@ -19,7 +19,7 @@ export const meta: LibraryMeta = {
     dialog: { name: "Dialog", docs: "https://volt.primevue.org/dialog" },
   },
   // The Tailwind entry compiled by @tailwindcss/vite
-  cssMatch: ["/src/libs/volt/style.css"],
+  cssMatch: ["/src/libs/volt/style.css", "/src/libs/volt/ui/"],
   // The `.dark` token block in style.css and the `dark:` variant
   darkAttrs: { class: "dark" },
 };

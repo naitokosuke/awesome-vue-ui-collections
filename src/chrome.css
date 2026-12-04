@@ -1,0 +1,126 @@
+/*
+ * What every page (compare, libraries, examples, code) shares around its content, defined once so
+ * the pages look like one site: moving between them moves nothing in the top bar, the tab row or
+ * the page's edges. Every rule is under `.shell`, each page's root (see tokens.css).
+ */
+
+/* Every page's type and colors. The top bar inherits them, so it is the same on every page. */
+.shell {
+  min-block-size: 100dvh;
+  background: var(--avc-color-bg);
+  color: var(--avc-color-text);
+  font-family: var(--avc-font-mono);
+  font-size: var(--avc-text-md);
+  line-height: var(--avc-leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The page under the top bar: the same edges everywhere. */
+.shell .avc-page {
+  padding: var(--avc-space-4) var(--avc-space-6) var(--avc-space-6);
+}
+
+.shell .avc-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The page's tab row, at the top of the page (compare's library kinds, code's parts): radios
+   styled as tabs, the checked one underlined. */
+.shell .avc-tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--avc-space-6);
+  border-block-end: 1px solid var(--avc-color-border);
+}
+
+.shell .avc-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--avc-space-2);
+  margin-block-end: -1px;
+  padding-block: var(--avc-space-2);
+  border-block-end: 2px solid transparent;
+  color: var(--avc-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--avc-color-text);
+  }
+
+  &:has(:checked) {
+    color: var(--avc-color-text);
+    font-weight: var(--avc-weight-bold);
+  }
+
+  /* Without a sliding indicator (compare has one), the checked tab is underlined itself. */
+  .avc-tabs:not(:has(.avc-tab-indicator)) > &:has(:checked) {
+    border-block-end-color: var(--avc-color-text);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--avc-focus-ring);
+    outline-offset: 2px;
+  }
+
+  & input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* A count beside the label. */
+  & .avc-count {
+    min-inline-size: 1.5em;
+    padding: 0 var(--avc-space-1);
+    border-radius: var(--avc-radius-full);
+    background: var(--avc-color-subtle);
+    color: var(--avc-color-text-muted);
+    font-size: var(--avc-text-sm);
+    font-weight: var(--avc-weight-regular);
+    text-align: center;
+  }
+}
+
+/* Covers the checked tab's transparent bottom border, which keeps the tab's height. */
+.shell .avc-tab-indicator {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 2px;
+  margin-block-start: -2px;
+  background: var(--avc-color-text);
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@media (width < 40rem) {
+  .shell .avc-page {
+    padding-inline: var(--avc-space-4);
+  }
+
+  /* One line, scrolled sideways rather than wrapped. A scroll container may shrink below its
+     content in a flex column, hence flex-shrink. */
+  .shell .avc-tabs {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 0 var(--avc-space-4);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shell .avc-tab {
+    flex-shrink: 0;
+    margin-block-end: 0;
+    white-space: nowrap;
+  }
+}
