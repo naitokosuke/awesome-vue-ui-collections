@@ -2,9 +2,9 @@ import { type EffectScope, effectScope } from "vue";
 import { libraries } from "../libs";
 import { DEMOS, type DemoKey, type Library, type LibraryModule } from "../libs/types";
 import { libraryControls } from "../store";
-import type { ExampleId } from "./examples";
+import type { Example, ExampleId } from "./examples";
 import type { Kit } from "./kit";
-import { workspaceRoot } from "./useKit";
+import { exampleRoot } from "./useKit";
 
 const kits = import.meta.glob<Kit>("../libs/*/kit/index.ts", { import: "default" });
 
@@ -15,7 +15,7 @@ export interface WorkspaceLibrary extends Library {
 
 /**
  * Every library with a kit (src/libs/<id>/kit/index.ts). Every library with demos must have one;
- * Workspace.test.ts checks that.
+ * examples/examples.browser.test.ts checks that.
  */
 export const workspaceLibraries: WorkspaceLibrary[] = libraries.flatMap((lib) => {
   const loadKit: (() => Promise<Kit>) | undefined = kits[`../libs/${lib.id}/kit/index.ts`];
@@ -23,16 +23,17 @@ export const workspaceLibraries: WorkspaceLibrary[] = libraries.flatMap((lib) =>
 });
 
 /**
- * Mounts `lib`'s workspace into `scope` (an element carrying its `data-lib`), through the library's
- * own adapter, so its plugins, theme and workarounds are the ones the compare page uses. Stop the
- * returned effect scope to unmount it; a failed mount is undone before it throws.
+ * Mounts `lib`'s build of `example` into `scope` (an element carrying its `data-lib`), through the
+ * library's own adapter, so its plugins, theme and workarounds are the ones the compare page uses.
+ * Stop the returned effect scope to unmount it; a failed mount is undone before it throws.
  */
-export async function mountWorkspace(
+export async function mountExample(
   lib: WorkspaceLibrary,
+  example: Example,
   scope: HTMLElement,
   reportError: (error: unknown) => void,
 ): Promise<EffectScope> {
-  const [mod, kit] = await Promise.all([lib.load(), lib.loadKit()]);
+  const [mod, kit, app] = await Promise.all([lib.load(), lib.loadKit(), example.load()]);
   const effects = effectScope(true);
   try {
     effects.run(() =>
@@ -42,7 +43,7 @@ export async function mountWorkspace(
         overlay: scope,
         controls: libraryControls,
         reportError,
-        root: workspaceRoot(kit, lib.name),
+        root: exampleRoot(kit, app, lib.name),
       }),
     );
   } catch (error) {

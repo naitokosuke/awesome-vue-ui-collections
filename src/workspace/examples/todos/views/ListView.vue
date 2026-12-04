@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { isDone, PRIORITY_LABELS, PRIORITY_TONES, STATUS_LABELS, STATUS_TONES, type Task } from "../model";
 import { updateTask } from "../state";
-import { useKit } from "../useKit";
+import { useKit } from "../../../useKit";
 
 defineProps<{ tasks: Task[] }>();
 const emit = defineEmits<{ open: [id: string] }>();

@@ -1,21 +1,23 @@
 <script lang="ts">
 import { defineBasicLoader } from "vue-router/experimental";
+import type { Example } from "../../../examples";
 import type { WorkspaceLibrary } from "../../../kits";
 
-/** Loads the library's adapter and kit before the page is shown (the params are already parsed: src/workspace/params). */
+/** Loads the library's adapter and kit and the example's app before the page is shown (the params are already parsed: src/workspace/params). */
 export const useExample = defineBasicLoader(async (to) => {
-  const { lib } = to.params as { lib: WorkspaceLibrary };
-  await Promise.all([lib.load(), lib.loadKit()]);
-  return lib;
+  const { example, lib } = to.params as { example: Example; lib: WorkspaceLibrary };
+  await Promise.all([lib.load(), lib.loadKit(), example.load()]);
+  return { example, lib };
 });
 </script>
 
 <script setup lang="ts">
-import { type EffectScope, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import { computed, type EffectScope, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import { controls } from "../../../../store";
-import { mountWorkspace } from "../../../kits";
+import { mountExample } from "../../../kits";
 
-const { data: lib } = useExample();
+const { data } = useExample();
+const lib = computed(() => data.value.lib);
 
 const scopeEl = useTemplateRef<HTMLElement>("scope");
 const error = ref<string | null>(null);
@@ -30,7 +32,7 @@ function report(cause: unknown) {
 
 onMounted(async () => {
   try {
-    effects = await mountWorkspace(lib.value, scopeEl.value!, report);
+    effects = await mountExample(lib.value, data.value.example, scopeEl.value!, report);
     if (unmounted) effects.stop();
   } catch (cause) {
     report(cause);

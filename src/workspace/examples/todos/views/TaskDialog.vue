@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { PRIORITY_OPTIONS, type Priority, STATUS_OPTIONS, type Status } from "../model";
 import { removeTask, tasks, updateTask } from "../state";
-import { useKit } from "../useKit";
+import { useKit } from "../../../useKit";
 
 /** The task to show, or null for none (closed). */
 const props = defineProps<{ taskId: string | null }>();

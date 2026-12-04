@@ -11,7 +11,7 @@ import {
   type Task,
 } from "../model";
 import { updateTask } from "../state";
-import { useKit } from "../useKit";
+import { useKit } from "../../../useKit";
 
 const props = defineProps<{ tasks: Task[] }>();
 const emit = defineEmits<{ open: [id: string]; create: [status: Status] }>();

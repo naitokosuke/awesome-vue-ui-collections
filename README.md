@@ -23,11 +23,12 @@ Examples are small apps that every library builds from its own components, at `/
 
 - `todos` (e.g. `/examples/todos/vuetify/`) is a task workspace: a task database with table, board, list and calendar views, quick add, search, a status filter, progress, and a dialog to edit a task
 
-The tasks are shared by every library (and kept in the browser), so switching libraries compares like for like
+An example's data is shared by every library (and kept in the browser), so switching libraries compares like for like
 Each library's links (on the compare and libraries pages) include its todos example
-Examples are listed in `src/workspace/examples.ts`
 
-The workspace (`src/workspace/Workspace.vue` and `src/workspace/views/`) is written once against a kit interface, `src/workspace/kit.ts`
+Each example is a folder, `src/workspace/examples/<id>/`: `meta.ts` (its id, name and order), `index.vue` (its app) and a `<id>.browser.test.ts`
+A new folder is picked up by the lists, the breadcrumb, the routes and the build, and `src/workspace/examples/examples.browser.test.ts` checks every library builds it without an error
+Every example is written once against a kit interface, `src/workspace/kit.ts`
 Each library implements that interface in `src/libs/<id>/kit/` with its own components, one per primitive
 
 - `Root` wraps the workspace in the library's theme or config provider
@@ -35,7 +36,7 @@ Each library implements that interface in `src/libs/<id>/kit/` with its own comp
 - `Tag`, `Tabs`, `Card`, `Dialog`, `Progress` are the rest of the page
 
 The example is mounted through the library's own adapter (`mount()` with a `root`), so its plugins, theme and workarounds are the compare page's
-`src/workspace/Workspace.test.ts` drives every kit through the same steps in a browser (add, check off, switch views, edit in the dialog), and fails for a library with demos but no kit
+Each example's browser test drives every kit through the same steps (for todos: add, check off, switch views, edit in the dialog), and the shared test fails for a library with demos but no kit
 
 The page is one app routed by [Vue Router](https://router.vuejs.org/) 5 with its experimental features: file-based routes from `src/workspace/pages`, the experimental resolver (`experimental_createRouter`), param parsers (`src/workspace/params`) that only match a real example and library, and a data loader that loads the library before its page shows
 The site is static, so the build copies `examples/index.html` to every route's path (`build/example-routes.ts`)

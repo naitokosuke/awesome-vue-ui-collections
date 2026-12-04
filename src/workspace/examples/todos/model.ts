@@ -1,5 +1,5 @@
 /** The workspace's data: a task database, as plain data and pure functions (no Vue, no storage). */
-import type { KitOption, Tone } from "./kit";
+import type { KitOption, Tone } from "../../kit";
 
 export const STATUSES = ["todo", "doing", "done"] as const;
 export type Status = (typeof STATUSES)[number];

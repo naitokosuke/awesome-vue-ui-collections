@@ -12,7 +12,7 @@ import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
 import type { LibraryMeta } from "./src/libs/types.ts";
-import { EXAMPLES } from "./src/workspace/examples.ts";
+import type { ExampleMeta } from "./src/workspace/examples/types.ts";
 
 // Node's ESM cache never evicts a module, so the mtime query makes a dev-server restart
 // re-import an edited meta.ts instead of reusing the copy loaded at first start.
@@ -20,6 +20,11 @@ const metas: LibraryMeta[] = await Promise.all(
   globSync("src/libs/*/meta.ts").map(
     async (file) => (await import(`${pathToFileURL(file).href}?t=${statSync(file).mtimeMs}`)).meta,
   ),
+);
+
+/** The example apps (src/workspace/examples/<id>/meta.ts), for their routes. */
+const examples: ExampleMeta[] = await Promise.all(
+  globSync("src/workspace/examples/*/meta.ts").map(async (file) => (await import(pathToFileURL(file).href)).meta),
 );
 
 /** Components a library's CLI copied in (shadcn-vue, Inspira UI, …), kept as upstream wrote them. */
@@ -80,7 +85,7 @@ export default defineConfig({
       experimental: { paramParsers: { dir: "src/workspace/params" } },
     }),
     exampleRoutes(
-      EXAMPLES.flatMap((example) => [
+      examples.flatMap((example) => [
         example.id,
         ...metas.filter((meta) => !meta.withoutDemos).map((meta) => `${example.id}/${meta.id}`),
       ]),
@@ -124,7 +129,13 @@ export default defineConfig({
   optimizeDeps: {
     // Adapters are lazy-loaded; scan them up front so the dev server doesn't
     // re-optimize mid-load and end up with two copies of Vue.
-    entries: ["index.html", "examples/index.html", "src/libs/*/index.ts", "src/libs/*/kit/index.ts"],
+    entries: [
+      "index.html",
+      "examples/index.html",
+      "src/libs/*/index.ts",
+      "src/libs/*/kit/index.ts",
+      "src/workspace/examples/*/index.vue",
+    ],
     // The browser test's import, which the entries above don't reach. On a cold cache (CI), its late discovery
     // re-optimized while the libraries were loading, so they got a second copy of Vue and never unmounted.
     include: ["vite-plus/test/browser"],
@@ -153,7 +164,7 @@ export default defineConfig({
           exclude: [
             "src/Shell.test.ts",
             "src/LibraryList.test.ts",
-            "src/workspace/Workspace.test.ts",
+            "src/workspace/**/*.browser.test.ts",
             "build/production-css.test.ts",
           ],
           // Without a backing file, Node's localStorage only warns; store.ts copes with none at all.
@@ -173,7 +184,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "browser",
-          include: ["src/Shell.test.ts", "src/LibraryList.test.ts", "src/workspace/Workspace.test.ts"],
+          include: ["src/Shell.test.ts", "src/LibraryList.test.ts", "src/workspace/**/*.browser.test.ts"],
           // In a real browser: what's tested is how every library's CSS and DOM side effects play out on one page.
           browser: {
             enabled: true,
