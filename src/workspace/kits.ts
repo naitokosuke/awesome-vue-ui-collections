@@ -2,6 +2,7 @@ import { type EffectScope, effectScope } from "vue";
 import { libraries } from "../libs";
 import { DEMOS, type DemoKey, type Library, type LibraryModule } from "../libs/types";
 import { libraryControls } from "../store";
+import type { ExampleId } from "./examples";
 import type { Kit } from "./kit";
 import { workspaceRoot } from "./useKit";
 
@@ -51,6 +52,9 @@ export async function mountWorkspace(
   return effects;
 }
 
-/** Where a library's example is: `/examples/<kind>/<id>/`. */
-export const examplePath = (lib: Pick<Library, "kind" | "id">) =>
-  `${import.meta.env.BASE_URL}examples/${lib.kind}/${lib.id}/`;
+/**
+ * A route of the examples app (relative to the router's base, for RouterLink): the list of examples
+ * with no arguments, one example's list of libraries with `example`, a library's build of it with `lib` too.
+ */
+export const examplePath = (example?: ExampleId, lib?: Pick<Library, "id">) =>
+  ["/examples/", example && `${example}/`, example && lib && `${lib.id}/`].filter(Boolean).join("");

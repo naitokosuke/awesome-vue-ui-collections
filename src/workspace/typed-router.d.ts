@@ -19,13 +19,13 @@ import type {
 } from 'vue-router/experimental'
 
 // Custom route params parsers
-type Param_kind = _ExtractParamParserType<typeof import('./params/kind.ts').parser>
+type Param_example = _ExtractParamParserType<typeof import('./params/example.ts').parser>
 type Param_lib = _ExtractParamParserType<typeof import('./params/lib.ts').parser>
 
 declare module 'vue-router' {
   interface TypesConfig {
     _ParamParsers: {
-      'kind': { type: Param_kind }
+      'example': { type: Param_example }
       'lib': { type: Param_lib }
     }
     RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
@@ -45,11 +45,18 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/examples/[kind=kind]/[lib=lib]': RouteRecordInfo<
-      '/examples/[kind=kind]/[lib=lib]',
-      '/examples/:kind/:lib',
-      { 'kind': Exclude<Param_kind, unknown[] | null>, 'lib': Exclude<Param_lib, unknown[] | null> },
-      { 'kind': Exclude<Param_kind, unknown[] | null>, 'lib': Exclude<Param_lib, unknown[] | null> },
+    '/examples/[example=example]/': RouteRecordInfo<
+      '/examples/[example=example]/',
+      '/examples/:example',
+      { 'example': Exclude<Param_example, unknown[] | null> },
+      { 'example': Exclude<Param_example, unknown[] | null> },
+      | never
+    >,
+    '/examples/[example=example]/[lib=lib]': RouteRecordInfo<
+      '/examples/[example=example]/[lib=lib]',
+      '/examples/:example/:lib',
+      { 'example': Exclude<Param_example, unknown[] | null>, 'lib': Exclude<Param_lib, unknown[] | null> },
+      { 'example': Exclude<Param_example, unknown[] | null>, 'lib': Exclude<Param_lib, unknown[] | null> },
       | never
     >,
   }
@@ -73,9 +80,17 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/workspace/pages/examples/[kind=kind]/[lib=lib].vue': {
+    'src/workspace/pages/examples/[example=example]/index.vue': {
       routes:
-        | '/examples/[kind=kind]/[lib=lib]'
+        | '/examples/[example=example]/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/workspace/pages/examples/[example=example]/[lib=lib].vue': {
+      routes:
+        | '/examples/[example=example]/[lib=lib]'
       views:
         | never
       pathParamNames:

@@ -7,7 +7,7 @@ import type { Plugin } from "vite-plus";
  * The site is static with no fallback, so every route gets a copy of that HTML at its own path
  * when building, and the dev server answers those paths with it.
  *
- * @param routes Paths under `/examples/`, without slashes around them, e.g. `styled/vuetify`.
+ * @param routes Paths under `/examples/`, without slashes around them, e.g. `todos` or `todos/vuetify`.
  */
 export function exampleRoutes(routes: string[]): Plugin {
   return {

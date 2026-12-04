@@ -12,6 +12,7 @@ import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
 import type { LibraryMeta } from "./src/libs/types.ts";
+import { EXAMPLES } from "./src/workspace/examples.ts";
 
 // Node's ESM cache never evicts a module, so the mtime query makes a dev-server restart
 // re-import an edited meta.ts instead of reusing the copy loaded at first start.
@@ -70,7 +71,7 @@ export default defineConfig({
   },
   plugins: lazyPlugins(() => [
     // File-based routes for the examples page (src/workspace/pages), with the experimental resolver and
-    // param parsers (src/workspace/params), so `/examples/<kind>/<lib>/` only matches real libraries.
+    // param parsers (src/workspace/params), so `/examples/<example>/<lib>/` only matches real examples and libraries.
     VueRouter({
       routesFolder: "src/workspace/pages",
       dts: "src/workspace/typed-router.d.ts",
@@ -78,7 +79,12 @@ export default defineConfig({
       trailingSlash: "always",
       experimental: { paramParsers: { dir: "src/workspace/params" } },
     }),
-    exampleRoutes(metas.filter((meta) => !meta.withoutDemos).map((meta) => `${meta.kind}/${meta.id}`)),
+    exampleRoutes(
+      EXAMPLES.flatMap((example) => [
+        example.id,
+        ...metas.filter((meta) => !meta.withoutDemos).map((meta) => `${example.id}/${meta.id}`),
+      ]),
+    ),
     // Iconify icons as Vue components (`~icons/<set>/<name>`), inlined at build time.
     Icons({ compiler: "vue3" }),
     // Nuxt UI (Tailwind CSS v4 + auto-imported `U*` components). Its CSS is scoped like any other library.

@@ -6,7 +6,7 @@ import { DataLoaderPlugin, experimental_createRouter } from "vue-router/experime
 import App from "./App.vue";
 
 // The experimental router: routes come from the file-based resolver (src/workspace/pages, with the
-// param parsers in src/workspace/params), so `/examples/<kind>/<lib>/` only matches real libraries.
+// param parsers in src/workspace/params), so `/examples/<example>/<lib>/` only matches real examples and libraries.
 const router = experimental_createRouter({ history: createWebHistory(import.meta.env.BASE_URL), resolver });
 if (import.meta.hot) handleHotUpdate(router);
 
