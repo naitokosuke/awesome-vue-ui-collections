@@ -4,6 +4,7 @@ import ui from "@nuxt/ui/vite";
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 import Icons from "unplugin-icons/vite";
 import VueRouter from "vue-router/vite";
+import { voidPlugin } from "void";
 import { lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 import { exampleRoutes } from "./build/example-routes.ts";
@@ -76,6 +77,8 @@ export default defineConfig({
     },
   },
   plugins: lazyPlugins(() => [
+    // The worker behind the pages, which draws each page's social preview image (routes/og).
+    voidPlugin(),
     // File-based routes for the examples page (src/workspace/pages), with the experimental resolver and
     // param parsers (src/workspace/params), so `/examples/<example>/<lib>/` only matches real examples and libraries.
     VueRouter({
@@ -151,12 +154,21 @@ export default defineConfig({
     transformer: "lightningcss",
   },
   // Three pages: the comparison (index.html), the list of libraries (libraries/index.html) and the
-  // examples, the workspace built from each library's kit (examples/index.html).
-  build: {
-    rolldownOptions: {
-      input: ["index.html", "libraries/index.html", "examples/index.html", "code/index.html", "code/frame.html"].map(
-        (page) => fileURLToPath(new URL(page, import.meta.url)),
-      ),
+  // examples, the workspace built from each library's kit (examples/index.html). Set on the client
+  // only: the worker (voidPlugin) has its own entry.
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          input: [
+            "index.html",
+            "libraries/index.html",
+            "examples/index.html",
+            "code/index.html",
+            "code/frame.html",
+          ].map((page) => fileURLToPath(new URL(page, import.meta.url))),
+        },
+      },
     },
   },
   test: {

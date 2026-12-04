@@ -17,12 +17,15 @@ const GLOBAL_SELECTORS: Record<string, string> = {
 };
 
 let outDir: string;
+/** Where the browser files are: voidPlugin splits the output, the worker going to ssr/. */
+let client: string;
 let sheets: { file: string; selectors: Selector[] }[];
 
 beforeAll(async () => {
   outDir = mkdtempSync(join(tmpdir(), "avc-build-"));
   await build({ logLevel: "error", build: { outDir, emptyOutDir: true } });
-  const assets = join(outDir, "assets");
+  client = join(outDir, "client");
+  const assets = join(client, "assets");
   sheets = readdirSync(assets)
     .filter((file) => file.endsWith(".css"))
     .map((file) => ({ file, selectors: selectorsOf(file, readFileSync(join(assets, file))) }));
@@ -132,7 +135,7 @@ function print(selector: Selector): string {
 describe("production build", () => {
   test("ships both pages, each with its own render-blocking entry script", () => {
     for (const page of ["index.html", "libraries/index.html"]) {
-      expect(readFileSync(join(outDir, page), "utf8"), page).toMatch(
+      expect(readFileSync(join(client, page), "utf8"), page).toMatch(
         /<head>.*<script type="module" blocking="render"[^>]* src="\/assets\/.*<\/head>/s,
       );
     }

@@ -12,6 +12,6 @@
     "types": ["vite-plus/client", "node", "unplugin-icons/types/vue"]
   },
   "contentMappers": [{ "package": "vize", "extensions": [".vue"] }],
-  "include": ["src/**/*.ts", "src/**/*.vue", "build/**/*.ts", "vite.config.ts"],
+  "include": ["routes/**/*.ts", "src/**/*.ts", "src/**/*.vue", "build/**/*.ts", "vite.config.ts"],
   "exclude": ["src/libs/*/usage/setup/**"]
 }
