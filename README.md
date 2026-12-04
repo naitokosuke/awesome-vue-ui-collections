@@ -22,6 +22,7 @@ Examples are small apps that every library builds from its own components, at `/
 `/examples/` lists the examples, `/examples/<example>/` lists the libraries building one, and each page links back up a level
 
 - `todos` (e.g. `/examples/todos/vuetify/`) is a task workspace: a task database with table, board, list and calendar views, quick add, search, a status filter, progress, and a dialog to edit a task
+- `settings` (e.g. `/examples/settings/vuetify/`) is an account settings page: profile, notification, security and billing sections behind tabs, field validation, a password strength meter, sessions to sign out, plans and usage, a save bar for unsaved changes, and a dialog to delete the account
 
 An example's data is shared by every library (and kept in the browser), so switching libraries compares like for like
 Each library's links (on the compare and libraries pages) include its todos example
