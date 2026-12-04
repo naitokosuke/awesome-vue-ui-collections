@@ -1,36 +1,19 @@
 /**
- * Every library's kit, driven through the same workspace in a real browser: each one has to honor
- * the contract in kit.ts (accessible names on the native controls, v-model events, a dialog with
- * role="dialog") for these steps to pass.
+ * The todos example, driven the same way in every library's build in a real browser: each kit has to
+ * honor the contract in kit.ts (accessible names on the native controls, v-model events, a dialog
+ * with role="dialog") for these steps to pass.
  */
-import "../tokens.css";
-import { describe, expect, onTestFinished, test } from "vite-plus/test";
-import { page, userEvent } from "vite-plus/test/browser";
-import { libraries } from "../libs";
-import { mountWorkspace, workspaceLibraries, type WorkspaceLibrary } from "./kits";
+import "../../../tokens.css";
+import { describe, expect, test } from "vite-plus/test";
+import { userEvent } from "vite-plus/test/browser";
+import { workspaceLibraries, type WorkspaceLibrary } from "../../kits";
+import { mountForTest } from "../testing";
 import { resetTasks, tasks } from "./state";
-
-test("every library with demos has a workspace kit", () => {
-  expect(workspaceLibraries.map((lib) => lib.id)).toEqual(libraries.filter((lib) => lib.load).map((lib) => lib.id));
-});
 
 async function mount(lib: WorkspaceLibrary) {
   resetTasks();
-  const shell = document.createElement("div");
-  shell.className = "shell";
-  const scope = document.createElement("div");
-  scope.dataset.lib = lib.id;
-  scope.dataset.testid = `workspace-${lib.id}`;
-  for (const [name, value] of Object.entries(lib.lightAttrs ?? {})) scope.setAttribute(name, value);
-  shell.append(scope);
-  document.body.append(shell);
-  const errors: unknown[] = [];
-  const effects = await mountWorkspace(lib, scope, (error) => errors.push(error));
-  onTestFinished(() => {
-    effects.stop();
-    shell.remove();
-  });
-  return { workspace: page.getByTestId(`workspace-${lib.id}`), errors };
+  const { app, errors } = await mountForTest("todos", lib);
+  return { workspace: app, errors };
 }
 
 const taskNamed = (title: string) => tasks.find((task) => task.title === title);

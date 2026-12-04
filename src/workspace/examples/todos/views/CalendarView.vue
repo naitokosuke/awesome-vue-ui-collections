@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { isoDate, monthGrid, STATUS_TONES, type Task } from "../model";
-import { useKit } from "../useKit";
+import { useKit } from "../../../useKit";
 
 const props = defineProps<{ tasks: Task[] }>();
 const emit = defineEmits<{ open: [id: string]; create: [due: string] }>();

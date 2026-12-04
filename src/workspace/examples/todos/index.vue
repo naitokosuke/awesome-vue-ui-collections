@@ -6,7 +6,7 @@
 import { computed, ref } from "vue";
 import { filterTasks, progress, STATUS_OPTIONS, type Status, type View, VIEW_OPTIONS } from "./model";
 import { addTask, resetTasks, tasks } from "./state";
-import { useKit } from "./useKit";
+import { useKit } from "../../useKit";
 import BoardView from "./views/BoardView.vue";
 import CalendarView from "./views/CalendarView.vue";
 import ListView from "./views/ListView.vue";

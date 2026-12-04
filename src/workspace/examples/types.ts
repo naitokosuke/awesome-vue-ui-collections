@@ -1,0 +1,8 @@
+/** An example app, one folder in src/workspace/examples: `meta.ts` exports this, `index.vue` is the app. */
+export interface ExampleMeta {
+  /** Its path segment, `/examples/<id>/`, and its folder's name. */
+  id: string;
+  name: string;
+  /** Its place among the examples, ascending. */
+  order: number;
+}

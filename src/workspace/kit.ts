@@ -1,14 +1,13 @@
 /**
- * The contract every library implements for the workspace page: a small set of primitives, each
- * built from the library's own components. The workspace (Workspace.vue and its views) is written
- * once against this contract, so every library's page is the same app with only the primitives
- * swapped.
+ * The contract every library implements for the examples: a small set of primitives, each built from
+ * the library's own components. Every example (src/workspace/examples/<id>/) is written once against
+ * this contract, so every library's build of it is the same app with only the primitives swapped.
  *
  * A library's kit lives in `src/libs/<id>/kit/` and its `index.ts` default-exports `defineKit({…})`.
  * Each primitive is a component whose props, emits and slots are the ones below: kit components
  * declare them with `defineProps<KitXxxProps>()` / `defineEmits<KitXxxEmits>()` so a change here
- * breaks every kit at type-check time, and src/workspace/Workspace.test.ts drives every kit in a
- * real browser through the accessible names set here.
+ * breaks every kit at type-check time, and the examples' browser tests drive every kit in a real
+ * browser through the accessible names set here.
  *
  * Rules every primitive follows:
  * - `ariaLabel` is the accessible name of the control the user operates (the <input>, <textarea>,
