@@ -154,7 +154,6 @@ const SHELL_SELECTORS = [
   ".brand",
   ".topbar .switch input",
   ".tab",
-  ".kind-description",
   ".facet-label",
   ".radio-group label",
   ".head.corner",

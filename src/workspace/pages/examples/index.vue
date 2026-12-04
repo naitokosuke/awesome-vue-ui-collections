@@ -8,9 +8,5 @@ const cards = EXAMPLES.map(({ id, name }) => ({ to: examplePath(id), name, trave
 </script>
 
 <template>
-  <IndexPage
-    lead="Small apps, each built by every library from its own components through one shared kit interface."
-    title="Examples"
-    :sections="[{ cards }]"
-  />
+  <IndexPage title="Examples" :sections="[{ cards }]" />
 </template>

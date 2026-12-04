@@ -218,12 +218,6 @@ function scopeAttrs(lib: Library) {
           :style="{ translate: `${indicator.x}px ${indicator.y + indicator.height}px`, width: `${indicator.width}px` }"
         />
       </div>
-      <!-- Every kind's description in one cell, the others hidden: as tall as the longest at any width. -->
-      <div class="kind-description">
-        <p v-for="group in groups" :key="group.kind" :class="{ hidden: group.kind !== controls.kind }">
-          {{ KIND_LABELS[group.kind].description }}
-        </p>
-      </div>
 
       <!-- Options for the demos, right above the table they affect. -->
       <!-- Label column + options column; each row is a subgrid, so every row starts at the same x. -->
@@ -593,22 +587,6 @@ function scopeAttrs(lib: Library) {
     transition:
       translate 0.25s cubic-bezier(0.4, 0, 0.2, 1),
       width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-}
-
-.kind-description {
-  display: grid;
-  margin-block-start: var(--avc-space-3);
-  color: var(--avc-color-text-muted);
-  font-size: var(--avc-text-sm);
-
-  & p {
-    grid-area: 1 / 1;
-    margin: 0;
-  }
-
-  & .hidden {
-    visibility: hidden;
   }
 }
 
@@ -1132,10 +1110,6 @@ fieldset.demo-picker,
 
   .page {
     padding-inline: var(--avc-space-4);
-  }
-
-  .kind-description {
-    display: none;
   }
 
   /* The settings, in the options dialog: a sheet over the top of the page. Its head lines up with

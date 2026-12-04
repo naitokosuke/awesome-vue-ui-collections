@@ -39,7 +39,7 @@ useLibraryTravel(
       <section v-for="group in groups" :key="group.kind">
         <h2>
           {{ KIND_LABELS[group.kind].name }}
-          <span class="muted">{{ group.columns.length }} · {{ KIND_LABELS[group.kind].description }}</span>
+          <span class="muted">{{ group.columns.length }}</span>
         </h2>
         <table>
           <thead>

@@ -16,7 +16,6 @@ export interface IndexCard {
 
 defineProps<{
   title: string;
-  lead: string;
   sections: { title?: string; cards: IndexCard[] }[];
 }>();
 </script>
@@ -24,7 +23,6 @@ defineProps<{
 <template>
   <main class="index">
     <h1>{{ title }}</h1>
-    <p class="muted">{{ lead }}</p>
     <section v-for="(section, i) in sections" :key="section.title ?? i">
       <h2 v-if="section.title">{{ section.title }}</h2>
       <ul class="grid">
@@ -56,11 +54,6 @@ h1 {
 h2 {
   margin: var(--avc-space-6) 0 var(--avc-space-3);
   font-size: var(--avc-text-lg);
-}
-
-.muted {
-  margin: 0;
-  color: var(--avc-color-text-muted);
 }
 
 .grid {

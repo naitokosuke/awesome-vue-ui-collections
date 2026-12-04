@@ -70,9 +70,6 @@ const setFilter = (value: string) => (statusFilter.value = value as Status | "al
       <header class="page-header">
         <p aria-hidden="true" class="page-icon">✅</p>
         <h1 class="page-title">Tasks</h1>
-        <p class="page-description">
-          A task database built from {{ libName }}'s own components. Every library's workspace is this same page.
-        </p>
       </header>
 
       <Tabs :model-value="view" :items="VIEW_OPTIONS" aria-label="Views" @update:model-value="setView" />
@@ -209,11 +206,6 @@ const setFilter = (value: string) => (statusFilter.value = value as Status | "al
   margin: var(--avc-space-2) 0 var(--avc-space-1);
   font-size: 2rem;
   line-height: var(--avc-leading-tight);
-}
-
-.page-description {
-  margin: 0;
-  color: var(--avc-color-text-muted);
 }
 
 .toolbar {
