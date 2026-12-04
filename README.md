@@ -23,6 +23,7 @@ Examples are small apps that every library builds from its own components, at `/
 
 - `todos` (e.g. `/examples/todos/vuetify/`) is a task workspace: a task database with table, board, list and calendar views, quick add, search, a status filter, progress, and a dialog to edit a task
 - `ec` (e.g. `/examples/ec/vuetify/`) is a small online shop: a product catalog with search, a category filter and sorting, a cart with quantities and a free-shipping progress bar, and a checkout dialog that places an order
+- `dashboard` (e.g. `/examples/dashboard/vuetify/`) is an analytics dashboard: a period and date range that every figure follows, KPI cards with their change, a revenue chart, goal progress, and the orders with search, a status filter and a dialog per order
 - `chat` (e.g. `/examples/chat/vuetify/`) is a team chat: channels with unread counts and direct messages, a timeline grouped by day, a composer with simulated replies, message search with highlights, a members dialog, and a dialog to create a channel
 
 An example's data is shared by every library (and kept in the browser), so switching libraries compares like for like
