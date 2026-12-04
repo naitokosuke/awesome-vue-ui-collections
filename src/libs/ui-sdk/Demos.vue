@@ -28,13 +28,13 @@ const enabled = ref(true);
 <template>
   <DemoCells class="us-demo" :class="`us-size-${controls.size}`">
     <template #button="{ disabled }">
-      <Button class="control button primary" :disabled>{{ controls.label }}</Button>
+      <Button class="us-control us-button us-primary" :disabled>{{ controls.label }}</Button>
     </template>
 
     <template #input="{ disabled }">
-      <Field class="field" :disabled>
-        <FieldLabel class="label">Name</FieldLabel>
-        <Input v-model="name" class="control input" placeholder="Name" />
+      <Field class="us-field" :disabled>
+        <FieldLabel class="us-label">Name</FieldLabel>
+        <Input v-model="name" class="us-control us-input" placeholder="Name" />
       </Field>
     </template>
 
@@ -43,22 +43,22 @@ const enabled = ref(true);
       overlay host, inside the library's CSS scope.
     -->
     <template #select="{ disabled }">
-      <Select v-model="fruit" class="select" :items="fruits" placeholder="Fruit" :disabled>
-        <SelectTrigger aria-label="Fruit" class="control trigger">
+      <Select v-model="fruit" class="us-select" :items="fruits" placeholder="Fruit" :disabled>
+        <SelectTrigger aria-label="Fruit" class="us-control us-trigger">
           <SelectValue />
-          <span aria-hidden="true" class="chevron">▾</span>
+          <span aria-hidden="true" class="us-chevron">▾</span>
         </SelectTrigger>
         <SelectContent class="us-popup us-listbox" :container="overlay">
-          <SelectItem v-for="item in fruits" :key="item" class="option" :value="item">{{ item }}</SelectItem>
+          <SelectItem v-for="item in fruits" :key="item" class="us-option" :value="item">{{ item }}</SelectItem>
         </SelectContent>
       </Select>
     </template>
 
     <template #switch="{ disabled }">
       <!-- The field labels the switch, and pressing the label toggles it. -->
-      <Field class="switch-row" :disabled>
-        <Switch v-model="enabled" class="switch">
-          <SwitchThumb class="thumb" />
+      <Field class="us-switch-row" :disabled>
+        <Switch v-model="enabled" class="us-switch">
+          <SwitchThumb class="us-thumb" />
         </Switch>
         <FieldLabel>Notifications</FieldLabel>
       </Field>
@@ -70,13 +70,13 @@ const enabled = ref(true);
     -->
     <template #dialog="{ disabled }">
       <Dialog modal="trap-focus">
-        <DialogTrigger class="control button" :disabled>Open dialog</DialogTrigger>
-        <DialogBackdrop class="backdrop" :container="overlay" />
+        <DialogTrigger class="us-control us-button" :disabled>Open dialog</DialogTrigger>
+        <DialogBackdrop class="us-backdrop" :container="overlay" />
         <DialogContent class="us-popup us-dialog" :container="overlay">
-          <DialogTitle class="title">UI SDK</DialogTitle>
-          <DialogDescription class="text">This dialog is teleported into the UI SDK overlay host.</DialogDescription>
-          <div class="actions">
-            <DialogClose class="control button">Close</DialogClose>
+          <DialogTitle class="us-title">UI SDK</DialogTitle>
+          <DialogDescription class="us-text">This dialog is teleported into the UI SDK overlay host.</DialogDescription>
+          <div class="us-actions">
+            <DialogClose class="us-control us-button">Close</DialogClose>
           </div>
         </DialogContent>
       </Dialog>
@@ -107,7 +107,7 @@ const enabled = ref(true);
   --us-font: 16px;
 }
 
-[data-lib='ui-sdk'] .control {
+[data-lib='ui-sdk'] .us-control {
   box-sizing: border-box;
   height: var(--us-height);
   padding: 0 12px;
@@ -118,55 +118,55 @@ const enabled = ref(true);
   font: inherit;
 }
 
-[data-lib='ui-sdk'] .control:focus-visible,
-[data-lib='ui-sdk'] .switch:focus-visible {
+[data-lib='ui-sdk'] .us-control:focus-visible,
+[data-lib='ui-sdk'] .us-switch:focus-visible {
   outline: 2px solid var(--hl-focus);
   outline-offset: 1px;
 }
 
-[data-lib='ui-sdk'] .control[data-disabled],
-[data-lib='ui-sdk'] .control:disabled,
-[data-lib='ui-sdk'] .switch[data-disabled] {
+[data-lib='ui-sdk'] .us-control[data-disabled],
+[data-lib='ui-sdk'] .us-control:disabled,
+[data-lib='ui-sdk'] .us-switch[data-disabled] {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-[data-lib='ui-sdk'] .button {
+[data-lib='ui-sdk'] .us-button {
   cursor: pointer;
 }
 
-[data-lib='ui-sdk'] .button:not(:disabled):hover {
+[data-lib='ui-sdk'] .us-button:not(:disabled):hover {
   background: var(--hl-hover);
 }
 
-[data-lib='ui-sdk'] .primary {
+[data-lib='ui-sdk'] .us-primary {
   border-color: var(--hl-accent);
   background: var(--hl-accent);
   color: var(--hl-accent-fg);
 }
 
-[data-lib='ui-sdk'] .primary:not(:disabled):hover {
+[data-lib='ui-sdk'] .us-primary:not(:disabled):hover {
   background: var(--hl-accent);
   opacity: 0.85;
 }
 
-[data-lib='ui-sdk'] .field {
+[data-lib='ui-sdk'] .us-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
   width: 100%;
 }
 
-[data-lib='ui-sdk'] .label {
+[data-lib='ui-sdk'] .us-label {
   color: var(--hl-muted);
 }
 
-[data-lib='ui-sdk'] .input,
-[data-lib='ui-sdk'] .select {
+[data-lib='ui-sdk'] .us-input,
+[data-lib='ui-sdk'] .us-select {
   width: 100%;
 }
 
-[data-lib='ui-sdk'] .trigger {
+[data-lib='ui-sdk'] .us-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -175,18 +175,18 @@ const enabled = ref(true);
   cursor: pointer;
 }
 
-[data-lib='ui-sdk'] .trigger[data-placeholder],
-[data-lib='ui-sdk'] .chevron {
+[data-lib='ui-sdk'] .us-trigger[data-placeholder],
+[data-lib='ui-sdk'] .us-chevron {
   color: var(--hl-muted);
 }
 
-[data-lib='ui-sdk'] .switch-row {
+[data-lib='ui-sdk'] .us-switch-row {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-[data-lib='ui-sdk'] .switch {
+[data-lib='ui-sdk'] .us-switch {
   position: relative;
   flex: none;
   width: calc(var(--us-height) * 1.5);
@@ -198,11 +198,11 @@ const enabled = ref(true);
   cursor: pointer;
 }
 
-[data-lib='ui-sdk'] .switch[data-checked] {
+[data-lib='ui-sdk'] .us-switch[data-checked] {
   background: var(--hl-accent);
 }
 
-[data-lib='ui-sdk'] .thumb {
+[data-lib='ui-sdk'] .us-thumb {
   display: block;
   width: calc(var(--us-height) * 0.75 - 4px);
   height: calc(var(--us-height) * 0.75 - 4px);
@@ -212,7 +212,7 @@ const enabled = ref(true);
   transition: transform 0.15s;
 }
 
-[data-lib='ui-sdk'] .thumb[data-checked] {
+[data-lib='ui-sdk'] .us-thumb[data-checked] {
   transform: translateX(calc(var(--us-height) * 0.75 + 2px));
 }
 
@@ -233,22 +233,22 @@ const enabled = ref(true);
   padding: 4px;
 }
 
-[data-lib='ui-sdk'] .option {
+[data-lib='ui-sdk'] .us-option {
   padding: 6px 8px;
   border-radius: 4px;
   cursor: pointer;
   outline: none;
 }
 
-[data-lib='ui-sdk'] .option[data-highlighted] {
+[data-lib='ui-sdk'] .us-option[data-highlighted] {
   background: var(--hl-hover);
 }
 
-[data-lib='ui-sdk'] .option[data-selected] {
+[data-lib='ui-sdk'] .us-option[data-selected] {
   font-weight: 600;
 }
 
-[data-lib='ui-sdk'] .backdrop {
+[data-lib='ui-sdk'] .us-backdrop {
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / 0.4);
@@ -264,17 +264,17 @@ const enabled = ref(true);
   padding: 20px;
 }
 
-[data-lib='ui-sdk'] .title {
+[data-lib='ui-sdk'] .us-title {
   margin: 0 0 8px;
   font-size: 18px;
 }
 
-[data-lib='ui-sdk'] .text {
+[data-lib='ui-sdk'] .us-text {
   margin: 0;
   color: var(--hl-muted);
 }
 
-[data-lib='ui-sdk'] .actions {
+[data-lib='ui-sdk'] .us-actions {
   display: flex;
   justify-content: flex-end;
   margin-top: 16px;

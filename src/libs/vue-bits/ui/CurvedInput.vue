@@ -1,4 +1,4 @@
-<!-- From Vue Bits (https://vue-bits.dev/r/CurvedInput.json), unmodified. MIT + Commons Clause. -->
+<!-- From Vue Bits (https://github.com/DavidHDev/vue-bits, src/content at 2c2abc6), unmodified. MIT + Commons Clause. -->
 <script setup lang="ts">
 import { ref, computed, watchEffect, onMounted, onUnmounted, type CSSProperties } from 'vue';
 

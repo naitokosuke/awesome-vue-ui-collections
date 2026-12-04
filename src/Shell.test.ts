@@ -153,7 +153,7 @@ const SHELL_SELECTORS = [
   ".topbar",
   ".brand",
   ".topbar .switch input",
-  ".tab",
+  ".avc-tab",
   ".facet-label",
   ".radio-group label",
   ".head.corner",

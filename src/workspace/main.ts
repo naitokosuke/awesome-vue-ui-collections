@@ -1,4 +1,5 @@
 import "../tokens.css";
+import "../chrome.css";
 import { createApp } from "vue";
 import { createWebHistory, type Router } from "vue-router";
 import { handleHotUpdate, resolver } from "vue-router/auto-resolver";

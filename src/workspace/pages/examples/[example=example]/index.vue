@@ -27,5 +27,9 @@ const sections = computed(() =>
 </script>
 
 <template>
-  <IndexPage :title="example.name" :sections />
+  <IndexPage
+    :title="example.name"
+    :summary="`${workspaceLibraries.length} libraries build ${example.name}`"
+    :sections
+  />
 </template>

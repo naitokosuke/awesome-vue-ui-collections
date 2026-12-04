@@ -71,6 +71,11 @@ export interface MountContext {
    * built from the library's kit (src/workspace/kit.ts), with the library's own plugins and workarounds.
    */
   root?: Component;
+  /**
+   * It has a document to itself (the code page's frame), as an app does: it may set up the page as
+   * that app would, such as a dark mode on `<body>`, which shared pages keep away from.
+   */
+  standalone?: boolean;
 }
 
 /** The library's own component behind one demo row, as its docs name it. */

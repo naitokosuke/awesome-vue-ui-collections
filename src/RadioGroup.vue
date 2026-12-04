@@ -118,7 +118,9 @@ input:focus-visible + label {
 
   & label {
     flex: 1;
-    min-inline-size: 5ch;
+    /* Never narrower than its words, on one line: too many for the width scroll instead. */
+    min-inline-size: max-content;
+    white-space: nowrap;
     padding: 0 var(--avc-space-3);
     border-radius: var(--avc-radius-sm);
   }

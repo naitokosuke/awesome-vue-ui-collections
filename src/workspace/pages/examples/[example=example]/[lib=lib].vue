@@ -62,5 +62,8 @@ onBeforeUnmount(() => {
 .scope {
   min-block-size: calc(100dvh - var(--avc-chrome-size));
   color-scheme: normal;
+  /* The example is the library's UI, not the site's: in a UI font, as an app would be. */
+  font-family: var(--avc-font-sans);
+  line-height: normal;
 }
 </style>

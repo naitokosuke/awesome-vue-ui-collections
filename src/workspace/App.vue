@@ -83,10 +83,5 @@ watchEffect(() => {
   /* The chrome above the page, which a full-height page (the workspace) leaves room for. */
   --avc-crumbs-size: 2.75rem;
   --avc-chrome-size: calc(var(--avc-topbar-size) + var(--avc-crumbs-size));
-
-  min-block-size: 100dvh;
-  background: var(--avc-color-bg);
-  color: var(--avc-color-text);
-  font-family: var(--avc-font-sans);
 }
 </style>

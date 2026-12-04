@@ -114,7 +114,7 @@ const mountedLibraries = libraries.filter((lib) => lib.load);
  * (see useSelectionRect).
  */
 const tabs = useTemplateRef<HTMLElement>("tabs");
-const indicator = useSelectionRect(tabs, ".tab:has(:checked)", () => controls.kind);
+const indicator = useSelectionRect(tabs, ".avc-tab:has(:checked)", () => controls.kind);
 
 /**
  * Each tab's saved column order, as every column's position in it. The grid places a column's
@@ -194,27 +194,28 @@ function scopeAttrs(lib: Library) {
         type="button"
         aria-controls="options-dialog"
         aria-haspopup="dialog"
+        aria-label="options"
         class="options-toggle"
+        title="options"
         @click="optionsDialog?.showModal()"
       >
         <IconSlidersHorizontal aria-hidden="true" />
-        options
       </button>
     </TopBar>
 
-    <main class="page">
-      <h1 class="visually-hidden">Compare</h1>
+    <main class="page avc-page">
+      <h1 class="avc-visually-hidden">Compare</h1>
       <!-- Which libraries to show: a tab row of its own, separate from the demo options below. -->
-      <div ref="tabs" aria-label="Library kind" class="tabs" role="radiogroup">
-        <label v-for="group in groups" :key="group.kind" class="tab">
+      <div ref="tabs" aria-label="Library kind" class="avc-tabs" role="radiogroup">
+        <label v-for="group in groups" :key="group.kind" class="avc-tab">
           <input v-model="controls.kind" name="kind" type="radio" :value="group.kind">
           {{ KIND_LABELS[group.kind].name.toLowerCase() }}
-          <span class="muted">{{ group.columns.length }}</span>
+          <span class="avc-count">{{ group.columns.length }}</span>
         </label>
         <span
           v-if="indicator"
           aria-hidden="true"
-          class="tab-indicator"
+          class="avc-tab-indicator"
           :style="{ translate: `${indicator.x}px ${indicator.y + indicator.height}px`, width: `${indicator.width}px` }"
         />
       </div>
@@ -252,7 +253,7 @@ function scopeAttrs(lib: Library) {
                   <template v-if="option === 'default'">default</template>
                   <template v-else>
                     <span class="swatch" :style="{ background: option }" :title="COLOR_NAMES[option]" />
-                    <span class="visually-hidden">{{ COLOR_NAMES[option] }}</span>
+                    <span class="avc-visually-hidden">{{ COLOR_NAMES[option] }}</span>
                     <span class="swatch-code" :style="{ color: readableOn(option) }">{{ option }}</span>
                   </template>
                 </template>
@@ -262,7 +263,7 @@ function scopeAttrs(lib: Library) {
           <div class="facet phone-only">
             <span aria-hidden="true" class="facet-label">stats</span>
             <ToggleSwitch v-model="controls.stats">
-              <span class="visually-hidden">stats</span>
+              <span class="avc-visually-hidden">stats</span>
               <span class="stats-date">{{ npmFetchedAt ? `as of ${npmFetchedAt}` : "npm data unavailable" }}</span>
             </ToggleSwitch>
           </div>
@@ -360,7 +361,7 @@ function scopeAttrs(lib: Library) {
                 <span class="version">
                   <!-- The reason is spelled out for screen readers; sighted users get it as a tooltip. -->
                   <span v-if="errors[lib.id]" class="error" :title="errors[lib.id]">
-                    failed to load<span class="visually-hidden">: {{ errors[lib.id] }}</span>
+                    failed to load<span class="avc-visually-hidden">: {{ errors[lib.id] }}</span>
                   </span>
                   <template v-else>{{ lib.version ?? "—" }}</template>
                   <span
@@ -465,8 +466,9 @@ function scopeAttrs(lib: Library) {
       <div id="options-dialog-body" class="options-dialog-body" />
     </dialog>
 
-    <p id="reorder-help" class="visually-hidden">Drag, or press the left and right arrow keys, to move the column.</p>
-    <p aria-live="polite" class="visually-hidden">{{ announcement }}</p>
+    <p id="reorder-help" class="avc-visually-hidden"
+    >Drag, or press the left and right arrow keys, to move the column.</p>
+    <p aria-live="polite" class="avc-visually-hidden">{{ announcement }}</p>
 
     <div class="overlays">
       <div
@@ -490,25 +492,10 @@ function scopeAttrs(lib: Library) {
   display: flex;
   flex-direction: column;
   block-size: 100dvh;
-  background: var(--avc-color-bg);
-  color: var(--avc-color-text);
-  font-family: var(--avc-font-mono);
-  font-size: var(--avc-text-md);
-  line-height: var(--avc-leading-normal);
-  -webkit-font-smoothing: antialiased;
 }
 
 .muted {
   color: var(--avc-color-text-muted);
-}
-
-.visually-hidden {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* ---- page ---- */
@@ -520,74 +507,6 @@ function scopeAttrs(lib: Library) {
   min-block-size: 0;
   /* Only when the window is too short for the controls plus a usable table. */
   overflow-y: auto;
-  padding: var(--avc-space-4) var(--avc-space-6) var(--avc-space-6);
-}
-
-/* ---- kind tabs ---- */
-
-.tabs {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--avc-space-6);
-  border-block-end: 1px solid var(--avc-color-border);
-}
-
-.tab {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--avc-space-2);
-  margin-block-end: -1px;
-  padding-block: var(--avc-space-2);
-  border-block-end: 2px solid transparent;
-  color: var(--avc-color-text-muted);
-  cursor: pointer;
-
-  &:hover {
-    color: var(--avc-color-text);
-  }
-
-  &:has(:checked) {
-    color: var(--avc-color-text);
-    font-weight: var(--avc-weight-bold);
-  }
-
-  &:has(:focus-visible) {
-    outline: var(--avc-focus-ring);
-    outline-offset: 2px;
-  }
-
-  & input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  & .muted {
-    min-inline-size: 1.5em;
-    padding: 0 var(--avc-space-1);
-    border-radius: var(--avc-radius-full);
-    background: var(--avc-color-subtle);
-    font-size: var(--avc-text-sm);
-    font-weight: var(--avc-weight-regular);
-    text-align: center;
-  }
-}
-
-/* Covers the checked tab's transparent bottom border, which keeps the tab's height. */
-.tab-indicator {
-  position: absolute;
-  inset: 0 auto auto 0;
-  height: 2px;
-  margin-block-start: -2px;
-  background: var(--avc-color-text);
-  pointer-events: none;
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      translate 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-      width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
 }
 
 /* ---- demo options ---- */
@@ -1108,10 +1027,6 @@ fieldset.demo-picker,
     }
   }
 
-  .page {
-    padding-inline: var(--avc-space-4);
-  }
-
   /* The settings, in the options dialog: a sheet over the top of the page. Its head lines up with
      the top bar, the close button where the options button was. */
   .options-dialog {
@@ -1200,22 +1115,6 @@ fieldset.demo-picker,
       flex: 1;
       min-inline-size: 0;
     }
-  }
-
-  /* One line, scrolled sideways rather than wrapped. A scroll container may shrink below its
-     content in the page's flex column, hence flex-shrink here and on the picker. */
-  .tabs {
-    flex-shrink: 0;
-    flex-wrap: nowrap;
-    gap: 0 var(--avc-space-4);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .tab {
-    flex-shrink: 0;
-    margin-block-end: 0;
-    white-space: nowrap;
   }
 
   fieldset.demo-picker {

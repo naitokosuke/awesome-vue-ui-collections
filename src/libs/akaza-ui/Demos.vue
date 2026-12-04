@@ -18,13 +18,13 @@ const enabled = ref(true);
 <template>
   <DemoCells class="ak-demo" :class="`ak-size-${controls.size}`">
     <template #button="{ disabled }">
-      <Button class="control button primary" :disabled>{{ controls.label }}</Button>
+      <Button class="ak-control ak-button ak-primary" :disabled>{{ controls.label }}</Button>
     </template>
 
     <template #input="{ disabled }">
-      <Field class="field" label="Name" :ui="{ label: 'label' }" :disabled>
+      <Field class="field" label="Name" :ui="{ label: 'ak-label' }" :disabled>
         <template #default="{ controlProps }">
-          <Input v-bind="controlProps" v-model="name" class="control input" placeholder="Name" />
+          <Input v-bind="controlProps" v-model="name" class="ak-control input" placeholder="Name" />
         </template>
       </Field>
     </template>
@@ -42,7 +42,7 @@ const enabled = ref(true);
         aria-label="Fruit"
         placeholder="Fruit"
         :disabled
-        :ui="{ trigger: 'control trigger', content: 'ak-popup ak-listbox', option: 'option' }"
+        :ui="{ trigger: 'ak-control ak-trigger', content: 'ak-popup ak-listbox', option: 'ak-option' }"
       />
     </template>
 
@@ -51,7 +51,7 @@ const enabled = ref(true);
         v-model="enabled"
         label="Notifications"
         :disabled
-        :ui="{ wrapper: 'switch-row', root: 'switch', thumb: 'thumb' }"
+        :ui="{ wrapper: 'ak-switch-row', root: 'ak-switch', thumb: 'ak-thumb' }"
       />
     </template>
 
@@ -63,15 +63,15 @@ const enabled = ref(true);
       <Dialog
         title="Akaza UI"
         :teleport="overlayTarget"
-        :ui="{ overlay: 'backdrop', content: 'ak-popup ak-dialog', title: 'title', description: 'text' }"
+        :ui="{ overlay: 'ak-backdrop', content: 'ak-popup ak-dialog', title: 'ak-title', description: 'ak-text' }"
       >
         <template #trigger="{ open }">
-          <Button class="control button" :disabled @click="open">Open dialog</Button>
+          <Button class="ak-control ak-button" :disabled @click="open">Open dialog</Button>
         </template>
         <template #description>This dialog is teleported into the Akaza UI overlay host.</template>
         <template #footer="{ close }">
-          <div class="actions">
-            <Button class="control button" @click="close()">Close</Button>
+          <div class="ak-actions">
+            <Button class="ak-control ak-button" @click="close()">Close</Button>
           </div>
         </template>
       </Dialog>
@@ -104,7 +104,7 @@ const enabled = ref(true);
  * Classes passed through `ui` land on elements Akaza UI renders (some teleported), so they
  * are styled here, unscoped under the library's own scope.
  */
-[data-lib='akaza-ui'] .control {
+[data-lib='akaza-ui'] .ak-control {
   box-sizing: border-box;
   height: var(--ak-height);
   padding: 0 12px;
@@ -115,43 +115,43 @@ const enabled = ref(true);
   font: inherit;
 }
 
-[data-lib='akaza-ui'] .control:focus-visible,
-[data-lib='akaza-ui'] .switch:focus-visible {
+[data-lib='akaza-ui'] .ak-control:focus-visible,
+[data-lib='akaza-ui'] .ak-switch:focus-visible {
   outline: 2px solid var(--hl-focus);
   outline-offset: 1px;
 }
 
-[data-lib='akaza-ui'] .control:disabled,
-[data-lib='akaza-ui'] .control[data-akaza-disabled],
-[data-lib='akaza-ui'] .switch:disabled {
+[data-lib='akaza-ui'] .ak-control:disabled,
+[data-lib='akaza-ui'] .ak-control[data-akaza-disabled],
+[data-lib='akaza-ui'] .ak-switch:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-[data-lib='akaza-ui'] .button {
+[data-lib='akaza-ui'] .ak-button {
   cursor: pointer;
 }
 
-[data-lib='akaza-ui'] .button:not(:disabled):hover {
+[data-lib='akaza-ui'] .ak-button:not(:disabled):hover {
   background: var(--hl-hover);
 }
 
-[data-lib='akaza-ui'] .primary {
+[data-lib='akaza-ui'] .ak-primary {
   border-color: var(--hl-accent);
   background: var(--hl-accent);
   color: var(--hl-accent-fg);
 }
 
-[data-lib='akaza-ui'] .primary:not(:disabled):hover {
+[data-lib='akaza-ui'] .ak-primary:not(:disabled):hover {
   background: var(--hl-accent);
   opacity: 0.85;
 }
 
-[data-lib='akaza-ui'] .label {
+[data-lib='akaza-ui'] .ak-label {
   color: var(--hl-muted);
 }
 
-[data-lib='akaza-ui'] .trigger {
+[data-lib='akaza-ui'] .ak-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -160,16 +160,16 @@ const enabled = ref(true);
   cursor: pointer;
 }
 
-[data-lib='akaza-ui'] .trigger .akaza-select-placeholder {
+[data-lib='akaza-ui'] .ak-trigger .akaza-select-placeholder {
   color: var(--hl-muted);
 }
 
-[data-lib='akaza-ui'] .switch-row {
+[data-lib='akaza-ui'] .ak-switch-row {
   align-items: center;
   gap: 8px;
 }
 
-[data-lib='akaza-ui'] .switch {
+[data-lib='akaza-ui'] .ak-switch {
   position: relative;
   flex: none;
   width: calc(var(--ak-height) * 1.5);
@@ -181,11 +181,11 @@ const enabled = ref(true);
   cursor: pointer;
 }
 
-[data-lib='akaza-ui'] .switch[data-akaza-state='checked'] {
+[data-lib='akaza-ui'] .ak-switch[data-akaza-state='checked'] {
   background: var(--hl-accent);
 }
 
-[data-lib='akaza-ui'] .thumb {
+[data-lib='akaza-ui'] .ak-thumb {
   display: block;
   width: calc(var(--ak-height) * 0.75 - 4px);
   height: calc(var(--ak-height) * 0.75 - 4px);
@@ -195,7 +195,7 @@ const enabled = ref(true);
   transition: transform 0.15s;
 }
 
-[data-lib='akaza-ui'] .thumb[data-akaza-state='checked'] {
+[data-lib='akaza-ui'] .ak-thumb[data-akaza-state='checked'] {
   transform: translateX(calc(var(--ak-height) * 0.75 + 2px));
 }
 
@@ -222,22 +222,22 @@ const enabled = ref(true);
   padding: 4px;
 }
 
-[data-lib='akaza-ui'] .option {
+[data-lib='akaza-ui'] .ak-option {
   padding: 6px 8px;
   border-radius: 4px;
   cursor: pointer;
   outline: none;
 }
 
-[data-lib='akaza-ui'] .option[data-akaza-highlighted] {
+[data-lib='akaza-ui'] .ak-option[data-akaza-highlighted] {
   background: var(--hl-hover);
 }
 
-[data-lib='akaza-ui'] .option[data-akaza-state='checked'] {
+[data-lib='akaza-ui'] .ak-option[data-akaza-state='checked'] {
   font-weight: 600;
 }
 
-[data-lib='akaza-ui'] .backdrop {
+[data-lib='akaza-ui'] .ak-backdrop {
   background: rgb(0 0 0 / 0.4);
 }
 
@@ -246,17 +246,17 @@ const enabled = ref(true);
   padding: 20px;
 }
 
-[data-lib='akaza-ui'] .title {
+[data-lib='akaza-ui'] .ak-title {
   margin: 0 0 8px;
   font-size: 18px;
 }
 
-[data-lib='akaza-ui'] .text {
+[data-lib='akaza-ui'] .ak-text {
   margin: 0;
   color: var(--hl-muted);
 }
 
-[data-lib='akaza-ui'] .actions {
+[data-lib='akaza-ui'] .ak-actions {
   display: flex;
   justify-content: flex-end;
   margin-top: 16px;

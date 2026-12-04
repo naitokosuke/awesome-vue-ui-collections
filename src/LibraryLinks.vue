@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import IconBookOpen from "~icons/lucide/book-open";
+import IconCode from "~icons/lucide/code";
 import IconGithub from "~icons/lucide/github";
 import IconLayoutDashboard from "~icons/lucide/layout-dashboard";
 import IconPackage from "~icons/lucide/package";
 import type { Column } from "./board";
 
-defineProps<{ lib: Pick<Column, "id" | "kind" | "name" | "docs" | "package" | "github" | "load"> }>();
+const { codeLink = true } = defineProps<{
+  lib: Pick<Column, "id" | "kind" | "name" | "docs" | "package" | "github" | "load">;
+  /** Off on the code page itself. */
+  codeLink?: boolean;
+}>();
 
 const base = import.meta.env.BASE_URL;
 </script>
@@ -21,6 +26,15 @@ const base = import.meta.env.BASE_URL;
       :aria-label="`${lib.name} example workspace`"
     >
       <IconLayoutDashboard aria-hidden="true" />
+    </a>
+    <!-- Its code for each part, beside another library of its kind (src/code). -->
+    <a
+      v-if="lib.load && codeLink"
+      :href="`${base}code/?libs=${lib.id}`"
+      :title="`${lib.name} code`"
+      :aria-label="`${lib.name} code`"
+    >
+      <IconCode aria-hidden="true" />
     </a>
     <a
       :href="lib.docs"

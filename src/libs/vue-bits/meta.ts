@@ -15,5 +15,6 @@ export const meta: LibraryMeta = {
     select: { name: "OptionWheel", docs: "https://vue-bits.dev/components/option-wheel" },
   },
   // The Tailwind entry compiled by @tailwindcss/vite
-  cssMatch: ["/src/libs/vue-bits/style.css"],
+  // Its components' own unscoped <style> blocks, as copied from upstream, are scoped with the rest.
+  cssMatch: ["/src/libs/vue-bits/style.css", "/src/libs/vue-bits/ui/"],
 };
