@@ -42,11 +42,10 @@ const current = computed(() => kinds.value.find((group) => group.kind === contro
 /** The tab's parts: its kind's (KIND_PARTS) that any of its libraries provides (a library without one says so in its pane). */
 const subjects = computed(
   () =>
-    ["Setup", ...KIND_PARTS[current.value.kind].filter((part) => current.value.libs.some((lib) => provides(lib.id, part)))] as [
-      Subject,
-      Subject,
-      ...Subject[],
-    ],
+    [
+      "Setup",
+      ...KIND_PARTS[current.value.kind].filter((part) => current.value.libs.some((lib) => provides(lib.id, part))),
+    ] as [Subject, Subject, ...Subject[]],
 );
 /** The part shown: the one picked, or the tab's first when it has no such part. */
 const subject = computed<Subject>({
@@ -94,7 +93,8 @@ watch(
     if (!label || !box) return;
     const { left, right } = label.getBoundingClientRect();
     const bounds = box.getBoundingClientRect();
-    if (left < bounds.left || right > bounds.right) box.scrollLeft += left - bounds.left - (bounds.width - (right - left)) / 2;
+    if (left < bounds.left || right > bounds.right)
+      box.scrollLeft += left - bounds.left - (bounds.width - (right - left)) / 2;
   },
   { immediate: true },
 );
