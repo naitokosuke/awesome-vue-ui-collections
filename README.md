@@ -61,7 +61,18 @@ The example is mounted through the library's own adapter (`mount()` with a `root
 Each example's browser test drives every kit through the same steps (for todos: add, check off, switch views, edit in the dialog), and the shared test fails for a library with demos but no kit
 
 The page is one app routed by [Vue Router](https://router.vuejs.org/) 5 with its experimental features: file-based routes from `src/workspace/pages`, the experimental resolver (`experimental_createRouter`), param parsers (`src/workspace/params`) that only match a real example and library, and a data loader that loads the library before its page shows
-The site is static, so the build copies `examples/index.html` to every route's path (`build/example-routes.ts`)
+The pages are prebuilt with no fallback, so the build copies `examples/index.html` to every route's path (`build/example-routes.ts`), each with its own title and link preview
+
+## Link previews
+
+Every page, every example and every library's build of it has its own preview image, so a shared link shows what it points to
+`src/social.ts` lists the pages and what each preview says, from the libraries' and examples' `meta.ts`
+
+- `build/social-tags.ts` writes each page's `og:*` and `twitter:card` tags at build time
+- `routes/og/[...path].ts` draws the 1200 × 630 PNG with [Void's `OgImageResponse`](https://void.cloud/guide/og-images): the page's headline, the libraries' own logos and the top bar's tabs, in Geist Mono
+- The images are cached at the edge until the next deploy, and the pages' and examples' ones are drawn while it deploys (`void.config.ts`)
+
+Run `vp build` and `vp preview`, then open `/og/index.png` or `/og/examples/todos/vuetify.png` to see one
 
 ## How libraries share one page
 

@@ -52,6 +52,7 @@
     "vuetify": "^4.3.3"
   },
   "devDependencies": {
+    "@fontsource/geist-mono": "^5.3.0",
     "@iconify-json/logos": "^1.2.21",
     "@iconify-json/lucide": "^1.2.154",
     "@iconify-json/simple-icons": "^1.2.105",
