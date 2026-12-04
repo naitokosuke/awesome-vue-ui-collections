@@ -123,7 +123,8 @@ const setFilter = (value: string) => (statusFilter.value = value as Status | "al
 .workspace {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  min-block-size: calc(100dvh - var(--avc-topbar-size));
+  /* Fills the window under the page's chrome (the examples app sets its size; none in tests). */
+  min-block-size: calc(100dvh - var(--avc-chrome-size, 0px));
   background: var(--avc-color-surface);
   color: var(--avc-color-text);
 }

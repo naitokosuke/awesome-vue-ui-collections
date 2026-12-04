@@ -24,7 +24,6 @@ const sections = computed(() =>
   <IndexPage
     :title="example.name"
     :lead="`${example.description} Pick a library to see it built from that library's components.`"
-    :back="{ to: examplePath(), label: 'Examples' }"
     :sections
   />
 </template>

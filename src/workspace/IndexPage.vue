@@ -1,10 +1,8 @@
 <!-- A listing under `/examples/`: a heading, then sections of link cards. -->
 <script setup lang="ts">
-import { watchEffect } from "vue";
 import { RouterLink } from "vue-router";
 import LibraryLogo from "../LibraryLogo.vue";
 import type { Library } from "../libs/types";
-import BackLink from "./BackLink.vue";
 
 export interface IndexCard {
   to: string;
@@ -14,22 +12,15 @@ export interface IndexCard {
   lib?: Library;
 }
 
-const props = defineProps<{
+defineProps<{
   title: string;
   lead: string;
-  /** Up one level, with its label. */
-  back?: { to: string; label: string };
   sections: { title?: string; cards: IndexCard[] }[];
 }>();
-
-watchEffect(() => {
-  document.title = [props.title, props.back?.label, "awesome-vue-ui-collections"].filter(Boolean).join(" · ");
-});
 </script>
 
 <template>
   <main class="index">
-    <BackLink v-if="back" :to="back.to">{{ back.label }}</BackLink>
     <h1>{{ title }}</h1>
     <p class="muted">{{ lead }}</p>
     <section v-for="(section, i) in sections" :key="section.title ?? i">
@@ -88,6 +79,7 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: var(--avc-space-1);
+  box-sizing: border-box;
   block-size: 100%;
   padding: var(--avc-space-3);
   border: 1px solid var(--avc-color-border);

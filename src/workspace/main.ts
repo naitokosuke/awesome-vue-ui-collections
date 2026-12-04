@@ -15,4 +15,6 @@ const app = createApp(App);
 // still typed for the classic one.
 app.use(DataLoaderPlugin, { router: router as unknown as Router });
 app.use(router);
+// Rendered once the first route (and its loader) has resolved: the page appears whole, not in pieces.
+await router.isReady();
 app.mount("#app");
