@@ -13,6 +13,8 @@ import { usageModules } from "./build/usage-modules.ts";
 import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
+import { socialTags, withSocialTags } from "./build/social-tags.ts";
+import { socialCard, socialData } from "./src/social.ts";
 import type { LibraryMeta } from "./src/libs/types.ts";
 import type { ExampleMeta } from "./src/workspace/examples/types.ts";
 
@@ -28,6 +30,10 @@ const metas: LibraryMeta[] = await Promise.all(
 const examples: ExampleMeta[] = await Promise.all(
   globSync("src/workspace/examples/*/meta.ts").map(async (file) => (await import(pathToFileURL(file).href)).meta),
 );
+
+/** What each page's link preview says (src/social.ts); routes/og draws the images from the same. */
+const social = socialData(metas, examples);
+const socialCardOf = (path: string) => socialCard(path, social);
 
 /** Components a library's CLI copied in (shadcn-vue, Inspira UI, …), kept as upstream wrote them. */
 const vendored = "src/libs/*/ui/**";
@@ -93,7 +99,13 @@ export default defineConfig({
         example.id,
         ...metas.filter((meta) => !meta.withoutDemos).map((meta) => `${example.id}/${meta.id}`),
       ]),
+      (html, path) => {
+        const card = socialCardOf(path);
+        return card ? withSocialTags(html, card) : html;
+      },
     ),
+    // Each page's title and link preview tags, from the same list (src/social.ts).
+    socialTags(socialCardOf),
     // Iconify icons as Vue components (`~icons/<set>/<name>`), inlined at build time.
     Icons({ compiler: "vue3" }),
     // Nuxt UI (Tailwind CSS v4 + auto-imported `U*` components). Its CSS is scoped like any other library.
