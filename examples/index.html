@@ -11,6 +11,11 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/workspace/main.ts"></script>
     <style>
+      /* Short pages and long ones are the same width, so moving between them moves nothing sideways. */
+      html {
+        scrollbar-gutter: stable;
+      }
+
       body {
         margin: 0;
       }
