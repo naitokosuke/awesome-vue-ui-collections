@@ -22,7 +22,8 @@ export function exampleRoutes(routes: string[]): Plugin {
       });
     },
     writeBundle({ dir }) {
-      if (!dir) return;
+      // The pages are in the client's output only, not the worker's (voidPlugin).
+      if (!dir || this.environment.name !== "client") return;
       for (const route of routes) {
         mkdirSync(join(dir, "examples", route), { recursive: true });
         copyFileSync(join(dir, "examples/index.html"), join(dir, "examples", route, "index.html"));

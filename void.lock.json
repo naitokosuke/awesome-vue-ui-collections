@@ -2,7 +2,8 @@
   "version": 1,
   "source": {},
   "resolved": {
-    "account_id": "2490abe091582fd4dba33db2524550dd"
+    "account_id": "2490abe091582fd4dba33db2524550dd",
+    "compatibility_date": "2026-03-24"
   },
-  "text": "{\n  \"account_id\": \"2490abe091582fd4dba33db2524550dd\"\n}\n"
+  "text": "{\n  \"account_id\": \"2490abe091582fd4dba33db2524550dd\",\n  \"compatibility_date\": \"2026-03-24\"\n}\n"
 }
