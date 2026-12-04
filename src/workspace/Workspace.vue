@@ -1,5 +1,5 @@
 <!--
-  The workspace: a Notion-like task database with four views. Written once against the kit
+  The workspace: a task database with four views. Written once against the kit
   contract (kit.ts); every library's page renders this same component with its own primitives.
 -->
 <script setup lang="ts">

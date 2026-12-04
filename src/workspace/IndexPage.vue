@@ -3,12 +3,14 @@
 import { RouterLink } from "vue-router";
 import LibraryLogo from "../LibraryLogo.vue";
 import type { Library } from "../libs/types";
+import { travelName } from "./travel";
 
 export interface IndexCard {
   to: string;
   name: string;
-  description?: string;
-  /** Shows the library's logo. */
+  /** The name's view-transition name (travel.ts), shared with the page the card leads to. */
+  travel: string;
+  /** Shows the library's logo, which travels too. */
   lib?: Library;
 }
 
@@ -29,10 +31,9 @@ defineProps<{
         <li v-for="card in section.cards" :key="card.to">
           <RouterLink class="card" :to="card.to">
             <span class="name">
-              <LibraryLogo v-if="card.lib" :lib="card.lib" />
-              {{ card.name }}
+              <LibraryLogo v-if="card.lib" :lib="card.lib" :data-travel="travelName.libLogo(card.lib.id)" />
+              <span :data-travel="card.travel">{{ card.name }}</span>
             </span>
-            <span v-if="card.description" class="muted">{{ card.description }}</span>
           </RouterLink>
         </li>
       </ul>

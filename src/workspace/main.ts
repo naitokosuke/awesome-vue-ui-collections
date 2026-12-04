@@ -15,6 +15,7 @@ const app = createApp(App);
 // still typed for the classic one.
 app.use(DataLoaderPlugin, { router: router as unknown as Router });
 app.use(router);
-// Rendered once the first route (and its loader) has resolved: the page appears whole, not in pieces.
-await router.isReady();
+// Mounted at once, in this render-blocking script, so the chrome (top bar and breadcrumb, all that
+// travels from the other pages) is there for the incoming view transition; the page below it follows
+// when the first route has loaded.
 app.mount("#app");

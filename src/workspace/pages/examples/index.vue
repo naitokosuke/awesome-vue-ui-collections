@@ -2,8 +2,9 @@
 import { EXAMPLES } from "../../examples";
 import IndexPage from "../../IndexPage.vue";
 import { examplePath } from "../../kits";
+import { travelName } from "../../travel";
 
-const cards = EXAMPLES.map(({ id, name, description }) => ({ to: examplePath(id), name, description }));
+const cards = EXAMPLES.map(({ id, name }) => ({ to: examplePath(id), name, travel: travelName.example(id) }));
 </script>
 
 <template>
