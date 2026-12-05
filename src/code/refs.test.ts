@@ -41,7 +41,9 @@ describe("licenseOf", () => {
   });
 
   test("fills in the installed version, and is null without one for a versioned link", () => {
-    expect(licenseOf("vuetify", "4.3.6")?.url).toBe("https://github.com/vuetifyjs/vuetify/blob/v4.3.6/packages/vuetify/LICENSE.md");
+    expect(licenseOf("vuetify", "4.3.6")?.url).toBe(
+      "https://github.com/vuetifyjs/vuetify/blob/v4.3.6/packages/vuetify/LICENSE.md",
+    );
     expect(licenseOf("vuetify", null)).toBeNull();
   });
 });
