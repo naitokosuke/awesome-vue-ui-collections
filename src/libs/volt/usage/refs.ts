@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (name: string) => `https://volt.primevue.org/${name}`;
 // The copy in this repository is what runs.
@@ -29,4 +29,11 @@ export const refs: UsageRefs = {
     secondaryButton,
     button,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2018-2025 PrimeTek",
+  url: "https://github.com/primefaces/primevue/blob/master/LICENSE.md",
 };

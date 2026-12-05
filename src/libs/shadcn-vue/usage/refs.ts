@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (name: string) => `https://www.shadcn-vue.com/docs/components/${name}`;
 // The copy in this repository is what runs.
@@ -51,4 +51,11 @@ export const refs: UsageRefs = {
     { name: "DialogClose", docs: docs("dialog"), source: source("dialog/DialogClose.vue") },
   ],
   Progress: [{ name: "Progress", docs: docs("progress"), source: source("progress/Progress.vue") }, button],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2023 unovue",
+  url: "https://github.com/unovue/shadcn-vue/blob/dev/LICENSE",
 };

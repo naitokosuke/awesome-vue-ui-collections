@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 // Copied from registry/new-york/<folder>/ at this commit.
 const sha = "cdcade414e86e6ce71783f9fda19d31410570cbb";
@@ -16,4 +16,11 @@ export const refs: UsageRefs = {
   TextAnimation: [ref("SplitText", "split-text", "text-animations/split-text")],
   Background: [ref("Aurora", "aurora", "backgrounds/aurora")],
   Animation: [ref("Magnet", "magnet", "animations/magnet")],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2026-current Vinayak Kulkarni <inbox.vinayak@gmail.com>",
+  url: `https://github.com/vinayakkulkarni/nxui/blob/${sha}/LICENSE`,
 };

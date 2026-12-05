@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://www.naiveui.com/en-US/components/${page}`;
 const source = (path: string) => `https://github.com/tusen-ai/naive-ui/blob/v{version}/src/${path}`;
@@ -31,4 +31,11 @@ export const refs: UsageRefs = {
     NSpace,
     NButton,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2021 TuSimple",
+  url: "https://github.com/tusen-ai/naive-ui/blob/v{version}/LICENSE",
 };

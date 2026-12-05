@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const ref = (name: string, page: string, file: string) => ({
   name,
@@ -22,4 +22,11 @@ export const refs: UsageRefs = {
   Card: [ref("UCard", "card", "Card"), badge],
   Dialog: [ref("UModal", "modal", "Modal"), button, input],
   Progress: [ref("UProgress", "progress", "Progress"), button],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2023 Nuxt",
+  url: "https://github.com/nuxt/ui/blob/v{version}/LICENSE.md",
 };

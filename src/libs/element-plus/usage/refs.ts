@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://element-plus.org/en-US/component/${page}.html`;
 const source = (path: string) =>
@@ -31,4 +31,11 @@ export const refs: UsageRefs = {
     ElSpace,
     ElButton,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2020-PRESENT Element Plus",
+  url: "https://github.com/element-plus/element-plus/blob/{version}/LICENSE",
 };

@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://ui-sdk.dev/docs/vue/components/${page}`;
 const source = (file: string) =>
@@ -48,4 +48,11 @@ export const refs: UsageRefs = {
     { name: "ProgressIndicator", docs: docs("progress"), source: source("progress.ts") },
     button,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "Apache-2.0",
+  copyright: "Copyright 2026 Vercel, Inc.",
+  url: "https://github.com/vercel-labs/ui/blob/@ui-sdk/vue@{version}/LICENSE",
 };

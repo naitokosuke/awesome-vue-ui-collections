@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (path: string) => `https://inspira-ui.com/docs/en/components/${path}`;
 // Upstream, at the commit the copies in ../ui were taken from.
@@ -33,4 +33,11 @@ export const refs: UsageRefs = {
   Animation: [
     { name: "BorderBeam", docs: docs("special-effects/border-beam"), source: source("border-beam/BorderBeam.vue") },
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2024-2026 rahulv.dev",
+  url: "https://github.com/unovue/inspira-ui/blob/cc384ec9d240bbbadb6b8e7375d20d3657f071a7/LICENSE",
 };

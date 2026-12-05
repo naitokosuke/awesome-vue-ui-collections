@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://tdesign.tencent.com/vue-next/components/${page}`;
 const source = (path: string) =>
@@ -27,4 +27,11 @@ export const refs: UsageRefs = {
   Card: [TSpace, { name: "TCard", docs: docs("card"), source: source("card/card.tsx") }, TTag],
   Dialog: [TButton, { name: "TDialog", docs: docs("dialog"), source: source("dialog/dialog.tsx") }, TInput],
   Progress: [TSpace, { name: "TProgress", docs: docs("progress"), source: source("progress/progress.tsx") }, TButton],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2021-present TDesign",
+  url: "https://github.com/Tencent/tdesign-vue-next/blob/tdesign-vue-next@{version}/LICENSE",
 };

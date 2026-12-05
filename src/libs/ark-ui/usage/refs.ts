@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const ref = (name: string, page: string, file: string, dir = page) => ({
   name,
@@ -72,4 +72,11 @@ export const refs: UsageRefs = {
     ref("Progress.Track", "progress-linear", "progress-track", "progress"),
     ref("Progress.Range", "progress-linear", "progress-range", "progress"),
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2024 Chakra Systems Inc.",
+  url: "https://github.com/chakra-ui/ark/blob/@ark-ui/vue@{version}/LICENSE",
 };

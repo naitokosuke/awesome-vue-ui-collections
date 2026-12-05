@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://0.vuetifyjs.com/components/${page}`;
 const source = (path: string) => `https://github.com/vuetifyjs/0/blob/v{version}/packages/0/src/components/${path}`;
@@ -44,4 +44,11 @@ export const refs: UsageRefs = {
     { name: "Progress.Fill", docs: docs("semantic/progress"), source: source("Progress/ProgressFill.vue") },
     button,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2016-now Vuetify, LLC",
+  url: "https://github.com/vuetifyjs/0/blob/v{version}/packages/0/LICENSE.md",
 };

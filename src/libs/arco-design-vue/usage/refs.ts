@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://arco.design/vue/en-US/component/${page}`;
 const source = (path: string) =>
@@ -29,4 +29,11 @@ export const refs: UsageRefs = {
   Card: [ASpace, { name: "ACard", docs: docs("card"), source: source("card/card.tsx") }, ATag],
   Dialog: [AButton, { name: "AModal", docs: docs("modal"), source: source("modal/modal.vue") }, AInput],
   Progress: [ASpace, { name: "AProgress", docs: docs("progress"), source: source("progress/progress.vue") }, AButton],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2021 Bytedance, Inc. and its affiliates.",
+  url: "https://github.com/arco-design/arco-design-vue/blob/{version}/LICENSE",
 };
