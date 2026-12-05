@@ -20,7 +20,7 @@
     "@ui-sdk/core": "0.1.0-beta.24",
     "@ui-sdk/vue": "0.1.0-beta.24",
     "@varlet/ui": "^3.20.12",
-    "@vizejs/ui": "^0.826.0",
+    "@vizejs/ui": "^0.842.0",
     "@vuetify/v0": "^1.4.0",
     "@vueuse/core": "^15.1.0",
     "ai": "^7.1.0",
@@ -57,8 +57,8 @@
     "@iconify-json/lucide": "^1.2.163",
     "@iconify-json/simple-icons": "^1.2.105",
     "@types/node": "^26.6.11",
-    "@vitest/browser-playwright": "5.1.1",
-    "@vizejs/vite-plugin": "0.826.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vizejs/vite-plugin": "0.842.0",
     "lightningcss": "^1.33.0",
     "playwright": "^1.65.2",
     "shadcn-vue": "^2.9.0",
@@ -66,8 +66,8 @@
     "unplugin-icons": "^24.0.0",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vize": "0.826.0",
+    "vize": "0.842.0",
     "void": "^1.13.1"
   },
-  "packageManager": "pnpm@12.9.0"
+  "packageManager": "pnpm@12.26.0"
 }
