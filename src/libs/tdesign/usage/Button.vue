@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <t-space break-line>
-    <t-button theme="primary" @click="count++">Save</t-button>
+    <t-button theme="primary" @click="count++">Click</t-button>
     <t-button theme="default">Cancel</t-button>
     <t-button theme="default" variant="text">Skip</t-button>
     <t-button theme="danger">Delete</t-button>
