@@ -128,3 +128,8 @@ export interface Library extends LibraryMeta {
   /** Its logo, as a URL: src/libs/<id>/logo.svg (or .png / .ico where it has no SVG); null without one. */
   logo: string | null;
 }
+
+/** The site's library order: by kind (in KINDS order), then by each meta's `order`. */
+export function compareLibraries(a: LibraryMeta, b: LibraryMeta) {
+  return KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.order - b.order || a.id.localeCompare(b.id);
+}

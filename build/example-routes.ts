@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite-plus";
 
@@ -8,8 +8,9 @@ import type { Plugin } from "vite-plus";
  * when building, and the dev server answers those paths with it.
  *
  * @param routes Paths under `/examples/`, without slashes around them, e.g. `todos` or `todos/vuetify`.
+ * @param rewrite Makes a route's copy its own (its title and link preview), given its path, e.g. `/examples/todos/`.
  */
-export function exampleRoutes(routes: string[]): Plugin {
+export function exampleRoutes(routes: string[], rewrite: (html: string, path: string) => string): Plugin {
   return {
     name: "example-routes",
     configureServer(server) {
@@ -24,9 +25,10 @@ export function exampleRoutes(routes: string[]): Plugin {
     writeBundle({ dir }) {
       // The pages are in the client's output only, not the worker's (voidPlugin).
       if (!dir || this.environment.name !== "client") return;
+      const html = readFileSync(join(dir, "examples/index.html"), "utf8");
       for (const route of routes) {
         mkdirSync(join(dir, "examples", route), { recursive: true });
-        copyFileSync(join(dir, "examples/index.html"), join(dir, "examples", route, "index.html"));
+        writeFileSync(join(dir, "examples", route, "index.html"), rewrite(html, `/examples/${route}/`));
       }
     },
   };
