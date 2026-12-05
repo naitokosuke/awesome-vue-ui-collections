@@ -53,12 +53,12 @@ const style = {
 
 // Vize's Vite+ helper adds its Vue compiler plugin and splits the work with Vite+'s own tools:
 // `.vue` files are formatted by Vize (Oxfmt skips them) and linted by Vize's Patina alongside
-// Oxlint, with Oxlint's overlapping `vue/*` rules turned off. `vp run check` runs all of it,
-// plus `vize check` for types.
+// Oxlint, with Oxlint's overlapping `vue/*` rules turned off. `vp run check` runs all of it.
+// Types are checked by tsrs (`vp run typecheck`, below) rather than `vize check`.
 export default defineConfig({
   // Nuxt UI ships its components as `.vue` files, so node_modules isn't excluded.
   compiler: { exclude: [] },
-  typecheck: true,
+  typecheck: false,
   lint: {
     vue: {
       preset: "happy-path",
@@ -80,6 +80,8 @@ export default defineConfig({
   },
   run: {
     tasks: {
+      // tsrs reads `.vue` files through the content mapper in tsconfig.json (`contentMappers`), which runs Vize.
+      typecheck: { command: "tsrs --noEmit --fast --runExternalCode -p tsconfig.json", cache: false },
       build: { command: "vp run typecheck && vp build", cache: false },
     },
   },
