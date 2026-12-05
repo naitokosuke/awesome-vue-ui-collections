@@ -7,7 +7,7 @@ const count = ref(0);
 
 <template>
   <div class="flex flex-wrap gap-3">
-    <Button @click="count++">Save</Button>
+    <Button @click="count++">Click</Button>
     <Button variant="outline">Cancel</Button>
     <Button variant="ghost">Skip</Button>
     <Button variant="destructive">Delete</Button>

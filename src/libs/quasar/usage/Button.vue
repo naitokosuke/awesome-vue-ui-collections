@@ -7,7 +7,7 @@ const count = ref(0);
 
 <template>
   <div class="row q-gutter-sm">
-    <q-btn color="primary" label="Save" @click="count++" />
+    <q-btn color="primary" label="Click" @click="count++" />
     <q-btn label="Cancel" />
     <q-btn flat label="Skip" />
     <q-btn color="negative" flat label="Delete" />

@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <var-space>
-    <var-button type="primary" @click="count++">Save</var-button>
+    <var-button type="primary" @click="count++">Click</var-button>
     <var-button>Cancel</var-button>
     <var-button text>Skip</var-button>
     <var-button text type="danger">Delete</var-button>

@@ -7,7 +7,7 @@ const count = ref(0);
 
 <template>
   <div class="row">
-    <o-button variant="primary" @click="count++">Save</o-button>
+    <o-button variant="primary" @click="count++">Click</o-button>
     <o-button>Cancel</o-button>
     <o-button class="text">Skip</o-button>
     <o-button variant="danger">Delete</o-button>

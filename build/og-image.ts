@@ -2,41 +2,26 @@
  * Each page's link preview image, 1200 × 630: `/og/index.png` for the comparison,
  * `/og/examples/todos/vuetify.png` for one library's build of an example (src/social.ts lists them).
  * Drawn from the libraries' and examples' own metadata, in the site's look: dark, monospace, the
- * three-bar mark.
+ * three-bar mark. build/og-images.ts renders it at build time.
  */
-import { defineHandler } from "void";
+import { existsSync, readFileSync } from "node:fs";
 import { html, type HtmlEscapedString } from "void/html";
-import { OgImageResponse } from "void/image";
-import geist400 from "@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2?inline";
-import geist500 from "@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2?inline";
-import geist700 from "@fontsource/geist-mono/files/geist-mono-latin-700-normal.woff2?inline";
-import { DEMOS, KINDS, type LibraryMeta } from "../../src/libs/types.ts";
-import { ofKind, pageOfImage, socialCard, socialData, type SocialCard, type Tab } from "../../src/social.ts";
-import type { ExampleMeta } from "../../src/workspace/examples/types.ts";
+import { DEMOS, KINDS, type LibraryMeta } from "../src/libs/types.ts";
+import { ofKind, type SocialCard, type SocialData, type Tab } from "../src/social.ts";
 
-const data = socialData(
-  Object.values(import.meta.glob<LibraryMeta>("../../src/libs/*/meta.ts", { eager: true, import: "meta" })),
-  Object.values(
-    import.meta.glob<ExampleMeta>("../../src/workspace/examples/*/meta.ts", { eager: true, import: "meta" }),
-  ),
-);
+const LOGO_TYPES = { svg: "image/svg+xml", png: "image/png", ico: "image/x-icon" };
+const logos = new Map<string, string | undefined>();
 
-/** Each library's logo as a data URL: the renderer loads nothing else. */
-const logos = import.meta.glob<string>("../../src/libs/*/logo.{svg,png,ico}", {
-  eager: true,
-  import: "default",
-  query: "?inline",
-});
-const logoOf = (lib: LibraryMeta) =>
-  Object.entries(logos).find(([path]) => path.startsWith(`../../src/libs/${lib.id}/logo.`))?.[1];
-
-/** Bundled, so a render looks the same locally (Chromium) and deployed (Browser Run), with nothing to fetch. */
-const bytes = (dataUrl: string) => Uint8Array.from(atob(dataUrl.split(",")[1] ?? ""), (char) => char.charCodeAt(0));
-const fonts = [
-  { name: "Geist Mono", weight: 400, data: bytes(geist400) },
-  { name: "Geist Mono", weight: 500, data: bytes(geist500) },
-  { name: "Geist Mono", weight: 700, data: bytes(geist700) },
-] as const;
+/** A library's logo (src/libs/<id>/logo.*) as a data URL: the page loads nothing else. */
+function logoOf(lib: LibraryMeta) {
+  if (!logos.has(lib.id)) {
+    const found = Object.entries(LOGO_TYPES)
+      .map(([extension, type]) => ({ file: new URL(`../src/libs/${lib.id}/logo.${extension}`, import.meta.url), type }))
+      .find(({ file }) => existsSync(file));
+    logos.set(lib.id, found && `data:${found.type};base64,${readFileSync(found.file).toString("base64")}`);
+  }
+  return logos.get(lib.id);
+}
 
 const TABS: Tab[] = ["compare", "libraries", "examples", "code"];
 
@@ -228,13 +213,13 @@ const kinds = (libraries: LibraryMeta[], size: number) =>
 const strip = (label: string, libraries: LibraryMeta[], size: number) =>
   html`<div class="strip"><span class="label">${label}</span>${libraries.map((lib) => tile(lib, size))}</div>`;
 
-function compare() {
+function compare(data: SocialData) {
   return html`<h1>Vue UI libraries,<br />side by side<em>.</em></h1>
     ${kinds(data.shown, 50)}`;
 }
 
 /** Every library, logo and name, in a column per kind (two for the long styled one). */
-function libraries() {
+function libraries(data: SocialData) {
   const column = (libs: LibraryMeta[]) =>
     html`<div style="display: flex; flex-direction: column; gap: 9px">
       ${libs.map(
@@ -260,7 +245,7 @@ function libraries() {
 }
 
 /** The example apps as cards, and the libraries each is built in. */
-function examples() {
+function examples(data: SocialData) {
   return html`<h1 style="font-size: 58px">Same apps, every library<em>.</em></h1>
     <div style="display: flex; flex-direction: column; gap: 22px">
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px">
@@ -279,7 +264,7 @@ function examples() {
 }
 
 /** One example, in every library. */
-function example({ example }: SocialCard) {
+function example({ example }: SocialCard, data: SocialData) {
   if (!example) return html``;
   return html`<div>
       <h1 style="font-size: 92px">${example.name}<em>.</em></h1>
@@ -289,7 +274,7 @@ function example({ example }: SocialCard) {
 }
 
 /** One library's build of an example: its logo, large, beside the app. */
-function build({ example, library }: SocialCard) {
+function build({ example, library }: SocialCard, data: SocialData) {
   if (!example || !library) return html``;
   const others = data.shown.filter((lib) => lib.id !== library.id);
   return html`<div style="display: flex; gap: 52px; align-items: center">
@@ -307,7 +292,7 @@ function build({ example, library }: SocialCard) {
 }
 
 /** The button in each library's own code, tag by tag, as an editor shows it. */
-function code() {
+function code(data: SocialData) {
   const libs = data.shown.filter((lib) => /^[A-Z]\w+$/.test(lib.components?.button?.name ?? "")).slice(0, 8);
   const line = (lib: LibraryMeta) => {
     const tag = lib.components?.button?.name ?? "";
@@ -340,13 +325,14 @@ function code() {
     </div>`;
 }
 
-function body(card: SocialCard): HtmlEscapedString | Promise<HtmlEscapedString> {
-  if (card.library) return build(card);
-  if (card.example) return example(card);
-  return { compare, libraries, examples, code }[card.tab]();
+function body(card: SocialCard, data: SocialData): HtmlEscapedString | Promise<HtmlEscapedString> {
+  if (card.library) return build(card, data);
+  if (card.example) return example(card, data);
+  return { compare, libraries, examples, code }[card.tab](data);
 }
 
-function socialImage(card: SocialCard) {
+/** The page's preview, as HTML for `renderOgImage` (build/og-images.ts). */
+export function ogImage(card: SocialCard, data: SocialData) {
   return html`${style}
     <div class="card">
       <div class="dots"></div>
@@ -355,7 +341,7 @@ function socialImage(card: SocialCard) {
         <div class="brand">${mark(42)}<span>awesome-vue-ui-collections</span></div>
         <nav>${TABS.map((tab) => html`<span class="${tab === card.tab ? "on" : ""}">${tab}</span>`)}</nav>
       </header>
-      <main>${body(card)}</main>
+      <main>${body(card, data)}</main>
       <footer>
         <span
           ><b>${card.tab === "libraries" ? data.libraries.length : data.shown.length}</b> libraries ·
@@ -365,10 +351,3 @@ function socialImage(card: SocialCard) {
       </footer>
     </div>`;
 }
-
-export const GET = defineHandler((c) => {
-  const path = pageOfImage(c.req.path);
-  const card = path && socialCard(path, data);
-  if (!card) return c.notFound();
-  return new OgImageResponse(socialImage(card), { fonts: [...fonts], font: ["Geist Mono", "monospace"] });
-});

@@ -23,8 +23,7 @@ export function exampleRoutes(routes: string[], rewrite: (html: string, path: st
       });
     },
     writeBundle({ dir }) {
-      // The pages are in the client's output only, not the worker's (voidPlugin).
-      if (!dir || this.environment.name !== "client") return;
+      if (!dir) return;
       const html = readFileSync(join(dir, "examples/index.html"), "utf8");
       for (const route of routes) {
         mkdirSync(join(dir, "examples", route), { recursive: true });

@@ -7,7 +7,7 @@ const count = ref(0);
 
 <template>
   <div class="row">
-    <Button.Root class="button primary" @click="count++">Save</Button.Root>
+    <Button.Root class="button primary" @click="count++">Click</Button.Root>
     <Button.Root class="button">Cancel</Button.Root>
     <Button.Root class="button ghost">Skip</Button.Root>
     <Button.Root class="button danger">Delete</Button.Root>

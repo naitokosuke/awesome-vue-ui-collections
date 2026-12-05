@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <van-space wrap>
-    <van-button type="primary" @click="count++">Save</van-button>
+    <van-button type="primary" @click="count++">Click</van-button>
     <van-button>Cancel</van-button>
     <van-button plain type="primary">Skip</van-button>
     <van-button type="danger">Delete</van-button>
