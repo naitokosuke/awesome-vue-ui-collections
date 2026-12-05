@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <div class="d-flex flex-wrap ga-3">
-    <v-btn color="primary" @click="count++">Save</v-btn>
+    <v-btn color="primary" @click="count++">Click</v-btn>
     <v-btn variant="tonal">Cancel</v-btn>
     <v-btn variant="text">Skip</v-btn>
     <v-btn color="error" variant="text">Delete</v-btn>

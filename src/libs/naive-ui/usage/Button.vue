@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <n-space>
-    <n-button type="primary" @click="count++">Save</n-button>
+    <n-button type="primary" @click="count++">Click</n-button>
     <n-button>Cancel</n-button>
     <n-button quaternary>Skip</n-button>
     <n-button secondary type="error">Delete</n-button>

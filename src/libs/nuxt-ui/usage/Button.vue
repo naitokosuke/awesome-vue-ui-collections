@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <div class="flex flex-wrap gap-2">
-    <UButton @click="count++">Save</UButton>
+    <UButton @click="count++">Click</UButton>
     <UButton color="neutral" variant="outline">Cancel</UButton>
     <UButton color="neutral" variant="ghost">Skip</UButton>
     <UButton color="error" variant="soft">Delete</UButton>

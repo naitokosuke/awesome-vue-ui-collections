@@ -8,7 +8,7 @@ const count = ref(0);
 
 <template>
   <HStack :gap="2" wrap="wrap">
-    <Button label="Save" variant="primary" @click="count++" />
+    <Button label="Click" variant="primary" @click="count++" />
     <Button label="Cancel" variant="secondary" />
     <Button label="Skip" variant="ghost" />
     <Button label="Delete" variant="destructive" />

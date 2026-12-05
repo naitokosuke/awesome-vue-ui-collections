@@ -7,7 +7,7 @@ const count = ref(0);
 
 <template>
   <div class="row">
-    <Button class="button primary" @press="count++">Save</Button>
+    <Button class="button primary" @press="count++">Click</Button>
     <Button class="button">Cancel</Button>
     <Button class="button ghost">Skip</Button>
     <Button class="button danger">Delete</Button>

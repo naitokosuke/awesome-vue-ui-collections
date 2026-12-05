@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <el-space wrap>
-    <el-button type="primary" @click="count++">Save</el-button>
+    <el-button type="primary" @click="count++">Click</el-button>
     <el-button>Cancel</el-button>
     <el-button text>Skip</el-button>
     <el-button text type="danger">Delete</el-button>

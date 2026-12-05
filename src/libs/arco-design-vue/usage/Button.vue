@@ -6,7 +6,7 @@ const count = ref(0);
 
 <template>
   <a-space wrap>
-    <a-button type="primary" @click="count++">Save</a-button>
+    <a-button type="primary" @click="count++">Click</a-button>
     <a-button>Cancel</a-button>
     <a-button type="text">Skip</a-button>
     <a-button status="danger">Delete</a-button>
