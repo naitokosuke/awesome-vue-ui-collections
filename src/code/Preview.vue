@@ -14,7 +14,7 @@ import { themeVars } from "./theme";
 const props = defineProps<{
   lib: WorkspaceLibrary;
   /** The usage code to compile and run in the frame, with its path; none yet, while the frame loads ahead. */
-  sent: { source: string; path: string; edited: boolean } | null;
+  sent: { source: string; path: string } | null;
   roomy?: boolean;
 }>();
 const emit = defineEmits<{ built: [error: string | null] }>();

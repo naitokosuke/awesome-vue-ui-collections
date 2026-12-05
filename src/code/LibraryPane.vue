@@ -86,20 +86,20 @@ function reset() {
 
 // The code the result runs: a new file at once, an edit a moment after typing stops. The frame
 // compiles it; while it doesn't compile, the last good build stays, with the error in the code's card.
-const sent = ref<{ source: string; path: string; edited: boolean } | null>(null);
+const sent = ref<{ source: string; path: string } | null>(null);
 const compileError = ref<string | null>(null);
 watch([code, () => usage.value?.path], async ([source, path], old, onCleanup) => {
   // With no usage (Setup, or a part the library lacks), the frame stays as it is, hidden, so coming
   // back to a part reuses it rather than loading a new one.
   if (!path) compileError.value = null;
   else if (old?.[1] !== path) {
-    sent.value = { source, path, edited: edited.value };
+    sent.value = { source, path };
     compileError.value = null;
   } else {
     let cancelled = false;
     onCleanup(() => (cancelled = true));
     await new Promise((resolve) => setTimeout(resolve, 250));
-    if (!cancelled) sent.value = { source, path, edited: edited.value };
+    if (!cancelled) sent.value = { source, path };
   }
 });
 </script>
