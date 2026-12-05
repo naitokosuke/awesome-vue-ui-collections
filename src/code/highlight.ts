@@ -4,12 +4,12 @@ import { createOnigurumaEngine } from "shiki/engine/oniguruma";
 
 /**
  * Shiki with its WebAssembly regex engine (Oniguruma, the TextMate grammars' own), loaded on first
- * use with only what the page shows: Vue SFCs, TypeScript, and a setup's shell, CSS and JSON, in a light
- * and a dark theme.
+ * use with only what the page shows: Vue SFCs, TypeScript, a library's implementation in TSX or
+ * JavaScript, and a setup's shell, CSS and JSON, in a light and a dark theme.
  */
 let highlighter: Promise<HighlighterCore> | undefined;
 
-export type Lang = "vue" | "typescript" | "shellscript" | "css" | "json" | "sass" | "html";
+export type Lang = "vue" | "typescript" | "tsx" | "javascript" | "shellscript" | "css" | "json" | "sass" | "html";
 
 function load() {
   highlighter ??= createHighlighterCore({
@@ -17,6 +17,8 @@ function load() {
     langs: [
       import("shiki/langs/vue.mjs"),
       import("shiki/langs/typescript.mjs"),
+      import("shiki/langs/tsx.mjs"),
+      import("shiki/langs/javascript.mjs"),
       import("shiki/langs/shellscript.mjs"),
       import("shiki/langs/css.mjs"),
       import("shiki/langs/json.mjs"),

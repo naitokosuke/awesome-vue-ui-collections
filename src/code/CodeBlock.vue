@@ -1,6 +1,7 @@
 <!--
   A source file, highlighted with Shiki. Until Shiki has it, the plain code shows in the same box and
-  lines, so highlighting only recolours it. Long lines wrap: nothing is cut off or scrolled away.
+  lines, so highlighting only recolours it. Long lines wrap: nothing is cut off. With `scroll`, a long
+  file (a library's implementation) scrolls in a box of its own rather than running down the page.
 -->
 <script setup lang="ts">
 import { ref, watch } from "vue";
@@ -8,7 +9,7 @@ import { controls } from "../store";
 import { highlight } from "./highlight";
 import type { Source } from "./sources";
 
-const props = defineProps<{ source: Source }>();
+const props = defineProps<{ source: Source; scroll?: boolean }>();
 
 const html = ref<string | null>(null);
 
@@ -26,7 +27,7 @@ watch(
 </script>
 
 <template>
-  <figure class="block" :class="{ dark: controls.isDark }">
+  <figure class="block" :class="{ dark: controls.isDark, scroll }">
     <figcaption class="path">{{ source.path }}</figcaption>
     <div v-if="html" class="code" v-html="html" />
     <pre v-else class="code"><code>{{ source.code }}</code></pre>
@@ -80,6 +81,12 @@ watch(
   & :deep(span) {
     color: var(--shiki-light);
   }
+}
+
+.scroll .code {
+  max-block-size: 36rem;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .dark .code :deep(span) {
