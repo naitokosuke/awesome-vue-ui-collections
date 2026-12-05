@@ -29,6 +29,8 @@ jobs:
         with:
           node-version: "26"
           cache: true
+      # The build draws each page's link preview image in Chromium (build/og-images.ts).
+      - run: vp exec playwright install --with-deps chromium
       - name: Deploy
         run: |
           vp exec void connect "$VOID_API_URL" --no-login

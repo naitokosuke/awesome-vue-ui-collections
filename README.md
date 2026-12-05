@@ -69,10 +69,13 @@ Every page, every example and every library's build of it has its own preview im
 `src/social.ts` lists the pages and what each preview says, from the libraries' and examples' `meta.ts`
 
 - `build/social-tags.ts` writes each page's `og:*` and `twitter:card` tags at build time
-- `routes/og/[...path].ts` draws the 1200 × 630 PNG with [Void's `OgImageResponse`](https://void.cloud/guide/og-images): the page's headline, the libraries' own logos and the top bar's tabs, in Geist Mono
-- The images are cached at the edge until the next deploy, and the pages' and examples' ones are drawn while it deploys (`void.config.ts`)
+- `build/og-image.ts` lays out the 1200 × 630 image: the page's headline, the libraries' own logos and the top bar's tabs, in Geist Mono
+- `build/og-images.ts` draws every one at build time with [Void's `renderOgImage`](https://void.cloud/guide/og-images) in Playwright's Chromium, into `og/` beside the pages
 
-Run `vp build` and `vp preview`, then open `/og/index.png` or `/og/examples/todos/vuetify.png` to see one
+They are plain files, not drawn per request: Void's free plan allows Browser Run one render per 10 seconds, so a deploy's prerendering or a few links shared at once came back empty
+The build needs Chromium (`vp exec playwright install chromium`), as the browser tests do
+
+Run `vp run build` and `vp preview`, then open `/og/index.png` or `/og/examples/todos/vuetify.png` to see one
 
 ## How libraries share one page
 
