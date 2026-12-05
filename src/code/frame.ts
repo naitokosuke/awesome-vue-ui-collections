@@ -6,16 +6,29 @@
  * sends it what to show (FrameState) and hears back how tall it is and whether the code built.
  */
 import "../tokens.css";
-import { type EffectScope, h } from "vue";
+import { type Component, type EffectScope, h } from "vue";
 import { controls } from "../store";
 import { mountExample, workspaceLibraries } from "../workspace/kits";
-import { compileSfc, describe } from "./compile";
+import type { Compiled } from "./compile";
+
+/** The usage files as Vite built them: what an unedited one shows, with no compiler loaded. */
+const prebuilt = import.meta.glob<{ default: Component }>("../libs/*/usage/*.vue");
+
+/** The usage, prebuilt while it's unedited; an edit loads the compiler (compile.ts) the first time. */
+async function compile(state: FrameState): Promise<Compiled> {
+  const load = state.edited ? undefined : prebuilt[state.path.replace(/^src\//, "../")];
+  if (load) return { component: (await load()).default, css: "" };
+  const { compileSfc } = await import("./compile");
+  return compileSfc(state.source, state.path);
+}
 
 export interface FrameState {
   lib: string;
   source: string;
   /** The usage file's path from the repository root, which its relative imports start from. */
   path: string;
+  /** It differs from the file: compiled in the browser, not the prebuilt one. */
+  edited: boolean;
   dark: boolean;
   /** CSS variables set on the frame's root (a headless library's style). */
   vars: Record<string, string>;
@@ -110,9 +123,9 @@ async function build(state: FrameState) {
   const lib = workspaceLibraries.find((candidate) => candidate.id === state.lib)!;
   let compiled;
   try {
-    compiled = await compileSfc(state.source, state.path);
+    compiled = await compile(state);
   } catch (error) {
-    if (current === run) post({ type: "built", error: describe(error) });
+    if (current === run) post({ type: "built", error: (await import("./compile")).describe(error) });
     return;
   }
   if (current !== run) return;

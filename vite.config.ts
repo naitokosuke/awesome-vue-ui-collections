@@ -4,7 +4,6 @@ import ui from "@nuxt/ui/vite";
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 import Icons from "unplugin-icons/vite";
 import VueRouter from "vue-router/vite";
-import { voidPlugin } from "void";
 import { lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 import { exampleRoutes } from "./build/example-routes.ts";
@@ -13,6 +12,7 @@ import { usageModules } from "./build/usage-modules.ts";
 import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
+import { ogImages } from "./build/og-images.ts";
 import { socialTags, withSocialTags } from "./build/social-tags.ts";
 import { socialCard, socialData } from "./src/social.ts";
 import type { LibraryMeta } from "./src/libs/types.ts";
@@ -31,7 +31,7 @@ const examples: ExampleMeta[] = await Promise.all(
   globSync("src/workspace/examples/*/meta.ts").map(async (file) => (await import(pathToFileURL(file).href)).meta),
 );
 
-/** What each page's link preview says (src/social.ts); routes/og draws the images from the same. */
+/** What each page's link preview says (src/social.ts); build/og-images.ts draws the images from the same. */
 const social = socialData(metas, examples);
 const socialCardOf = (path: string) => socialCard(path, social);
 
@@ -83,8 +83,6 @@ export default defineConfig({
     },
   },
   plugins: lazyPlugins(() => [
-    // The worker behind the pages, which draws each page's social preview image (routes/og).
-    voidPlugin(),
     // File-based routes for the examples page (src/workspace/pages), with the experimental resolver and
     // param parsers (src/workspace/params), so `/examples/<example>/<lib>/` only matches real examples and libraries.
     VueRouter({
@@ -104,8 +102,10 @@ export default defineConfig({
         return card ? withSocialTags(html, card) : html;
       },
     ),
-    // Each page's title and link preview tags, from the same list (src/social.ts).
+    // Each page's title and link preview tags, and the preview images, from the same list (src/social.ts).
     socialTags(socialCardOf),
+    // Tests build the site for its CSS only: drawing 154 images there would only slow them down.
+    ...(process.env.VITEST ? [] : [ogImages(social)]),
     // Iconify icons as Vue components (`~icons/<set>/<name>`), inlined at build time.
     Icons({ compiler: "vue3" }),
     // Nuxt UI (Tailwind CSS v4 + auto-imported `U*` components). Its CSS is scoped like any other library.
@@ -166,21 +166,12 @@ export default defineConfig({
     transformer: "lightningcss",
   },
   // Three pages: the comparison (index.html), the list of libraries (libraries/index.html) and the
-  // examples, the workspace built from each library's kit (examples/index.html). Set on the client
-  // only: the worker (voidPlugin) has its own entry.
-  environments: {
-    client: {
-      build: {
-        rolldownOptions: {
-          input: [
-            "index.html",
-            "libraries/index.html",
-            "examples/index.html",
-            "code/index.html",
-            "code/frame.html",
-          ].map((page) => fileURLToPath(new URL(page, import.meta.url))),
-        },
-      },
+  // examples, the workspace built from each library's kit (examples/index.html).
+  build: {
+    rolldownOptions: {
+      input: ["index.html", "libraries/index.html", "examples/index.html", "code/index.html", "code/frame.html"].map(
+        (page) => fileURLToPath(new URL(page, import.meta.url)),
+      ),
     },
   },
   test: {
