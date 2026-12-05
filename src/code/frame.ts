@@ -129,7 +129,7 @@ async function build(state: FrameState) {
     const app = () => h(compiled.component);
     const effects = await mountExample(
       lib,
-      { id: "code", name: "Code", order: 0, load: async () => app },
+      { id: "code", name: "Code", order: 0, summary: "A usage from the code page.", load: async () => app },
       next,
       report,
       true,

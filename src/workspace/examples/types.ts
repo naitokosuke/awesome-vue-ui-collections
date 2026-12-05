@@ -5,4 +5,6 @@ export interface ExampleMeta {
   name: string;
   /** Its place among the examples, ascending. */
   order: number;
+  /** What the app is, in one sentence: shown in its link preview (src/social.ts). */
+  summary: string;
 }
