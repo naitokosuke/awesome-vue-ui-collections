@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const ref = (name: string, page: string, file: string) => ({
   name,
@@ -22,4 +22,11 @@ export const refs: UsageRefs = {
   Card: [badge, ref("BCard", "card", "BCard/BCard"), ref("BCardText", "card", "BCard/BCardText")],
   Dialog: [button, input, ref("BModal", "modal", "BModal/BModal")],
   Progress: [button, ref("BProgress", "progress", "BProgress/BProgress")],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) BootstrapVueNext",
+  url: "https://github.com/bootstrap-vue-next/bootstrap-vue-next/blob/bootstrapvuenext-v{version}/LICENSE",
 };

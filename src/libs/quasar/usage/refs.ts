@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://quasar.dev/vue-components/${page}`;
 const source = (path: string) =>
@@ -44,4 +44,11 @@ export const refs: UsageRefs = {
     { name: "QLinearProgress", docs: docs("linear-progress"), source: source("linear-progress/QLinearProgress.js") },
     QBtn,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2015-present Razvan Stoenescu",
+  url: "https://github.com/quasarframework/quasar/blob/quasar-v{version}/LICENSE",
 };

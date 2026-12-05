@@ -18,7 +18,7 @@ import Implementation from "./Implementation.vue";
 import { type Compiled, compileSfc, describe } from "./compile";
 import { drafts } from "./drafts";
 import Preview from "./Preview.vue";
-import { refsOf } from "./refs";
+import { licenseOf, refsOf } from "./refs";
 import { countLines, loadSetup, loadUsage, type Source, type Subject } from "./sources";
 
 const libId = defineModel<string>("lib", { required: true });
@@ -176,7 +176,7 @@ watch([code, () => usage.value?.path], async ([source, path], old, onCleanup) =>
           </li>
         </ul>
       </footer>
-      <Implementation v-if="openedRef" :component="openedRef" />
+      <Implementation v-if="openedRef" :component="openedRef" :license="licenseOf(libId, column.version)" />
     </div>
     <p v-else-if="usage === null" class="card none">
       {{ lib.name }} has no {{ shownSubject.replace(/(?<=[a-z])(?=[A-Z])/g, " ").toLowerCase() }} component.

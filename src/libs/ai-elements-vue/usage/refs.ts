@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const sha = "ef595379fb6678c36dec9a453e8e3302a295a52b";
 const ref = (name: string, page: string, folder = page) => ({
@@ -37,4 +37,11 @@ export const refs: UsageRefs = {
     modelSelector("ModelSelectorGroup"),
     modelSelector("ModelSelectorItem"),
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "Apache-2.0",
+  copyright: "Copyright 2025 cwandev",
+  url: `https://github.com/vuepont/ai-elements-vue/blob/${sha}/LICENSE`,
 };

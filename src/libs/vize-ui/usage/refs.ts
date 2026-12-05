@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://vizejs.dev/guide/ui/${page}/index.html`;
 const source = (path: string) => `https://github.com/ubugeeei-prod/vize/blob/v{version}/npm/ui/src/${path}`;
@@ -56,4 +56,11 @@ export const refs: UsageRefs = {
     },
     button,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2026 ubugeeei",
+  url: "https://github.com/ubugeeei-prod/vize/blob/v{version}/LICENSE",
 };

@@ -1,4 +1,4 @@
-import type { ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
 
 const source = (path: string) =>
   `https://github.com/vuetifyjs/vuetify/blob/v{version}/packages/vuetify/src/components/${path}`;
@@ -83,4 +83,11 @@ export const refs: UsageRefs = {
     },
     VBtn,
   ],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2016-now Vuetify, LLC",
+  url: "https://github.com/vuetifyjs/vuetify/blob/v{version}/packages/vuetify/LICENSE.md",
 };

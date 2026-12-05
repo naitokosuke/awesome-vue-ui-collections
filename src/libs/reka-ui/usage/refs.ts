@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const ref = (group: string, page: string, part: string, anchor = part.toLowerCase()) => ({
   name: `${group}${part}`,
@@ -49,4 +49,11 @@ export const refs: UsageRefs = {
     ref("Dialog", "dialog", "Close"),
   ],
   Progress: [ref("Progress", "progress", "Root"), ref("Progress", "progress", "Indicator")],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2023 UnoVue",
+  url: "https://github.com/unovue/reka-ui/blob/v{version}/LICENSE",
 };

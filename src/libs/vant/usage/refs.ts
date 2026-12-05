@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const docs = (page: string) => `https://vant-ui.github.io/vant/#/en-US/${page}`;
 const source = (path: string) => `https://github.com/vant-ui/vant/blob/v{version}/packages/vant/src/${path}`;
@@ -28,4 +28,11 @@ export const refs: UsageRefs = {
   Card: [space, { name: "VanCard", docs: docs("card"), source: source("card/Card.tsx") }, tag],
   Dialog: [button, { name: "VanDialog", docs: docs("dialog"), source: source("dialog/Dialog.tsx") }, field],
   Progress: [{ name: "VanProgress", docs: docs("progress"), source: source("progress/Progress.tsx") }, space, button],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) Youzan; Copyright (c) Chen Jiahan and other contributors",
+  url: "https://github.com/vant-ui/vant/blob/v{version}/LICENSE",
 };

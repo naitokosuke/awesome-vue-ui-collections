@@ -1,16 +1,17 @@
 <!--
   One of the library's components as it's implemented: the file its ref links to, read on the page,
-  with which version it is and why that one (the installed version, the code the result runs).
+  with which version it is and why that one (the installed version, the code the result runs), and
+  the copyright and license it is under, as the license asks of a copy.
 -->
 <script setup lang="ts">
 import { computed, shallowRef, watch } from "vue";
 import IconGithub from "~icons/lucide/github";
 import CodeBlock from "./CodeBlock.vue";
 import { loadImplementation } from "./implementation";
-import type { ResolvedRef } from "./refs";
+import type { License, ResolvedRef } from "./refs";
 import type { Source } from "./sources";
 
-const props = defineProps<{ component: ResolvedRef }>();
+const props = defineProps<{ component: ResolvedRef; license: License | null }>();
 
 const file = shallowRef<Source | null>(null);
 const failed = shallowRef(false);
@@ -58,6 +59,10 @@ const short = (ref: string) => (/^[0-9a-f]{40}$/.test(ref) ? ref.slice(0, 7) : r
         <IconGithub aria-hidden="true" />GitHub
       </a>
     </header>
+    <p v-if="license" class="license">
+      {{ license.copyright }} ·
+      <a :href="license.url" rel="noopener noreferrer" target="_blank">{{ license.name }} License</a>
+    </p>
     <CodeBlock v-if="file" :source="file" scroll />
     <p v-else-if="failed" class="status" role="alert">
       Couldn't load it.
@@ -73,6 +78,17 @@ const short = (ref: string) => (/^[0-9a-f]{40}$/.test(ref) ? ref.slice(0, 7) : r
   gap: var(--avc-space-2);
   padding: var(--avc-space-3);
   border-block-start: 1px solid var(--avc-color-border);
+}
+
+.license {
+  margin: 0;
+  color: var(--avc-color-text-muted);
+  font-size: 0.75rem;
+
+  & a {
+    color: var(--avc-color-text);
+    text-underline-offset: 2px;
+  }
 }
 
 .pin {

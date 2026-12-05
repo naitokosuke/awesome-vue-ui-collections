@@ -1,4 +1,4 @@
-import type { UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../../code/refs";
 
 const ref = (name: string, page: string, file: string) => ({
   name,
@@ -23,4 +23,11 @@ export const refs: UsageRefs = {
   Card: [space, ref("VarCard", "card", "card/Card.vue"), chip],
   Dialog: [button, ref("VarDialog", "dialog", "dialog/Dialog.vue"), input],
   Progress: [ref("VarProgress", "progress", "progress/Progress.vue"), space, button],
+};
+
+/** Its license, shown with every implementation file. */
+export const license: License = {
+  name: "MIT",
+  copyright: "Copyright (c) 2024 varletjs",
+  url: "https://github.com/varletjs/varlet/blob/v{version}/LICENSE",
 };

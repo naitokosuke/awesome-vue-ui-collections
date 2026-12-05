@@ -21,6 +21,19 @@ export interface ComponentRef {
 export type UsageRefs = Partial<Record<Part, ComponentRef[]>>;
 
 /**
+ * The license its implementation files are under, as its license file says: shown with every file
+ * the page reads, as the license asks of a copy. A copy-paste library's is its upstream project's.
+ */
+export interface License {
+  /** `MIT`, `Apache-2.0`, … */
+  name: string;
+  /** Its copyright line, as the license file has it. */
+  copyright: string;
+  /** The license file on GitHub, at the same tag or commit as the sources (`{version}` as in them). */
+  url: string;
+}
+
+/**
  * Which version of a component's implementation its source is, and why that one:
  * - `installed`: the package's git tag for the installed version, the code the result runs
  * - `copy`: this repository's copy of a copy-paste component, which is what runs
@@ -73,4 +86,13 @@ export function refsOf(lib: string, part: Part, version: string | null, latest: 
     source: ref.source?.includes("{version}") && !version ? undefined : ref.source?.replaceAll("{version}", version!),
     pin: ref.source ? pinOf(ref.source, version, latest) : undefined,
   }));
+}
+
+const licenses = import.meta.glob<License>("../libs/*/usage/refs.ts", { import: "license", eager: true });
+
+/** The library's license, `{version}` filled in; null when it has none declared or no known version for a versioned link. */
+export function licenseOf(lib: string, version: string | null): License | null {
+  const license = licenses[`../libs/${lib}/usage/refs.ts`];
+  if (!license || (license.url.includes("{version}") && !version)) return null;
+  return { ...license, url: license.url.replaceAll("{version}", version!) };
 }
