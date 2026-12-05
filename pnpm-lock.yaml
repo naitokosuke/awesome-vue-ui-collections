@@ -185,11 +185,11 @@ importers:
         specifier: ^5.40.1
         version: 5.40.1(vue@3.5.47(typescript@7.1.0-beta))
       '@astryx-vue/core':
-        specifier: ^0.7.20
-        version: 0.7.20(supports-color@10.2.2)(vue@3.5.47(typescript@7.1.0-beta))
+        specifier: ^0.42.4
+        version: 0.42.4(supports-color@10.2.2)(vue@3.5.47(typescript@7.1.0-beta))
       '@astryx-vue/themes':
-        specifier: ^0.7.20
-        version: 0.7.20
+        specifier: ^0.42.4
+        version: 0.42.4
       '@hugeicons/core-free-icons':
         specifier: ^4.4.0
         version: 4.4.0
@@ -419,13 +419,13 @@ packages:
   '@ark/util@0.56.9':
     resolution: {integrity: sha512-/yA1me+AMmI75VaQ5owz1A1owopAJ0ZZFXy9SI1Q69kErJfxuglQBYjGeOTFyygJjZ9Rf4UjCtD5XTuEiNiGHw==}
 
-  '@astryx-vue/core@0.7.20':
-    resolution: {integrity: sha512-DdS27Zp6cWaVBgNit8tLFkgOsrMTP7vsm2B1aHPYBmmuiZzdfxQqsS0/k8Ya1NJkK1i8anI6s51GM8RZbthmVg==}
+  '@astryx-vue/core@0.42.4':
+    resolution: {integrity: sha512-653DriQvLTeBl2pO+pDJToe2ViOhazzZw6i9g0IRz1+yaLxOheW6xAyEj6LNkRxdFAS1GUOU7iF4NzDc3aYXlg==}
     peerDependencies:
       vue: ^3.5.0
 
-  '@astryx-vue/themes@0.7.20':
-    resolution: {integrity: sha512-qyJPz9btClE5fiRdBPhNj59VfLenob/+T2rG9ID+usRx9Dj4hpP9kCDcLXdWTTZZ3v6FX6mikpq4XfAFgym8ow==}
+  '@astryx-vue/themes@0.42.4':
+    resolution: {integrity: sha512-ZfBX9ct113OfHU6cq2ARYtvILj2ne1pK5/Eq9SamnnDL5ooSEEXOiJUJhjT+Zx/quJFcp5sVOrPk3tyTmVpAOQ==}
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -1234,14 +1234,50 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
+  '@fontsource-variable/fraunces@5.3.0':
+    resolution: {integrity: sha512-9BYGySn4AHEJdgp9Z28tQ3X+laJMEOITXkQarZXeloWQZDq5oOvXJ3kDA8c7MGIfpogIaZfjrQBqmda8POOCKA==}
+
+  '@fontsource/albert-sans@5.3.0':
+    resolution: {integrity: sha512-sxMOb01R+xYfFjc708tKJOElC7qhXyjvF3hWojhX1c+AzoFO18dnbh1hPEkblwvYsY+7Chrs08y80K72omSg7Q==}
+
+  '@fontsource/crimson-text@5.3.0':
+    resolution: {integrity: sha512-W1kLgOlsCD/8DhUNECgYvyx86+t3wAvA0w09juD3XtmwAtV6vuSEwijN4q8fnQ1LgQWV377jQiL8dpSYwLnoAw==}
+
+  '@fontsource/dm-sans@5.3.0':
+    resolution: {integrity: sha512-lYJtMXXO28q1z+yz+z8XKd0s4hXaa9QdkETzkyD760sidCv5heI86weYA0sx0Nc4pAMAQTUuyf4gO44cYKKS9g==}
+
   '@fontsource/figtree@5.3.0':
     resolution: {integrity: sha512-/iTcTXL1eRBGhvD7NN9dnKzXzWqDLVZVEUFI9xIxAC1G/hXU8tCyYeXCAuPOuvSYPInFUP7H6KLGgygmDfy1SA==}
+
+  '@fontsource/fustat@5.3.0':
+    resolution: {integrity: sha512-eCnknmwDOyWWOW7d26TCKnMNIeNjV40cAEbH/Mxjitvvoz9cg3W3C5amc7iamJEWa6iFRYNCGT5BRkA54q1bhA==}
 
   '@fontsource/geist-mono@5.3.0':
     resolution: {integrity: sha512-UtJ1BBBCVpMYdIcW7nEB45UAoAw5M53ZXs2t0ciPW+IokuAAIc56M8+kW5tXbRJCTpDw4XTtU7proT6NdQAHTg==}
 
   '@fontsource/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
+
+  '@fontsource/manufacturing-consent@5.3.0':
+    resolution: {integrity: sha512-p/omJ13hFgV6+THlT370nyHjlMkrZWkKPiMSZHROcyFoylVvazo19Rp9KJhwudWqcbkClgzjEryvC330y4Pr6Q==}
+
+  '@fontsource/montserrat@5.3.0':
+    resolution: {integrity: sha512-iQPDtZOnmM5ih4JBGaMSXisRap0ixb9bAUw2hDtY7EjVfaqiiNlKtVuJl9XclxUwtwMMHNcWXfQR6zI9x05+Tg==}
+
+  '@fontsource/outfit@5.3.0':
+    resolution: {integrity: sha512-0AVHzTTVJSxWDOxPKSfMeHhZeBFDU3cmgrcOb76ZEyhGo0+xgyG3GsLF3h9+X8w0IX7G4jzjJgFQEBiWdX6VgA==}
+
+  '@fontsource/playwrite-us-trad@5.3.0':
+    resolution: {integrity: sha512-wB79WztyA884OfCGO/Bx0qJoLcZkHh6CYAMVFkrx4UuPUxQBkMKPwGOeu3K3NpF4GpxSikL1H6HacZozphWpNQ==}
+
+  '@fontsource/poppins@5.3.0':
+    resolution: {integrity: sha512-cms1nM7U6SN8epIV1WMVOV8VsA645aSm3wHfzIQnkk188U341ThbJGSl2Sv54V29gnDbT2arMPfLzvVIIVCceQ==}
+
+  '@fontsource/sarina@5.3.0':
+    resolution: {integrity: sha512-49c4H1EUor4TewQxCVHFa2t3zRK/GEOXnq/xM1egt11dzsBegWrSh9OhXWd/R2p0PMVKYpurvSBLgFVC8rpxuw==}
+
+  '@fontsource/unifrakturmaguntia@5.3.0':
+    resolution: {integrity: sha512-z8NGOUeAu0T534Z8tEyuNbuUZsUiRoQKzg3gRB5sb2o2DipxEqmYQqHdlwxsbN0gpwhgcClKrCuB/AhVeY2UOQ==}
 
   '@hono/node-server@2.1.5':
     resolution: {integrity: sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==}
@@ -7967,7 +8003,7 @@ snapshots:
 
   '@ark/util@0.56.9': {}
 
-  '@astryx-vue/core@0.7.20(supports-color@10.2.2)(vue@3.5.47(typescript@7.1.0-beta))':
+  '@astryx-vue/core@0.42.4(supports-color@10.2.2)(vue@3.5.47(typescript@7.1.0-beta))':
     dependencies:
       '@internationalized/date': 3.12.4
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
@@ -7978,10 +8014,22 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@astryx-vue/themes@0.7.20':
+  '@astryx-vue/themes@0.42.4':
     dependencies:
+      '@fontsource-variable/fraunces': 5.3.0
+      '@fontsource/albert-sans': 5.3.0
+      '@fontsource/crimson-text': 5.3.0
+      '@fontsource/dm-sans': 5.3.0
       '@fontsource/figtree': 5.3.0
+      '@fontsource/fustat': 5.3.0
       '@fontsource/jetbrains-mono': 5.3.0
+      '@fontsource/manufacturing-consent': 5.3.0
+      '@fontsource/montserrat': 5.3.0
+      '@fontsource/outfit': 5.3.0
+      '@fontsource/playwrite-us-trad': 5.3.0
+      '@fontsource/poppins': 5.3.0
+      '@fontsource/sarina': 5.3.0
+      '@fontsource/unifrakturmaguntia': 5.3.0
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -8545,11 +8593,35 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.47(typescript@7.1.0-beta)
 
+  '@fontsource-variable/fraunces@5.3.0': {}
+
+  '@fontsource/albert-sans@5.3.0': {}
+
+  '@fontsource/crimson-text@5.3.0': {}
+
+  '@fontsource/dm-sans@5.3.0': {}
+
   '@fontsource/figtree@5.3.0': {}
+
+  '@fontsource/fustat@5.3.0': {}
 
   '@fontsource/geist-mono@5.3.0': {}
 
   '@fontsource/jetbrains-mono@5.3.0': {}
+
+  '@fontsource/manufacturing-consent@5.3.0': {}
+
+  '@fontsource/montserrat@5.3.0': {}
+
+  '@fontsource/outfit@5.3.0': {}
+
+  '@fontsource/playwrite-us-trad@5.3.0': {}
+
+  '@fontsource/poppins@5.3.0': {}
+
+  '@fontsource/sarina@5.3.0': {}
+
+  '@fontsource/unifrakturmaguntia@5.3.0': {}
 
   '@hono/node-server@2.1.5(hono@4.13.13)':
     dependencies:

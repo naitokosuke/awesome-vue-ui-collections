@@ -5,8 +5,8 @@
   "dependencies": {
     "@arco-design/web-vue": "^2.59.0",
     "@ark-ui/vue": "^5.40.1",
-    "@astryx-vue/core": "^0.7.20",
-    "@astryx-vue/themes": "^0.7.20",
+    "@astryx-vue/core": "^0.42.4",
+    "@astryx-vue/themes": "^0.42.4",
     "@hugeicons/core-free-icons": "^4.4.0",
     "@hugeicons/vue": "^1.0.8",
     "@inspira-ui/plugins": "^0.0.2",

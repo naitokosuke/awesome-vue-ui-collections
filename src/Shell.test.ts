@@ -285,18 +285,22 @@ const GLOBAL_LIBRARY_CSS: Record<string, string> = {
 };
 
 /**
- * <body> attributes a library's dialog sets while it's open, with no option to stop it, and why
- * that's tolerated. These dialogs are closed again in the test, and must undo it.
+ * <html> / <body> attributes a library's dialog sets while it's open, with no option to stop it, and
+ * why that's tolerated. These dialogs are closed again in the test, and must undo it.
  */
-const OPEN_DIALOG_BODY_ATTRIBUTES: Record<string, { attributes: Record<string, string>; reason: string }> = {
+const OPEN_DIALOG_DOCUMENT_ATTRIBUTES: Record<
+  string,
+  { html?: Record<string, string>; body?: Record<string, string>; reason: string }
+> = {
   "akaza-ui": {
-    attributes: { style: "overflow: hidden;" },
+    body: { style: "overflow: hidden;" },
     reason: "Dialog is always modal and locks scroll with no option to opt out; the shell's page never scrolls itself",
   },
   "astryx-vue": {
-    attributes: { style: "overflow: hidden;" },
+    html: { style: "overscroll-behavior-y: none;" },
+    body: { style: "overflow: hidden; overscroll-behavior-y: none;" },
     reason:
-      "Dialog locks scroll in showModal() unconditionally; the shell's page never scrolls itself (its table does)",
+      "Dialog locks scroll in showModal() unconditionally, turning off the page's overscroll bounce too (for iOS Safari); the shell's page never scrolls itself (its table does)",
   },
 };
 
@@ -822,10 +826,10 @@ describe("Shell with every library loaded", () => {
         // Scroll locks and the like land right after opening; checked per library to name the culprit.
         await new Promise((resolve) => setTimeout(resolve, 300));
         expect(libraryError(lib), `after opening ${lib.id}'s dialog`).toBeNull();
-        const tolerated = OPEN_DIALOG_BODY_ATTRIBUTES[lib.id];
+        const tolerated = OPEN_DIALOG_DOCUMENT_ATTRIBUTES[lib.id];
         expect(documentSnapshot().attributes, `after opening ${lib.id}'s dialog`).toEqual({
-          ...before.document.attributes,
-          body: { ...before.document.attributes.body, ...tolerated?.attributes },
+          html: { ...before.document.attributes.html, ...tolerated?.html },
+          body: { ...before.document.attributes.body, ...tolerated?.body },
         });
         if (tolerated) {
           const dialog = text.closest("dialog, [role=dialog]")!;
