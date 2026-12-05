@@ -3,8 +3,8 @@ import { controls } from "./store";
 import ToggleSwitch from "./ToggleSwitch.vue";
 
 defineProps<{
-  /** The page it's on, marked current in the navigation. */
-  page: "compare" | "libraries" | "examples" | "code";
+  /** The page it's on, marked current in the navigation; none for a page outside it (licenses). */
+  page?: "compare" | "libraries" | "examples" | "code";
   /** On phones the theme switch is in the page's settings instead (see Shell.vue). */
   themeInSettings?: boolean;
 }>();

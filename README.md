@@ -78,6 +78,13 @@ The build needs Chromium (`vp exec playwright install chromium`), as the browser
 
 Run `vp run build` and `vp preview`, then open `/og/index.png` or `/og/examples/todos/vuetify.png` to see one
 
+## Licenses
+
+`/licenses/` lists the licenses of what the site ships; no page links to it
+
+- Copied components: each copy-paste library copied into `src/libs/<id>/ui/`, with its upstream project's copyright and license (`license` in `src/libs/<id>/usage/refs.ts`)
+- Packages: every package bundled into the pages, with its version, license and license text. `build/licenses.ts` writes them to `/licenses.json` at build time from the modules the build bundled and the files it emitted (fonts), each traced to its package in `node_modules`, so the list follows the dependencies. The dev server lists the installed dependency tree instead, which also takes in build tools
+
 ## How libraries share one page
 
 Each library is mounted as its own Vue app, so its plugins and global config stay inside it

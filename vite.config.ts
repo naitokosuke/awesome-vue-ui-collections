@@ -8,6 +8,7 @@ import { lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 import { exampleRoutes } from "./build/example-routes.ts";
 import { installedVersions } from "./build/installed-versions.ts";
+import { licenses } from "./build/licenses.ts";
 import { usageModules } from "./build/usage-modules.ts";
 import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
@@ -115,6 +116,8 @@ export default defineConfig({
     // Tests don't hit the npm registry: every package's stats are missing, as if the fetch had failed.
     npmStats(process.env.VITEST ? [] : metas.flatMap((meta) => meta.package ?? [])),
     installedVersions(metas.flatMap((meta) => meta.package ?? [])),
+    // Every shipped package's license, for the licenses page.
+    licenses(),
     // The packages the code page's usage files import, for compiling them in the browser.
     usageModules(),
     {
@@ -165,13 +168,19 @@ export default defineConfig({
   css: {
     transformer: "lightningcss",
   },
-  // Three pages: the comparison (index.html), the list of libraries (libraries/index.html) and the
-  // examples, the workspace built from each library's kit (examples/index.html).
+  // The pages: the comparison (index.html), the list of libraries (libraries/index.html), the
+  // examples, the workspace built from each library's kit (examples/index.html), the code page
+  // (code/) and the licenses of what the site ships (licenses/index.html).
   build: {
     rolldownOptions: {
-      input: ["index.html", "libraries/index.html", "examples/index.html", "code/index.html", "code/frame.html"].map(
-        (page) => fileURLToPath(new URL(page, import.meta.url)),
-      ),
+      input: [
+        "index.html",
+        "libraries/index.html",
+        "examples/index.html",
+        "code/index.html",
+        "code/frame.html",
+        "licenses/index.html",
+      ].map((page) => fileURLToPath(new URL(page, import.meta.url))),
     },
   },
   test: {
@@ -257,12 +266,13 @@ export default defineConfig({
       linter: { rules: { "vue/require-scoped-style": "off" } },
     },
     {
-      // Every href is built from meta.ts, a usage refs.ts, a GitHub slug matched by build/npm-stats.ts or
-      // the base URL; none is user input.
+      // Every href is built from meta.ts, a usage refs.ts, a GitHub slug matched by build/npm-stats.ts,
+      // a package's repository made an https URL by build/licenses.ts, or the base URL; none is user input.
       files: [
         "src/Shell.vue",
         "src/LibraryLinks.vue",
         "src/LibraryList.vue",
+        "src/LicenseList.vue",
         "src/TopBar.vue",
         "src/code/LibraryPane.vue",
         "src/code/Implementation.vue",
