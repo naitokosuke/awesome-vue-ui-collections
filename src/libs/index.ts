@@ -1,4 +1,4 @@
-import { KINDS, type Library, type LibraryMeta, type LibraryModule } from "./types";
+import { compareLibraries, type Library, type LibraryMeta, type LibraryModule } from "./types";
 
 const metas = import.meta.glob<LibraryMeta>("./*/meta.ts", { eager: true, import: "meta" });
 const loaders = import.meta.glob<LibraryModule>("./*/index.ts");
@@ -6,7 +6,7 @@ const logos = import.meta.glob<string>("./*/logo.{svg,png,ico}", { eager: true, 
 
 /** Grouped by kind (in KINDS order), then by each meta's `order`. */
 export const libraries: Library[] = Object.values(metas)
-  .sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.order - b.order || a.id.localeCompare(b.id))
+  .sort(compareLibraries)
   .map((meta) => {
     const logo = Object.entries(logos).find(([path]) => path.startsWith(`./${meta.id}/logo.`))?.[1] ?? null;
     if (meta.withoutDemos) return { ...meta, load: null, logo };
