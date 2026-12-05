@@ -62,9 +62,11 @@ describe.each(workspaceLibraries)("$id", (lib) => {
     await expect.element(app.getByRole("dialog").first()).toBeInTheDocument();
     await app.getByRole("textbox", { name: "Channel name", exact: true }).fill("Launch Plan");
     await app.getByRole("textbox", { name: "Topic", exact: true }).fill("Dates and owners");
-    // By keyboard: a styled checkbox often covers its native control, which a pointer click would miss.
-    (app.getByRole("checkbox", { name: "Private", exact: true }).element() as HTMLElement).focus();
-    await userEvent.keyboard(" ");
+    // A DOM click: a styled checkbox often covers its native control, which a pointer click would miss,
+    // and a dialog still opening can move focus (Bootstrap's focuses itself), losing a keypress.
+    const isPrivate = app.getByRole("checkbox", { name: "Private", exact: true });
+    (isPrivate.element() as HTMLElement).click();
+    await expect.element(isPrivate).toBeChecked();
     await app.getByRole("button", { name: "Create", exact: true }).last().click();
 
     await expect.poll(() => channelNamed("launch-plan")).toMatchObject({ topic: "Dates and owners", private: true });
