@@ -257,9 +257,16 @@ export default defineConfig({
       linter: { rules: { "vue/require-scoped-style": "off" } },
     },
     {
-      // Every href is built from meta.ts, from a GitHub slug matched by build/npm-stats.ts or from the
-      // base URL; none is user input.
-      files: ["src/Shell.vue", "src/LibraryLinks.vue", "src/LibraryList.vue", "src/TopBar.vue"],
+      // Every href is built from meta.ts, a usage refs.ts, a GitHub slug matched by build/npm-stats.ts or
+      // the base URL; none is user input.
+      files: [
+        "src/Shell.vue",
+        "src/LibraryLinks.vue",
+        "src/LibraryList.vue",
+        "src/TopBar.vue",
+        "src/code/LibraryPane.vue",
+        "src/code/Implementation.vue",
+      ],
       linter: { rules: { "vue/no-unsafe-url": "off" } },
     },
   ],

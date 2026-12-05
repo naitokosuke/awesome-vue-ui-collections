@@ -6,6 +6,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from "vue";
 import IconBookOpen from "~icons/lucide/book-open";
+import IconCode from "~icons/lucide/code";
 import IconGithub from "~icons/lucide/github";
 import { groups } from "../board";
 import LibraryLinks from "../LibraryLinks.vue";
@@ -13,6 +14,7 @@ import LibraryLogo from "../LibraryLogo.vue";
 import type { WorkspaceLibrary } from "../workspace/kits";
 import CodeBlock from "./CodeBlock.vue";
 import CodeEditor from "./CodeEditor.vue";
+import Implementation from "./Implementation.vue";
 import { type Compiled, compileSfc, describe } from "./compile";
 import { drafts } from "./drafts";
 import Preview from "./Preview.vue";
@@ -33,8 +35,14 @@ const column = computed(() =>
 );
 /** The library's components the code uses, with their docs and source (none for Setup). */
 const refs = computed(() =>
-  shownSubject.value === "Setup" ? [] : refsOf(libId.value, shownSubject.value, column.value.version),
+  shownSubject.value === "Setup"
+    ? []
+    : refsOf(libId.value, shownSubject.value, column.value.version, column.value.release?.latest ?? null),
 );
+/** The component whose implementation is open under the code, by name; closed on another library or part. */
+const opened = ref<string | null>(null);
+const openedRef = computed(() => refs.value.find((candidate) => candidate.name === opened.value && candidate.source));
+watch([libId, () => props.subject], () => (opened.value = null));
 
 /** The parts that open something over themselves, which their result frame makes room for. */
 const ROOMY: Subject[] = ["Select", "DateInput", "Dialog"];
@@ -138,7 +146,17 @@ watch([code, () => usage.value?.path], async ([source, path], old, onCleanup) =>
         <span class="refs-label">uses</span>
         <ul>
           <li v-for="ref in refs" :key="ref.name">
-            <code>{{ ref.name }}</code>
+            <button
+              v-if="ref.source"
+              type="button"
+              class="name"
+              :aria-expanded="opened === ref.name"
+              :title="`${opened === ref.name ? 'Hide' : 'Show'} how ${ref.name} is implemented`"
+              @click="opened = opened === ref.name ? null : ref.name"
+            >
+              <code>{{ ref.name }}</code><IconCode aria-hidden="true" />
+            </button>
+            <code v-else>{{ ref.name }}</code>
             <a
               v-if="ref.docs"
               :href="ref.docs"
@@ -158,6 +176,7 @@ watch([code, () => usage.value?.path], async ([source, path], old, onCleanup) =>
           </li>
         </ul>
       </footer>
+      <Implementation v-if="openedRef" :component="openedRef" />
     </div>
     <p v-else-if="usage === null" class="card none">
       {{ lib.name }} has no {{ shownSubject.replace(/(?<=[a-z])(?=[A-Z])/g, " ").toLowerCase() }} component.
@@ -315,6 +334,39 @@ watch([code, () => usage.value?.path], async ([source, path], old, onCleanup) =>
 
   & code {
     font-family: var(--avc-font-mono);
+  }
+
+  /* A component with a source opens its implementation under the code. */
+  & .name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--avc-space-2);
+    min-block-size: var(--avc-target-min);
+    padding: 0 var(--avc-space-2);
+    border: 1px solid var(--avc-color-border);
+    border-radius: var(--avc-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    & svg {
+      color: var(--avc-color-text-muted);
+    }
+
+    &:hover {
+      border-color: var(--avc-color-border-control);
+    }
+
+    &[aria-expanded="true"] {
+      border-color: var(--avc-color-text);
+      background: var(--avc-color-subtle);
+    }
+
+    &:focus-visible {
+      outline: var(--avc-focus-ring);
+      outline-offset: 2px;
+    }
   }
 
   & a {
