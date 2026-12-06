@@ -14,6 +14,15 @@ import { libraries } from "../src/libs/index.ts";
 /** Library CSS that is deliberately global, and why (see the file). */
 const GLOBAL_SELECTORS: Record<string, string> = {
   "body>.var-field-decorator__placeholder-text": "src/libs/varlet/measure.css: Varlet's measuring span on <body>",
+  // src/page.css: the document around the app, and the transitions between pages.
+  "html": "src/page.css: the scrollbar gutter",
+  "html:has": "src/page.css: the dark page behind the app",
+  "body": "src/page.css: the body's margin",
+  "::view-transition-group": "src/page.css: the transitions between pages",
+  "::view-transition-old": "src/page.css: the transitions between pages",
+  "::view-transition-new": "src/page.css: the transitions between pages",
+  "::view-transition-old:only-child": "src/page.css: the transitions between pages",
+  "::view-transition-new:only-child": "src/page.css: the transitions between pages",
 };
 
 let outDir: string;
@@ -22,7 +31,8 @@ let sheets: { file: string; selectors: Selector[] }[];
 beforeAll(async () => {
   outDir = mkdtempSync(join(tmpdir(), "avc-build-"));
   await build({ logLevel: "error", build: { outDir, emptyOutDir: true } });
-  const assets = join(outDir, "assets");
+  // Void writes what the browser loads to client/, beside its worker (ssr/).
+  const assets = join(outDir, "client", "assets");
   sheets = readdirSync(assets)
     .filter((file) => file.endsWith(".css"))
     .map((file) => ({ file, selectors: selectorsOf(file, readFileSync(join(assets, file))) }));
@@ -132,7 +142,7 @@ function print(selector: Selector): string {
 describe("production build", () => {
   test("ships both pages, each with its own render-blocking entry script", () => {
     for (const page of ["index.html", "libraries/index.html"]) {
-      expect(readFileSync(join(outDir, page), "utf8"), page).toMatch(
+      expect(readFileSync(join(outDir, "client", page), "utf8"), page).toMatch(
         /<head>.*<script type="module" blocking="render"[^>]* src="\/assets\/.*<\/head>/s,
       );
     }
