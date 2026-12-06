@@ -251,6 +251,9 @@ importers:
       '@vizejs/ui':
         specifier: ^0.843.0
         version: 0.843.0(vue@3.5.47(typescript@7.1.0-beta))
+      '@void/vue':
+        specifier: 1.13.1
+        version: 1.13.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(void@1.13.1(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(arktype@2.2.10)(kysely@0.29.9)(valibot@1.5.0(typescript@7.1.0-beta))(vitest@5.1.2)(vue@3.5.47(typescript@7.1.0-beta))(workerd@1.20261127.1)(zod@4.6.7))(vue@3.5.47(typescript@7.1.0-beta))
       '@vuetify/v0':
         specifier: ^1.4.0
         version: 1.4.0(@floating-ui/dom@1.8.0)(@vue/devtools-api@8.2.1)(vue@3.5.47(typescript@7.1.0-beta))
@@ -2373,6 +2376,9 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
+  '@rolldown/pluginutils@1.1.1':
+    resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+
   '@shikijs/core@4.6.0':
     resolution: {integrity: sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw==}
     engines: {node: '>=20'}
@@ -3240,6 +3246,13 @@ packages:
     resolution: {integrity: sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==}
     engines: {node: '>= 20'}
 
+  '@vitejs/plugin-vue@6.1.1':
+    resolution: {integrity: sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      vue: ^3.2.25 || ^3.6.0-rc.15
+
   '@vitest/browser-playwright@5.1.2':
     resolution: {integrity: sha512-fwkxsv+FGONg0liOTRJ0zEvxf0phquLCshOM3Ufg3o/zAvb/5bN3GPT0Y/pcx6V3+skbDF7FZu++yaOChFQIjA==}
     peerDependencies:
@@ -3380,6 +3393,13 @@ packages:
 
   '@void/platform@1.13.1':
     resolution: {integrity: sha512-04sI8hwERCPf2zTnmMwfXRSZbvwd2U596KSfhHbAnHni2pRm8PefljhCqdLGZY9zjlWLBivh2RvxZuIQE3moIA==}
+
+  '@void/vue@1.13.1':
+    resolution: {integrity: sha512-Mqw2yFNg0MAe/cPQLhDzk51DiO1havil/f1d84hHh+aGQvol9u9s+93vCnuGvYhZSdRzRSk0cqN05fhIl8XGiA==}
+    peerDependencies:
+      vite: ^8.0.0
+      void: 1.13.1
+      vue: ^3.5.0
 
   '@voidzero-dev/vite-plus-core@8.4.0':
     resolution: {integrity: sha512-oSCkcKxvWnHymerG7cL//LVufn/e1uzp7DZge16Rja3ohIKKpQeA0A10DaI/xJS8kebEnvd4XHtcVsuACSgSuQ==}
@@ -9490,6 +9510,8 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
+  '@rolldown/pluginutils@1.1.1': {}
+
   '@shikijs/core@4.6.0':
     dependencies:
       '@shikijs/primitive': 4.6.0
@@ -10256,6 +10278,12 @@ snapshots:
 
   '@vercel/oidc@3.2.0': {}
 
+  '@vitejs/plugin-vue@6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(vue@3.5.47(typescript@7.1.0-beta))':
+    dependencies:
+      '@rolldown/pluginutils': 1.1.1
+      vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1)'
+      vue: 3.5.47(typescript@7.1.0-beta)
+
   '@vitest/browser-playwright@5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(playwright@1.65.2)(vitest@5.1.2)':
     dependencies:
       '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(vitest@5.1.2)
@@ -10437,6 +10465,13 @@ snapshots:
     dependencies:
       '@void/deploy-core': 1.13.1
       pathslash: 0.1.0
+
+  '@void/vue@1.13.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(void@1.13.1(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(arktype@2.2.10)(kysely@0.29.9)(valibot@1.5.0(typescript@7.1.0-beta))(vitest@5.1.2)(vue@3.5.47(typescript@7.1.0-beta))(workerd@1.20261127.1)(zod@4.6.7))(vue@3.5.47(typescript@7.1.0-beta))':
+    dependencies:
+      '@vitejs/plugin-vue': 6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(vue@3.5.47(typescript@7.1.0-beta))
+      vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1)'
+      void: 1.13.1(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs9)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(arktype@2.2.10)(kysely@0.29.9)(valibot@1.5.0(typescript@7.1.0-beta))(vitest@5.1.2)(vue@3.5.47(typescript@7.1.0-beta))(workerd@1.20261127.1)(zod@4.6.7)
+      vue: 3.5.47(typescript@7.1.0-beta)
 
   '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(tsrs@7.1.0-beta.tsrs7)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1)':
     dependencies:

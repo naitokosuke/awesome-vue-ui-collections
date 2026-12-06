@@ -21,6 +21,7 @@
     "@ui-sdk/vue": "0.1.0-beta.24",
     "@varlet/ui": "^3.20.12",
     "@vizejs/ui": "^0.843.0",
+    "@void/vue": "1.13.1",
     "@vuetify/v0": "^1.4.0",
     "@vueuse/core": "^15.1.0",
     "ai": "^7.1.0",

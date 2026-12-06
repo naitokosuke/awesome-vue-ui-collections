@@ -25,6 +25,7 @@ export function ogImages(data: SocialData): Plugin {
   return {
     name: "og-images",
     apply: "build",
+    applyToEnvironment: (environment) => environment.name === "client",
     async writeBundle({ dir }) {
       if (!dir) return;
       const browser = await chromium.launch();

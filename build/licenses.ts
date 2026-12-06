@@ -128,6 +128,8 @@ export function licenses(): Plugin {
   let root = process.cwd();
   return {
     name: "licenses",
+    // What the browser loads: the worker that prerenders the pages ships nothing.
+    applyToEnvironment: (environment) => environment.name === "client",
     configResolved(config) {
       root = config.root;
     },

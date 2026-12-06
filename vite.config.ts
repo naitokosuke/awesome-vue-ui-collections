@@ -2,6 +2,8 @@ import { globSync, statSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ui from "@nuxt/ui/vite";
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
+import { voidVue } from "@void/vue/plugin";
+import { voidPlugin } from "void";
 import Icons from "unplugin-icons/vite";
 import VueRouter from "vue-router/vite";
 import { lazyPlugins } from "vite-plus";
@@ -86,6 +88,10 @@ export default defineConfig({
     },
   },
   plugins: lazyPlugins(() => [
+    // The pages in pages/, prerendered by `output: "static"` (void.config.ts). Vize compiles their `.vue`
+    // files: `withVue()` drops the `@vitejs/plugin-vue` that `voidVue()` bundles.
+    voidPlugin(),
+    voidVue(),
     // File-based routes for the examples page (src/workspace/pages), with the experimental resolver and
     // param parsers (src/workspace/params), so `/examples/<example>/<lib>/` only matches real examples and libraries.
     VueRouter({
@@ -172,17 +178,19 @@ export default defineConfig({
   },
   // The pages: the comparison (index.html), the list of libraries (libraries/index.html), the
   // examples, the workspace built from each library's kit (examples/index.html), the code page
-  // (code/) and the licenses of what the site ships (licenses/index.html).
-  build: {
-    rolldownOptions: {
-      input: [
-        "index.html",
-        "libraries/index.html",
-        "examples/index.html",
-        "code/index.html",
-        "code/frame.html",
-        "licenses/index.html",
-      ].map((page) => fileURLToPath(new URL(page, import.meta.url))),
+  // (code/). The licenses page is a Void page (pages/licenses/). Set on the client environment only:
+  // Void's worker environment has its own entry.
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          input: Object.fromEntries(
+            ["index.html", "libraries/index.html", "examples/index.html", "code/index.html", "code/frame.html"].map(
+              (page) => [page.replace(/\.html$/, ""), fileURLToPath(new URL(page, import.meta.url))],
+            ),
+          ),
+        },
+      },
     },
   },
   test: {

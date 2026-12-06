@@ -13,6 +13,7 @@ import type { Plugin } from "vite-plus";
 export function exampleRoutes(routes: string[], rewrite: (html: string, path: string) => string): Plugin {
   return {
     name: "example-routes",
+    applyToEnvironment: (environment) => environment.name === "client",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const path = req.url?.split("?")[0];
