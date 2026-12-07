@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const docs = (path: string) => `https://inspira-ui.com/docs/en/components/${path}`;
 // Upstream, at the commit the copies in ../ui were taken from.

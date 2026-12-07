@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const docs = (name: string) => `https://www.shadcn-vue.com/docs/components/${name}`;
 // The copy in this repository is what runs.

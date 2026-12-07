@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { QBtn, QCard, QCardActions, QCardSection, QDialog } from "quasar";
 import { useMountContext } from "../../mount";
-import type { KitDialogEmits, KitDialogProps, KitDialogSlots } from "../../../workspace/kit";
+import type { KitDialogEmits, KitDialogProps, KitDialogSlots } from "../../kit";
 
 defineProps<KitDialogProps>();
 const emit = defineEmits<KitDialogEmits>();

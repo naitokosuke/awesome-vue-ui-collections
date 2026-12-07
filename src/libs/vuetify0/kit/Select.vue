@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Select } from "@vuetify/v0";
 import { computed } from "vue";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 
 const props = defineProps<KitSelectProps>();
 const emit = defineEmits<KitSelectEmits>();

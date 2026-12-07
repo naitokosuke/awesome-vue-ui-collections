@@ -1,4 +1,4 @@
-import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../refs";
 
 // Copied from registry/new-york/<folder>/ at this commit.
 const sha = "cdcade414e86e6ce71783f9fda19d31410570cbb";

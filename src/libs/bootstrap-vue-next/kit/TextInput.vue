@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BFormInput } from "bootstrap-vue-next";
-import type { KitTextInputEmits, KitTextInputProps } from "../../../workspace/kit";
+import type { KitTextInputEmits, KitTextInputProps } from "../../kit";
 
 defineProps<KitTextInputProps>();
 const emit = defineEmits<KitTextInputEmits>();

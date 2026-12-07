@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Card } from "@astryx-vue/core/Card";
-import type { KitCardSlots } from "../../../workspace/kit";
+import type { KitCardSlots } from "../../kit";
 
 defineSlots<KitCardSlots>();
 </script>

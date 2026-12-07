@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ConfigProvider } from "reka-ui";
 import { useMountContext } from "../../mount";
-import type { KitRootSlots } from "../../../workspace/kit";
+import type { KitRootSlots } from "../../kit";
 
 defineSlots<KitRootSlots>();
 const { overlay } = useMountContext();

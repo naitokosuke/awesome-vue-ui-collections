@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Badge } from "../ui/badge";
-import type { KitTagProps, KitTagSlots, Tone } from "../../../workspace/kit";
+import type { KitTagProps, KitTagSlots, Tone } from "../../kit";
 
 defineProps<KitTagProps>();
 defineSlots<KitTagSlots>();

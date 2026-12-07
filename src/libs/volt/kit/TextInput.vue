@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import InputText from "../ui/InputText.vue";
-import type { KitTextInputEmits, KitTextInputProps } from "../../../workspace/kit";
+import type { KitTextInputEmits, KitTextInputProps } from "../../kit";
 
 defineProps<KitTextInputProps>();
 const emit = defineEmits<KitTextInputEmits>();

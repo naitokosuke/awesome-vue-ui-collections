@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const docs = (page: string) => `https://ui-sdk.dev/docs/vue/components/${page}`;
 const source = (file: string) =>

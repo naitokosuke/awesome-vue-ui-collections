@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from "../ui/Card.vue";
-import type { KitCardSlots } from "../../../workspace/kit";
+import type { KitCardSlots } from "../../kit";
 
 defineSlots<KitCardSlots>();
 </script>

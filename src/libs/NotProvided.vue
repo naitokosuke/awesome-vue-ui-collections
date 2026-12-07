@@ -21,7 +21,7 @@ defineProps<{
   gap: var(--avc-space-0-5);
   width: 100%;
   /* No padding of its own: it sits in a DemoCells frame, which has it. */
-  /* The shell's tokens (src/tokens.css), inherited into the cell. */
+  /* The shell's tokens (src/shared/styles/tokens.css), inherited into the cell. */
   color: var(--avc-color-text-muted);
   font: var(--avc-text-sm) / var(--avc-leading-normal) var(--avc-font-mono);
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { QTab, QTabs } from "quasar";
-import type { KitTabsEmits, KitTabsProps } from "../../../workspace/kit";
+import type { KitTabsEmits, KitTabsProps } from "../../kit";
 
 defineProps<KitTabsProps>();
 const emit = defineEmits<KitTabsEmits>();

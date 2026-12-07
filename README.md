@@ -18,21 +18,21 @@ A library's name there links to its column on the comparison (`/?lib=<id>` opens
 
 ## Code
 
-`/code/` compares the code it takes to build the same small UI with two libraries of one kind, side by side, part by part. The parts follow the kind's role (`KIND_PARTS`, `src/code/sources.ts`): styled, copy-paste and headless libraries build an app's UI, so they are compared on its parts (button, text input, select, dialog, …); fancy libraries bring a page to life, so they are compared on the effects they lead with (text animation, background, animation, and their effect buttons and cards)
+`/code/` compares the code it takes to build the same small UI with two libraries of one kind, side by side, part by part. The parts follow the kind's role (`KIND_PARTS`, `src/features/code/sources.ts`): styled, copy-paste and headless libraries build an app's UI, so they are compared on its parts (button, text input, select, dialog, …); fancy libraries bring a page to life, so they are compared on the effects they lead with (text animation, background, animation, and their effect buttons and cards)
 It is laid out like the compare page: the same kind tabs (the choice is shared), the part, then the two libraries, by default the kind's first two columns
 The view is kept in the address (`/code/?part=Dialog&libs=vuetify,element-plus`), and every library's links on the other pages open it (`/code/?libs=<id>`)
 
 - Each library's code is its usage file, `src/libs/<id>/usage/<Part>.vue`: the UI written the way that library's own docs would, with its own components and nothing of the kit
 - Under the code, the library's components it uses, each with its docs and its implementation on GitHub at the installed version (`src/libs/<id>/usage/refs.ts`)
-- A component's name opens its implementation under the code, read on the page (`src/code/Implementation.vue`), at the version the result runs: for a package, its source at the git tag of the installed version (as written, not the built files npm ships), with npm's latest linked when it's another; for a copy-paste library, this repository's copy, or the upstream commit it was copied at. Each file is shown with its copyright line and license, linked at the same tag or commit (`license` in `src/libs/<id>/usage/refs.ts`; a copy-paste library's is its upstream project's). Files on GitHub are fetched from raw.githubusercontent.com when opened
+- A component's name opens its implementation under the code, read on the page (`src/features/code/Implementation.vue`), at the version the result runs: for a package, its source at the git tag of the installed version (as written, not the built files npm ships), with npm's latest linked when it's another; for a copy-paste library, this repository's copy, or the upstream commit it was copied at. Each file is shown with its copyright line and license, linked at the same tag or commit (`license` in `src/libs/<id>/usage/refs.ts`; a copy-paste library's is its upstream project's). Files on GitHub are fetched from raw.githubusercontent.com when opened
 - The code can be edited: it is compiled in the browser (`vue/compiler-sfc`, TypeScript stripped by Sucrase) as it is typed, and what it renders is shown under it, with its line count beside the library's name
-- What it renders runs in an iframe of its own (`code/frame.html`, `src/code/frame.ts`), a window like an app's: the code is written as for a plain app, and what it teleports to `<body>`, fixes or opens in the top layer (popups, dialogs and their scrims) stays in that frame; the page's dark switch is the frame's `prefers-color-scheme`
-- Headless libraries ship no look, so their usage files style themselves from CSS variables (`--accent`, `--accent-text`, `--radius`, `--space`), which the headless tab's style controls set (`src/code/theme.ts`): both libraries restyle alike as they change
+- What it renders runs in an iframe of its own (`code/frame.html`, `src/features/code/frame.ts`), a window like an app's: the code is written as for a plain app, and what it teleports to `<body>`, fixes or opens in the top layer (popups, dialogs and their scrims) stays in that frame; the page's dark switch is the frame's `prefers-color-scheme`
+- Headless libraries ship no look, so their usage files style themselves from CSS variables (`--accent`, `--accent-text`, `--radius`, `--space`), which the headless tab's style controls set (`src/features/code/theme.ts`): both libraries restyle alike as they change
 - Setup shows how each library is installed in a Vite + Vue app, as its own docs say: the files in `src/libs/<id>/usage/setup/` (`install.sh`, then the files of that app it adds or changes), shown, not run or type-checked
 - Code is highlighted by [Shiki](https://shiki.style) with its WebAssembly engine
-- `src/code/usage.test.ts` checks every library with a kit has usage files for the parts it provides and a setup with nothing of this site, that each usage compiles, that it imports only what the page can load (`build/usage-modules.ts` lists the packages they import), and that its refs list every part's components as the code names them
+- `src/features/code/usage.test.ts` checks every library with a kit has usage files for the parts it provides and a setup with nothing of this site, that each usage compiles, that it imports only what the page can load (`build/usage-modules.ts` lists the packages they import), and that its refs list every part's components as the code names them
 
-Every page shares the top bar, the page edges and the tab row (`src/chrome.css`), so moving between them moves nothing
+Every page shares the top bar, the page edges and the tab row (`src/shared/styles/chrome.css`), so moving between them moves nothing
 
 ## Examples
 
@@ -49,9 +49,9 @@ Examples are small apps that every library builds from its own components, at `/
 An example's data is shared by every library (and kept in the browser), so switching libraries compares like for like
 Each library's links (on the compare and libraries pages) include its todos example
 
-Each example is a folder, `src/workspace/examples/<id>/`: `meta.ts` (its id, name and order), `index.vue` (its app) and a `<id>.browser.test.ts`
-A new folder is picked up by the lists, the breadcrumb, the routes and the build, and `src/workspace/examples/examples.browser.test.ts` checks every library builds it without an error
-Every example is written once against a kit interface, `src/workspace/kit.ts`
+Each example is a folder, `src/features/examples/apps/<id>/`: `meta.ts` (its id, name and order), `index.vue` (its app) and a `<id>.browser.test.ts`
+A new folder is picked up by the lists, the breadcrumb, the routes and the build, and `src/features/examples/apps/examples.browser.test.ts` checks every library builds it without an error
+Every example is written once against a kit interface, `src/features/examples/kit.ts`
 Each library implements that interface in `src/libs/<id>/kit/` with its own components, one per primitive
 
 - `Root` wraps the workspace in the library's theme or config provider
@@ -61,15 +61,15 @@ Each library implements that interface in `src/libs/<id>/kit/` with its own comp
 The example is mounted through the library's own adapter (`mount()` with a `root`), so its plugins, theme and workarounds are the compare page's
 Each example's browser test drives every kit through the same steps (for todos: add, check off, switch views, edit in the dialog), and the shared test fails for a library with demos but no kit
 
-The page is one app routed by [Vue Router](https://router.vuejs.org/) 5 with its experimental features: file-based routes from `src/workspace/pages`, the experimental resolver (`experimental_createRouter`), param parsers (`src/workspace/params`) that only match a real example and library, and a data loader that loads the library before its page shows
-The pages are prebuilt with no fallback, so the build copies `examples/index.html` to every route's path (`build/example-routes.ts`), each with its own title and link preview
+The pages are Void pages: `pages/examples/[example]/index.vue` and `pages/examples/[example]/[lib].vue`, with the top bar and breadcrumb in `pages/examples/layout.vue`
+Their `getPrerenderPaths()` lists every example and every library's build of it, so only those are prebuilt and any other URL is a 404
 
 ## Link previews
 
 Every page, every example and every library's build of it has its own preview image, so a shared link shows what it points to
-`src/social.ts` lists the pages and what each preview says, from the libraries' and examples' `meta.ts`
+`src/app/social.ts` lists the pages and what each preview says, from the libraries' and examples' `meta.ts`
 
-- `build/social-tags.ts` writes each page's `og:*` and `twitter:card` tags at build time
+- `src/app/head.ts` is every page's `head()`: its title, description, `og:*` and `twitter:card` tags
 - `build/og-image.ts` lays out the 1200 × 630 image: the page's headline, the libraries' own logos and the top bar's tabs, in Geist Mono
 - `build/og-images.ts` draws every one at build time with [Void's `renderOgImage`](https://void.cloud/guide/og-images) in Playwright's Chromium, into `og/` beside the pages
 
@@ -92,6 +92,17 @@ Its demos are teleported into the table cells, and its dialogs and popups go int
 
 Each library's global CSS is rewritten at build time to apply only under `[data-lib="<id>"]` (see `build/scope-library-css.ts`)
 Where a library still writes to `<html>` or `<body>` at runtime, its adapter in `src/libs/<id>/index.ts` turns that off or undoes it, with the reason in a comment
+
+## Project structure
+
+The site is a [Void](https://void.cloud) app prerendered to static files (`output: "static"` in `void.config.ts`)
+Code is grouped by feature, not by technical role, and depends only downward: `pages/` → `src/app/` → `src/features/` → `src/shared/` and `src/libs/`
+
+- `pages/` holds the routes, one file per URL, as Void's [pages routing](https://void.cloud/guide/pages-routing/overview) maps them. Each page only hands its params to a feature's component, and its `.server.ts` sets `ssr = false` (every page reads the color mode from `localStorage`), its `head()` and, for the examples, `getPrerenderPaths()`
+- `src/app/` is what the pages share: the link previews (`social.ts`), the libraries and examples they are built from (`site.ts`), and the `head()` that writes them (`head.ts`)
+- `src/features/<page>/` holds one page's components, state and tests: `compare`, `libraries`, `examples`, `code` and `licenses`. A feature doesn't import another feature, except that the code page renders through the examples' kits
+- `src/shared/` is what several features use: the top bar and other UI (`ui/`), the styles (`styles/`), the saved controls (`store.ts`) and the board's labels and formatting (`board.ts`)
+- `src/libs/<id>/` is everything about one library: its metadata, adapter, demos, kit and usage files
 
 ## Development
 
@@ -145,4 +156,4 @@ Create `src/libs/<id>/` with three files
 Then add its example kit in `src/libs/<id>/kit/` (see Examples above), with `src/libs/vuetify/kit/` as a reference
 
 Anything `mount()` changes outside its app goes through `workaround()` (`src/libs/mount.ts`): why it's needed, what it relies on in the library (checked first, so an upgrade that breaks it shows as an error in the column), and how to undo it
-Then run `vp test run`, which fails if the library's CSS or DOM side effects leak, or if a demo is taller than `ROW_HEIGHTS` in `src/Shell.vue` allows
+Then run `vp test run`, which fails if the library's CSS or DOM side effects leak, or if a demo is taller than `ROW_HEIGHTS` in `src/features/compare/Shell.vue` allows

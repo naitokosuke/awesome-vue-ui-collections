@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { wantsDarkText } from "../../color";
 import { useMountContext } from "../../mount";
 import { ShimmerButton } from "../ui/shimmer-button";
-import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../../workspace/kit";
+import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../kit";
 
 const { variant = "secondary" } = defineProps<KitButtonProps>();
 const emit = defineEmits<KitButtonEmits>();

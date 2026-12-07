@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BBadge } from "bootstrap-vue-next";
-import type { KitTagProps, KitTagSlots, Tone } from "../../../workspace/kit";
+import type { KitTagProps, KitTagSlots, Tone } from "../../kit";
 
 defineProps<KitTagProps>();
 defineSlots<KitTagSlots>();

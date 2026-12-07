@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { DateField, formatIsoDate, parseIsoDate, type PlainDate } from "@vizejs/ui/date-field";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 defineProps<KitDateInputProps>();
 const emit = defineEmits<KitDateInputEmits>();

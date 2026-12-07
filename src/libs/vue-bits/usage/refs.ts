@@ -1,4 +1,4 @@
-import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../refs";
 
 // Copied from src/content/<Category>/<Name>/<Name>.vue at this commit.
 const sha = "2c2abc6e78f3e98df22e62e99e04d1be8cbdcb16";

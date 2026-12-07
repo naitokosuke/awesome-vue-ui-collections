@@ -1,4 +1,4 @@
-import { defineKit } from "../../../workspace/kit";
+import { defineKit } from "../../kit";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import Checkbox from "./Checkbox.vue";

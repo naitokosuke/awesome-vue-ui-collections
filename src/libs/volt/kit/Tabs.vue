@@ -2,7 +2,7 @@
 import Tab from "../ui/Tab.vue";
 import TabList from "../ui/TabList.vue";
 import Tabs from "../ui/Tabs.vue";
-import type { KitTabsEmits, KitTabsProps } from "../../../workspace/kit";
+import type { KitTabsEmits, KitTabsProps } from "../../kit";
 
 defineProps<KitTabsProps>();
 const emit = defineEmits<KitTabsEmits>();

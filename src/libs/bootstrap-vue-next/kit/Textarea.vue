@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BFormTextarea } from "bootstrap-vue-next";
-import type { KitTextareaEmits, KitTextareaProps } from "../../../workspace/kit";
+import type { KitTextareaEmits, KitTextareaProps } from "../../kit";
 
 defineProps<KitTextareaProps>();
 const emit = defineEmits<KitTextareaEmits>();

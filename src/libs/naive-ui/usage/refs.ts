@@ -1,4 +1,4 @@
-import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../refs";
 
 const docs = (page: string) => `https://www.naiveui.com/en-US/components/${page}`;
 const source = (path: string) => `https://github.com/tusen-ai/naive-ui/blob/v{version}/src/${path}`;

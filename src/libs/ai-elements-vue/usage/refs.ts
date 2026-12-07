@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const sha = "ef595379fb6678c36dec9a453e8e3302a295a52b";
 const ref = (name: string, page: string, folder = page) => ({

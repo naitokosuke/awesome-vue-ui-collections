@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tabs } from "@vuetify/v0";
-import type { KitTabsEmits, KitTabsProps } from "../../../workspace/kit";
+import type { KitTabsEmits, KitTabsProps } from "../../kit";
 
 defineProps<KitTabsProps>();
 const emit = defineEmits<KitTabsEmits>();

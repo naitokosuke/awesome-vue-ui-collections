@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/vue/progress";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

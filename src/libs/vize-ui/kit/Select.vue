@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NativeSelect } from "@vizejs/ui/native-select";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 
 defineProps<KitSelectProps>();
 const emit = defineEmits<KitSelectEmits>();

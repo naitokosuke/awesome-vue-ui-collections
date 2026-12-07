@@ -1,0 +1,31 @@
+/* What a usage renders, in a window of its own (the code page's Result frame): its popups,
+   dialogs and fixed layers stay in it as they would in an app. The page shows its canvas
+   behind the frame, so the frame itself is see-through. */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+html {
+  font-family: var(--avc-font-sans);
+  line-height: normal;
+}
+
+.canvas {
+  box-sizing: border-box;
+  min-block-size: 8rem;
+  padding: 20px 24px;
+}
+
+/* Room for what opens over it (a listbox, a calendar, a dialog). */
+.roomy .canvas {
+  min-block-size: 26rem;
+}
+
+/* A new build, rendering over the shown one until it replaces it (./frame.ts). */
+.pending {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}

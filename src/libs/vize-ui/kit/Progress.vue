@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ProgressBar } from "@vizejs/ui/progress-bar";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

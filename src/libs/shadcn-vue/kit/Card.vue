@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Card, CardContent } from "../ui/card";
-import type { KitCardSlots } from "../../../workspace/kit";
+import type { KitCardSlots } from "../../kit";
 
 defineSlots<KitCardSlots>();
 </script>

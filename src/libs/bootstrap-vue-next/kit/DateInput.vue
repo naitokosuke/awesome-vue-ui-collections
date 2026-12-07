@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BFormInput } from "bootstrap-vue-next";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 defineProps<KitDateInputProps>();
 const emit = defineEmits<KitDateInputEmits>();

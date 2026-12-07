@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ProgressBar } from "@astryx-vue/core/ProgressBar";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

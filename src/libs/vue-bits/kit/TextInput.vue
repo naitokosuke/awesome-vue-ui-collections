@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useMountContext } from "../../mount";
 import CurvedInput from "../ui/CurvedInput.vue";
-import type { KitTextInputEmits, KitTextInputProps } from "../../../workspace/kit";
+import type { KitTextInputEmits, KitTextInputProps } from "../../kit";
 
 defineProps<KitTextInputProps>();
 const emit = defineEmits<KitTextInputEmits>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Field } from "@ark-ui/vue";
-import type { KitTextInputEmits, KitTextInputProps } from "../../../workspace/kit";
+import type { KitTextInputEmits, KitTextInputProps } from "../../kit";
 
 defineProps<KitTextInputProps>();
 const emit = defineEmits<KitTextInputEmits>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { OCheckbox } from "@oruga-ui/oruga-next";
-import type { KitCheckboxEmits, KitCheckboxProps } from "../../../workspace/kit";
+import type { KitCheckboxEmits, KitCheckboxProps } from "../../kit";
 
 defineProps<KitCheckboxProps>();
 const emit = defineEmits<KitCheckboxEmits>();

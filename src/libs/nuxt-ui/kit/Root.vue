@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMountContext } from "../../mount";
-import type { KitRootSlots } from "../../../workspace/kit";
+import type { KitRootSlots } from "../../kit";
 
 defineSlots<KitRootSlots>();
 const { overlay } = useMountContext();

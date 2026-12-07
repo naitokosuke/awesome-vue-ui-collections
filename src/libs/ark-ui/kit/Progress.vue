@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Progress } from "@ark-ui/vue";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

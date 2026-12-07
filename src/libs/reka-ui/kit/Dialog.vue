@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { DialogClose, DialogContent, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
-import type { KitDialogEmits, KitDialogProps, KitDialogSlots } from "../../../workspace/kit";
+import type { KitDialogEmits, KitDialogProps, KitDialogSlots } from "../../kit";
 
 defineProps<KitDialogProps>();
 const emit = defineEmits<KitDialogEmits>();

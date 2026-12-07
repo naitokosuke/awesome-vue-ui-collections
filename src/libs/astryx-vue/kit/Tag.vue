@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Badge } from "@astryx-vue/core/Badge";
-import type { KitTagProps, KitTagSlots, Tone } from "../../../workspace/kit";
+import type { KitTagProps, KitTagSlots, Tone } from "../../kit";
 
 defineProps<KitTagProps>();
 defineSlots<KitTagSlots>();

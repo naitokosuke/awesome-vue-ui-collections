@@ -2,7 +2,7 @@
 import { DatePicker, type DateValue, parseDate } from "@ark-ui/vue";
 import { computed } from "vue";
 import { useMountContext } from "../../mount";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 const props = defineProps<KitDateInputProps>();
 const emit = defineEmits<KitDateInputEmits>();

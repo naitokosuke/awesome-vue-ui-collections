@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DateInput } from "@astryx-vue/core/DateInput";
 import { computed } from "vue";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 const props = defineProps<KitDateInputProps>();
 const emit = defineEmits<KitDateInputEmits>();

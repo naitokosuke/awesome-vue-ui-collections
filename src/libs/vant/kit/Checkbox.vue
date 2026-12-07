@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KitCheckboxEmits, KitCheckboxProps } from "../../../workspace/kit";
+import type { KitCheckboxEmits, KitCheckboxProps } from "../../kit";
 
 const { modelValue } = defineProps<KitCheckboxProps>();
 const emit = defineEmits<KitCheckboxEmits>();

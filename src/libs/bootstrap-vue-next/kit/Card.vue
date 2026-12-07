@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BCard } from "bootstrap-vue-next";
-import type { KitCardSlots } from "../../../workspace/kit";
+import type { KitCardSlots } from "../../kit";
 
 defineSlots<KitCardSlots>();
 </script>

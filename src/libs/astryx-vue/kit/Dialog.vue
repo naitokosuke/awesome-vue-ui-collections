@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Dialog, DialogHeader } from "@astryx-vue/core/Dialog";
-import type { KitDialogEmits, KitDialogProps, KitDialogSlots } from "../../../workspace/kit";
+import type { KitDialogEmits, KitDialogProps, KitDialogSlots } from "../../kit";
 
 defineProps<KitDialogProps>();
 const emit = defineEmits<KitDialogEmits>();

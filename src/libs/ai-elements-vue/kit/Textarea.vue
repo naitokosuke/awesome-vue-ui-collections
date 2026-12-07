@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { InputGroup, InputGroupTextarea } from "../ui/input-group";
-import type { KitTextareaEmits, KitTextareaProps } from "../../../workspace/kit";
+import type { KitTextareaEmits, KitTextareaProps } from "../../kit";
 
 defineProps<KitTextareaProps>();
 const emit = defineEmits<KitTextareaEmits>();

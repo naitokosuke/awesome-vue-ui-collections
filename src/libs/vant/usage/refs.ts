@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const docs = (page: string) => `https://vant-ui.github.io/vant/#/en-US/${page}`;
 const source = (path: string) => `https://github.com/vant-ui/vant/blob/v{version}/packages/vant/src/${path}`;

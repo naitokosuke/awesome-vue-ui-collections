@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type ComponentPublicInstance, useTemplateRef } from "vue";
 import { useMountContext } from "../../mount";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 import { useControlLabel } from "./useControlLabel";
 
 const props = defineProps<KitDateInputProps>();

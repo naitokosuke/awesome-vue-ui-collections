@@ -2,7 +2,7 @@
 import Button from "../ui/Button.vue";
 import DangerButton from "../ui/DangerButton.vue";
 import SecondaryButton from "../ui/SecondaryButton.vue";
-import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../../workspace/kit";
+import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../kit";
 
 const { variant = "secondary" } = defineProps<KitButtonProps>();
 const emit = defineEmits<KitButtonEmits>();
