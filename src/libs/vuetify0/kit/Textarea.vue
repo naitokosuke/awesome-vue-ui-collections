@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Input } from "@vuetify/v0";
-import type { KitTextareaEmits, KitTextareaProps } from "../../../workspace/kit";
+import type { KitTextareaEmits, KitTextareaProps } from "../../kit";
 
 defineProps<KitTextareaProps>();
 const emit = defineEmits<KitTextareaEmits>();

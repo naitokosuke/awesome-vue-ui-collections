@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 import { useControlLabel } from "./useControlLabel";
 
 const props = defineProps<KitProgressProps>();

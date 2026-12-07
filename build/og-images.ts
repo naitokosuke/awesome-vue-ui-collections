@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { chromium, type Page } from "playwright";
 import { renderOgImage, type ImageRenderer } from "void/image";
 import type { Plugin } from "vite-plus";
-import { socialCard, socialPaths, type SocialData } from "../src/social.ts";
+import { socialCard, socialPaths, type SocialData } from "../src/app/social.ts";
 import { ogImage } from "./og-image.ts";
 
 const require = createRequire(import.meta.url);

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { OTabItem, OTabs } from "@oruga-ui/oruga-next";
-import type { KitTabsEmits, KitTabsProps } from "../../../workspace/kit";
+import type { KitTabsEmits, KitTabsProps } from "../../kit";
 
 defineProps<KitTabsProps>();
 const emit = defineEmits<KitTabsEmits>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { OButton } from "@oruga-ui/oruga-next";
-import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../../workspace/kit";
+import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../kit";
 
 const { variant = "secondary" } = defineProps<KitButtonProps>();
 const emit = defineEmits<KitButtonEmits>();

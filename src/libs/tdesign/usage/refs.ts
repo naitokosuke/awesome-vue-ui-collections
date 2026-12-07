@@ -1,4 +1,4 @@
-import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../refs";
 
 const docs = (page: string) => `https://tdesign.tencent.com/vue-next/components/${page}`;
 const source = (path: string) =>

@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const docs = (page: string) => `https://vizejs.dev/guide/ui/${page}/index.html`;
 const source = (path: string) => `https://github.com/ubugeeei-prod/vize/blob/v{version}/npm/ui/src/${path}`;

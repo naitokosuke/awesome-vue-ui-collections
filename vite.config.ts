@@ -1,14 +1,12 @@
 import { globSync, statSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import ui from "@nuxt/ui/vite";
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 import { voidVue } from "@void/vue/plugin";
 import { voidPlugin } from "void";
 import Icons from "unplugin-icons/vite";
-import VueRouter from "vue-router/vite";
 import { lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
-import { exampleRoutes } from "./build/example-routes.ts";
 import { installedVersions } from "./build/installed-versions.ts";
 import { licenses } from "./build/licenses.ts";
 import { usageModules } from "./build/usage-modules.ts";
@@ -16,10 +14,9 @@ import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
 import { npmStats } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
 import { ogImages } from "./build/og-images.ts";
-import { socialTags, withSocialTags } from "./build/social-tags.ts";
-import { socialCard, socialData } from "./src/social.ts";
+import { socialData } from "./src/app/social.ts";
 import type { LibraryMeta } from "./src/libs/types.ts";
-import type { ExampleMeta } from "./src/workspace/examples/types.ts";
+import type { ExampleMeta } from "./src/features/examples/apps/types.ts";
 
 // Node's ESM cache never evicts a module, so the mtime query makes a dev-server restart
 // re-import an edited meta.ts instead of reusing the copy loaded at first start.
@@ -29,20 +26,16 @@ const metas: LibraryMeta[] = await Promise.all(
   ),
 );
 
-/** The example apps (src/workspace/examples/<id>/meta.ts), for their routes. */
+/** The example apps (src/features/examples/apps/<id>/meta.ts), for their link preview images. */
 const examples: ExampleMeta[] = await Promise.all(
-  globSync("src/workspace/examples/*/meta.ts").map(async (file) => (await import(pathToFileURL(file).href)).meta),
+  globSync("src/features/examples/apps/*/meta.ts").map(async (file) => (await import(pathToFileURL(file).href)).meta),
 );
 
-/** What each page's link preview says (src/social.ts); build/og-images.ts draws the images from the same. */
+/** What each page's link preview says (src/app/social.ts); the pages' `head()` writes its tags from the same. */
 const social = socialData(metas, examples);
-const socialCardOf = (path: string) => socialCard(path, social);
 
 /** Components a library's CLI copied in (shadcn-vue, Inspira UI, …), kept as upstream wrote them. */
 const vendored = "src/libs/*/ui/**";
-
-/** Route types Vue Router generates from src/workspace/pages. */
-const generated = "src/workspace/typed-router.d.ts";
 
 /** Shared by Oxfmt (TS/JSON/CSS…) and Vize (`.vue`), so both write the same style. */
 const style = {
@@ -73,47 +66,28 @@ export default defineConfig({
         "script/define-props-destructuring": "off",
       },
     },
-    ignorePatterns: ["dist/**", vendored, generated],
+    ignorePatterns: ["dist/**", vendored],
   },
   fmt: {
     ...style,
     vue: style,
-    ignorePatterns: ["dist/**", "pnpm-lock.yaml", vendored, generated],
+    ignorePatterns: ["dist/**", "pnpm-lock.yaml", vendored],
   },
   run: {
     tasks: {
-      // tsrs reads `.vue` files through the content mapper in tsconfig.json (`contentMappers`), which runs Vize.
-      typecheck: { command: "tsrs --noEmit --fast --runExternalCode -p tsconfig.json", cache: false },
+      // `void prepare` writes the route types (.void/routes.d.ts, see tsconfig.json). tsrs reads `.vue` files through the content mapper in tsconfig.json (`contentMappers`), which runs Vize.
+      typecheck: { command: "void prepare && tsrs --noEmit --fast --runExternalCode -p tsconfig.json", cache: false },
       build: { command: "vp run typecheck && vp build", cache: false },
     },
   },
   plugins: lazyPlugins(() => [
-    // The pages in pages/, prerendered by `output: "static"` (void.config.ts). Vize compiles their `.vue`
-    // files: `withVue()` drops the `@vitejs/plugin-vue` that `voidVue()` bundles.
+    // Every page is a file in pages/, prerendered by `output: "static"` (void.config.ts), with its title and
+    // link preview from `head()`. Vize compiles their `.vue` files: `withVue()` drops the `@vitejs/plugin-vue`
+    // that `voidVue()` bundles.
     voidPlugin(),
     voidVue(),
-    // File-based routes for the examples page (src/workspace/pages), with the experimental resolver and
-    // param parsers (src/workspace/params), so `/examples/<example>/<lib>/` only matches real examples and libraries.
-    VueRouter({
-      routesFolder: "src/workspace/pages",
-      dts: "src/workspace/typed-router.d.ts",
-      caseSensitive: true,
-      trailingSlash: "always",
-      experimental: { paramParsers: { dir: "src/workspace/params" } },
-    }),
-    exampleRoutes(
-      examples.flatMap((example) => [
-        example.id,
-        ...metas.filter((meta) => !meta.withoutDemos).map((meta) => `${example.id}/${meta.id}`),
-      ]),
-      (html, path) => {
-        const card = socialCardOf(path);
-        return card ? withSocialTags(html, card) : html;
-      },
-    ),
-    // Each page's title and link preview tags, and the preview images, from the same list (src/social.ts).
-    socialTags(socialCardOf),
-    // Tests build the site for its CSS only: drawing 154 images there would only slow them down.
+    // The link preview images (src/app/social.ts). Tests build the site for its CSS only: drawing 154 images
+    // there would only slow them down.
     ...(process.env.VITEST ? [] : [ogImages(social)]),
     // Iconify icons as Vue components (`~icons/<set>/<name>`), inlined at build time.
     Icons({ compiler: "vue3" }),
@@ -128,15 +102,6 @@ export default defineConfig({
     licenses(),
     // The packages the code page's usage files import, for compiling them in the browser.
     usageModules(),
-    {
-      // The pages' view transition snapshots the first frame, which must have the app in it. Added
-      // here because the build rewrites the entry's <script> and drops the attribute.
-      name: "render-blocking-entry",
-      transformIndexHtml: {
-        order: "post",
-        handler: (html) => html.replaceAll('<script type="module"', '<script type="module" blocking="render"'),
-      },
-    },
     {
       // `metas` is read once at startup (CSS scoping, npm stats), so adding, editing or
       // removing a library's meta.ts needs a dev-server restart (which re-reads them) to take effect.
@@ -159,13 +124,10 @@ export default defineConfig({
     // Adapters are lazy-loaded; scan them up front so the dev server doesn't
     // re-optimize mid-load and end up with two copies of Vue.
     entries: [
-      "index.html",
-      "examples/index.html",
-      "code/index.html",
-      "code/frame.html",
+      "pages/**/*.vue",
       "src/libs/*/index.ts",
       "src/libs/*/kit/index.ts",
-      "src/workspace/examples/*/index.vue",
+      "src/features/examples/apps/*/index.vue",
     ],
     // The browser test's import, which the entries above don't reach. On a cold cache (CI), its late discovery
     // re-optimized while the libraries were loading, so they got a second copy of Vue and never unmounted.
@@ -176,23 +138,6 @@ export default defineConfig({
   css: {
     transformer: "lightningcss",
   },
-  // The pages: the comparison (index.html), the list of libraries (libraries/index.html), the
-  // examples, the workspace built from each library's kit (examples/index.html), the code page
-  // (code/). The licenses page is a Void page (pages/licenses/). Set on the client environment only:
-  // Void's worker environment has its own entry.
-  environments: {
-    client: {
-      build: {
-        rolldownOptions: {
-          input: Object.fromEntries(
-            ["index.html", "libraries/index.html", "examples/index.html", "code/index.html", "code/frame.html"].map(
-              (page) => [page.replace(/\.html$/, ""), fileURLToPath(new URL(page, import.meta.url))],
-            ),
-          ),
-        },
-      },
-    },
-  },
   test: {
     projects: [
       {
@@ -200,12 +145,7 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["{build,src}/**/*.test.ts"],
-          exclude: [
-            "src/Shell.test.ts",
-            "src/LibraryList.test.ts",
-            "src/workspace/**/*.browser.test.ts",
-            "build/production-css.test.ts",
-          ],
+          exclude: ["src/**/*.browser.test.ts", "build/production-css.test.ts"],
           // Without a backing file, Node's localStorage only warns; store.ts copes with none at all.
           execArgv: ["--no-experimental-webstorage"],
         },
@@ -223,7 +163,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "browser",
-          include: ["src/Shell.test.ts", "src/LibraryList.test.ts", "src/workspace/**/*.browser.test.ts"],
+          include: ["src/**/*.browser.test.ts"],
           // In a real browser: what's tested is how every library's CSS and DOM side effects play out on one page.
           browser: {
             enabled: true,
@@ -270,22 +210,25 @@ export default defineConfig({
         "src/libs/vuetify0/Demos.vue",
         "src/libs/akaza-ui/Demos.vue",
         "src/libs/ui-sdk/Demos.vue",
-        // Workspace kits (src/workspace/kit.ts) style their teleported popups the same way.
+        // Workspace kits (src/features/examples/kit.ts) style their teleported popups the same way.
         "src/libs/*/kit/**",
       ],
       linter: { rules: { "vue/require-scoped-style": "off" } },
     },
     {
       // Every href is built from meta.ts, a usage refs.ts, a GitHub slug matched by build/npm-stats.ts,
-      // a package's repository made an https URL by build/licenses.ts, or the base URL; none is user input.
+      // a package's repository made an https URL by build/licenses.ts, an example's path (examplePath)
+      // or the base URL; none is user input.
       files: [
-        "src/Shell.vue",
-        "src/LibraryLinks.vue",
-        "src/LibraryList.vue",
-        "src/LicenseList.vue",
-        "src/TopBar.vue",
-        "src/code/LibraryPane.vue",
-        "src/code/Implementation.vue",
+        "src/features/compare/Shell.vue",
+        "src/features/libraries/LibraryList.vue",
+        "src/features/licenses/LicenseList.vue",
+        "src/features/code/LibraryPane.vue",
+        "src/features/code/Implementation.vue",
+        "src/features/examples/Breadcrumbs.vue",
+        "src/features/examples/IndexPage.vue",
+        "src/shared/ui/LibraryLinks.vue",
+        "src/shared/ui/TopBar.vue",
       ],
       linter: { rules: { "vue/no-unsafe-url": "off" } },
     },

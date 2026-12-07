@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 import { vControlLabel } from "./controlLabel";
 
 defineProps<KitSelectProps>();

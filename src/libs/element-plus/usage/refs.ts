@@ -1,4 +1,4 @@
-import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../refs";
 
 const docs = (page: string) => `https://element-plus.org/en-US/component/${page}.html`;
 const source = (path: string) =>

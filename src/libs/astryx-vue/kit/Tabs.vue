@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tab, TabList } from "@astryx-vue/core/TabList";
-import type { KitTabsEmits, KitTabsProps } from "../../../workspace/kit";
+import type { KitTabsEmits, KitTabsProps } from "../../kit";
 
 defineProps<KitTabsProps>();
 const emit = defineEmits<KitTabsEmits>();

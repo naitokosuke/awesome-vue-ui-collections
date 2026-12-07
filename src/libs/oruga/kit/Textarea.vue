@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { OInput } from "@oruga-ui/oruga-next";
-import type { KitTextareaEmits, KitTextareaProps } from "../../../workspace/kit";
+import type { KitTextareaEmits, KitTextareaProps } from "../../kit";
 
 defineProps<KitTextareaProps>();
 const emit = defineEmits<KitTextareaEmits>();

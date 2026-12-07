@@ -1,4 +1,5 @@
 {
+  "extends": "./.void/tsconfig.json",
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
@@ -12,6 +13,6 @@
     "types": ["vite-plus/client", "node", "unplugin-icons/types/vue"]
   },
   "contentMappers": [{ "package": "vize", "extensions": [".vue"] }],
-  "include": ["src/**/*.ts", "src/**/*.vue", "build/**/*.ts", "vite.config.ts"],
+  "include": ["pages/**/*.ts", "pages/**/*.vue", "src/**/*.ts", "src/**/*.vue", "build/**/*.ts", "vite.config.ts"],
   "exclude": ["src/libs/*/usage/setup/**"]
 }

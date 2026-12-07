@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BProgress } from "bootstrap-vue-next";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

@@ -1,4 +1,4 @@
-import type { License, UsageRefs } from "../../../code/refs";
+import type { License, UsageRefs } from "../../refs";
 
 const ref = (group: string, page: string, part: string, anchor = part.toLowerCase()) => ({
   name: `${group}${part}`,

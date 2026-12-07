@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { OInput } from "@oruga-ui/oruga-next";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 defineProps<KitDateInputProps>();
 const emit = defineEmits<KitDateInputEmits>();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { QCard, QCardSection } from "quasar";
 import { useMountContext } from "../../mount";
-import type { KitCardSlots } from "../../../workspace/kit";
+import type { KitCardSlots } from "../../kit";
 
 defineSlots<KitCardSlots>();
 const { controls } = useMountContext();

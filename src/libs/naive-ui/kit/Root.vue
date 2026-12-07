@@ -3,7 +3,7 @@ import { darkTheme, type GlobalThemeOverrides } from "naive-ui";
 import { computed } from "vue";
 import { shade, tint } from "../../color";
 import { useMountContext } from "../../mount";
-import type { KitRootSlots } from "../../../workspace/kit";
+import type { KitRootSlots } from "../../kit";
 
 defineSlots<KitRootSlots>();
 const { controls } = useMountContext();

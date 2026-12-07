@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useMountContext } from "../../mount";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 import { vControlLabel } from "./controlLabel";
 
 defineProps<KitDateInputProps>();

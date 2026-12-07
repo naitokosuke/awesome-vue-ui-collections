@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { QBtn } from "quasar";
-import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../../workspace/kit";
+import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../kit";
 
 const { variant = "secondary" } = defineProps<KitButtonProps>();
 const emit = defineEmits<KitButtonEmits>();

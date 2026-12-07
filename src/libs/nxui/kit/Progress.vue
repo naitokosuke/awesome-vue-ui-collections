@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ScrubInput } from "../ui/scrub-input";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

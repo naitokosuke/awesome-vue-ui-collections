@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Locale } from "@varlet/ui";
-import type { KitRootSlots } from "../../../workspace/kit";
+import type { KitRootSlots } from "../../kit";
 
 defineSlots<KitRootSlots>();
 // Varlet defaults to Chinese (the date picker's months and weekdays).

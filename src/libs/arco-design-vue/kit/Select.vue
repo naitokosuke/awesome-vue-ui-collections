@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
 import { useMountContext } from "../../mount";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 import { useControlLabel } from "./useControlLabel";
 
 const props = defineProps<KitSelectProps>();

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KitRootSlots } from "../../../workspace/kit";
+import type { KitRootSlots } from "../../kit";
 
 defineSlots<KitRootSlots>();
 </script>

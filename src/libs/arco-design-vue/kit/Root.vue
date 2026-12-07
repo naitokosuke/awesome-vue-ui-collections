@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
-import type { KitRootSlots } from "../../../workspace/kit";
+import type { KitRootSlots } from "../../kit";
 
 defineSlots<KitRootSlots>();
 </script>

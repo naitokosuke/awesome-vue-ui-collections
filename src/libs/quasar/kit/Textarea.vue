@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { QInput } from "quasar";
 import { useMountContext } from "../../mount";
-import type { KitTextareaEmits, KitTextareaProps } from "../../../workspace/kit";
+import type { KitTextareaEmits, KitTextareaProps } from "../../kit";
 
 defineProps<KitTextareaProps>();
 const emit = defineEmits<KitTextareaEmits>();

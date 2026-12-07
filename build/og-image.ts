@@ -1,13 +1,13 @@
 /**
  * Each page's link preview image, 1200 × 630: `/og/index.png` for the comparison,
- * `/og/examples/todos/vuetify.png` for one library's build of an example (src/social.ts lists them).
+ * `/og/examples/todos/vuetify.png` for one library's build of an example (src/app/social.ts lists them).
  * Drawn from the libraries' and examples' own metadata, in the site's look: dark, monospace, the
  * three-bar mark. build/og-images.ts renders it at build time.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { html, type HtmlEscapedString } from "void/html";
 import { DEMOS, KINDS, type LibraryMeta } from "../src/libs/types.ts";
-import { ofKind, type SocialCard, type SocialData, type Tab } from "../src/social.ts";
+import { ofKind, type SocialCard, type SocialData, type Tab } from "../src/app/social.ts";
 
 const LOGO_TYPES = { svg: "image/svg+xml", png: "image/png", ico: "image/x-icon" };
 const logos = new Map<string, string | undefined>();

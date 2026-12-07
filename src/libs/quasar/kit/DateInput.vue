@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ClosePopup, QBtn, QDate, QInput, QPopupProxy } from "quasar";
 import { useMountContext } from "../../mount";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 const vClosePopup = ClosePopup;
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Badge } from "@vizejs/ui/badge";
-import type { KitTagProps, KitTagSlots } from "../../../workspace/kit";
+import type { KitTagProps, KitTagSlots } from "../../kit";
 
 defineProps<KitTagProps>();
 defineSlots<KitTagSlots>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Tabs } from "@ark-ui/vue";
-import type { KitTabsEmits, KitTabsProps } from "../../../workspace/kit";
+import type { KitTabsEmits, KitTabsProps } from "../../kit";
 
 defineProps<KitTabsProps>();
 const emit = defineEmits<KitTabsEmits>();

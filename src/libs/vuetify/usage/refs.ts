@@ -1,4 +1,4 @@
-import type { License, ComponentRef, UsageRefs } from "../../../code/refs";
+import type { License, ComponentRef, UsageRefs } from "../../refs";
 
 const source = (path: string) =>
   `https://github.com/vuetifyjs/vuetify/blob/v{version}/packages/vuetify/src/components/${path}`;

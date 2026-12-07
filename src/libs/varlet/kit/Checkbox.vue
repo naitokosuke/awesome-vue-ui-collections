@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KitCheckboxEmits, KitCheckboxProps } from "../../../workspace/kit";
+import type { KitCheckboxEmits, KitCheckboxProps } from "../../kit";
 import { vControlLabel } from "./controlLabel";
 
 defineProps<KitCheckboxProps>();

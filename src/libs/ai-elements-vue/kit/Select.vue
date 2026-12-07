@@ -6,7 +6,7 @@ import {
   PromptInputSelectTrigger,
   PromptInputSelectValue,
 } from "../ui/prompt-input";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 
 defineProps<KitSelectProps>();
 const emit = defineEmits<KitSelectEmits>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BFormCheckbox } from "bootstrap-vue-next";
-import type { KitCheckboxEmits, KitCheckboxProps } from "../../../workspace/kit";
+import type { KitCheckboxEmits, KitCheckboxProps } from "../../kit";
 
 defineProps<KitCheckboxProps>();
 const emit = defineEmits<KitCheckboxEmits>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Progress } from "@vuetify/v0";
-import type { KitProgressProps } from "../../../workspace/kit";
+import type { KitProgressProps } from "../../kit";
 
 defineProps<KitProgressProps>();
 </script>

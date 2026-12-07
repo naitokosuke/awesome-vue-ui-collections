@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KitTextInputEmits, KitTextInputProps } from "../../../workspace/kit";
+import type { KitTextInputEmits, KitTextInputProps } from "../../kit";
 import { vControlLabel } from "./controlLabel";
 
 defineProps<KitTextInputProps>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMountContext } from "../../mount";
-import type { KitDateInputEmits, KitDateInputProps } from "../../../workspace/kit";
+import type { KitDateInputEmits, KitDateInputProps } from "../../kit";
 
 defineProps<KitDateInputProps>();
 const emit = defineEmits<KitDateInputEmits>();

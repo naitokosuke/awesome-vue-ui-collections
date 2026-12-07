@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Checkbox } from "@vizejs/ui/checkbox";
-import type { KitCheckboxEmits, KitCheckboxProps } from "../../../workspace/kit";
+import type { KitCheckboxEmits, KitCheckboxProps } from "../../kit";
 
 defineProps<KitCheckboxProps>();
 const emit = defineEmits<KitCheckboxEmits>();

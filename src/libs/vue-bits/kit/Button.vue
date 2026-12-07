@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useMountContext } from "../../mount";
 import SpecularButton from "../ui/SpecularButton.vue";
-import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../../workspace/kit";
+import type { KitButtonEmits, KitButtonProps, KitButtonSlots } from "../../kit";
 
 const { variant = "secondary" } = defineProps<KitButtonProps>();
 const emit = defineEmits<KitButtonEmits>();

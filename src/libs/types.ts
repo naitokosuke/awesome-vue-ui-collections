@@ -68,7 +68,7 @@ export interface MountContext {
   reportError: (error: unknown) => void;
   /**
    * Mounted in place of the library's Demos.vue when given: the workspace page mounts its workspace,
-   * built from the library's kit (src/workspace/kit.ts), with the library's own plugins and workarounds.
+   * built from the library's kit (src/features/examples/kit.ts), with the library's own plugins and workarounds.
    */
   root?: Component;
   /**

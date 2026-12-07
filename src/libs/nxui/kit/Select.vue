@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useMountContext } from "../../mount";
 import { GlideSelect } from "../ui/glide-select";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 
 defineProps<KitSelectProps>();
 const emit = defineEmits<KitSelectEmits>();

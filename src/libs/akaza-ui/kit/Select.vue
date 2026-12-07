@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Select } from "akaza-ui";
 import { computed } from "vue";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 
 const props = defineProps<KitSelectProps>();
 // Akaza UI's SelectOption has an index signature, which an interface (KitOption) doesn't satisfy.

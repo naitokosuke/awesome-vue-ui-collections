@@ -2,7 +2,7 @@
 import { createListCollection, Select } from "@ark-ui/vue";
 import { computed } from "vue";
 import { useMountContext } from "../../mount";
-import type { KitSelectEmits, KitSelectProps } from "../../../workspace/kit";
+import type { KitSelectEmits, KitSelectProps } from "../../kit";
 
 const props = defineProps<KitSelectProps>();
 const emit = defineEmits<KitSelectEmits>();

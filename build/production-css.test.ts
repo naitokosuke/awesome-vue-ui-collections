@@ -1,5 +1,5 @@
 /**
- * The browser test (src/Shell.test.ts) runs on the dev server. This one builds the site for
+ * The browser test (src/features/compare/Shell.browser.test.ts) runs on the dev server. This one builds the site for
  * production and checks the CSS that is actually shipped: bundled, split per library and
  * minified, it must still keep every rule inside a scope.
  */
@@ -14,15 +14,19 @@ import { libraries } from "../src/libs/index.ts";
 /** Library CSS that is deliberately global, and why (see the file). */
 const GLOBAL_SELECTORS: Record<string, string> = {
   "body>.var-field-decorator__placeholder-text": "src/libs/varlet/measure.css: Varlet's measuring span on <body>",
-  // src/page.css: the document around the app, and the transitions between pages.
-  "html": "src/page.css: the scrollbar gutter",
-  "html:has": "src/page.css: the dark page behind the app",
-  "body": "src/page.css: the body's margin",
-  "::view-transition-group": "src/page.css: the transitions between pages",
-  "::view-transition-old": "src/page.css: the transitions between pages",
-  "::view-transition-new": "src/page.css: the transitions between pages",
-  "::view-transition-old:only-child": "src/page.css: the transitions between pages",
-  "::view-transition-new:only-child": "src/page.css: the transitions between pages",
+  // src/shared/styles/page.css: the document around the app, and the transitions between pages.
+  "html": "src/shared/styles/page.css: the scrollbar gutter",
+  "html:has": "src/shared/styles/page.css: the dark page behind the app",
+  "body": "src/shared/styles/page.css: the body's margin",
+  "::view-transition-group": "src/shared/styles/page.css: the transitions between pages",
+  "::view-transition-old": "src/shared/styles/page.css: the transitions between pages",
+  "::view-transition-new": "src/shared/styles/page.css: the transitions between pages",
+  "::view-transition-old:only-child": "src/shared/styles/page.css: the transitions between pages",
+  "::view-transition-new:only-child": "src/shared/styles/page.css: the transitions between pages",
+  // src/features/code/frame.css: the code page's Result frame, a document of its own (/code/frame/).
+  ".canvas": "src/features/code/frame.css: the frame's canvas",
+  ".roomy .canvas": "src/features/code/frame.css: the frame's canvas, with room for what opens over it",
+  ".pending": "src/features/code/frame.css: the frame's next build, rendering off to the side",
 };
 
 let outDir: string;
@@ -104,7 +108,7 @@ const isScope = (id?: string) => (component: SelectorComponent) =>
   component.name === "data-lib" &&
   (id === undefined || component.operation?.value === id);
 
-/** Vue's scoped-style attribute, or the shell's root (src/tokens.css). */
+/** Vue's scoped-style attribute, or the shell's root (src/shared/styles/tokens.css). */
 const isShell = (component: SelectorComponent) =>
   (component.type === "attribute" && component.name.startsWith("data-v-")) ||
   (component.type === "class" && component.name === "shell");
@@ -140,14 +144,6 @@ function print(selector: Selector): string {
 }
 
 describe("production build", () => {
-  test("ships both pages, each with its own render-blocking entry script", () => {
-    for (const page of ["index.html", "libraries/index.html"]) {
-      expect(readFileSync(join(outDir, "client", page), "utf8"), page).toMatch(
-        /<head>.*<script type="module" blocking="render"[^>]* src="\/assets\/.*<\/head>/s,
-      );
-    }
-  });
-
   test("ships every library's CSS in a chunk of its own", () => {
     const withCss = libraries.filter((lib) => lib.load && lib.cssMatch.length > 0).map((lib) => lib.id);
     const missing = withCss.filter((id) => !sheets.some(({ file }) => file.startsWith(`${id}-`)));

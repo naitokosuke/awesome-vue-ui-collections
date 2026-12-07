@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KitTagProps, KitTagSlots } from "../../../workspace/kit";
+import type { KitTagProps, KitTagSlots } from "../../kit";
 
 defineProps<KitTagProps>();
 defineSlots<KitTagSlots>();
