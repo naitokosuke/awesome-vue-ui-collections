@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Weekly, so a failing npm stats fetch or a library release that breaks a demo shows up without a push.
   schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch:
@@ -31,5 +30,4 @@ jobs:
       - run: vp exec playwright install --with-deps chromium
       - run: vp run check
       - run: vp test run
-      # Fetches npm stats, and fails if any package's can't be fetched.
       - run: vp run build

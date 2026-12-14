@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { Temporal } from "temporal-polyfill-lite";
 import type { Plugin } from "vite-plus";
 
@@ -26,40 +27,33 @@ export interface NpmStats {
 
 const MODULE_ID = "virtual:npm-stats";
 
+/** Written once a day by build/fetch-npm-stats.ts (.github/workflows/npm-stats.yml). */
+export const STATS_FILE = "build/npm-stats.json";
+
 /**
- * Exposes npm registry data for the given packages as `virtual:npm-stats`.
- * Fetched once per dev-server start / build, 6 packages at a time, each request retried twice;
- * a package that fails to fetch is `null` (or has `weeklyDownloads: null`).
- * A production build fails on either instead, so it never ships a table with silently missing stats.
+ * Exposes `file` as `virtual:npm-stats`, so builds and the dev server never call npm. Without a file,
+ * or for a package added after the last fetch, the stats are missing.
  */
-export function npmStats(packages: string[]): Plugin {
-  let stats: Promise<NpmStats> | undefined;
-  let command: "build" | "serve" = "serve";
+export function npmStats(file: string | null): Plugin {
   return {
     name: "npm-stats",
-    configResolved(config) {
-      command = config.command;
-    },
     resolveId(id) {
       if (id === MODULE_ID) return `\0${MODULE_ID}`;
     },
-    async load(id) {
+    load(id) {
       if (id !== `\0${MODULE_ID}`) return;
-      stats ??= fetchStats(packages);
-      const result = await stats;
-      // A missing downloads count is a failure too: `weeklyDownloads` is only null when that request failed.
-      const failed = Object.entries(result.packages)
-        .filter(([, stats]) => stats?.weeklyDownloads == null)
-        .map(([name]) => name);
-      if (command === "build" && failed.length > 0) {
-        this.error(`[npm-stats] Could not fetch ${failed.join(", ")} from npm (see the warnings above).`);
-      }
-      return `export default ${JSON.stringify(result)}`;
+      if (!file) return `export default ${JSON.stringify({ fetchedAt: null, packages: {} } satisfies NpmStats)}`;
+      this.addWatchFile(file);
+      return `export default ${readFileSync(file, "utf8")}`;
     },
   };
 }
 
-async function fetchStats(packages: string[]): Promise<NpmStats> {
+/**
+ * Fetches npm registry data for the given packages, 6 at a time, each request retried twice;
+ * a package that fails to fetch is `null` (or has `weeklyDownloads: null`).
+ */
+export async function fetchStats(packages: string[]): Promise<NpmStats> {
   const entries = await mapLimit(packages, 6, async (name) => [name, await fetchPackage(name)] as const);
   const fetched = entries.some(([, stats]) => stats !== null);
   return {

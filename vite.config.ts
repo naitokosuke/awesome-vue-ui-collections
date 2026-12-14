@@ -11,7 +11,7 @@ import { installedVersions } from "./build/installed-versions.ts";
 import { licenses } from "./build/licenses.ts";
 import { usageModules } from "./build/usage-modules.ts";
 import { naiveUiPreflight } from "./build/naive-ui-preflight.ts";
-import { npmStats } from "./build/npm-stats.ts";
+import { npmStats, STATS_FILE } from "./build/npm-stats.ts";
 import { scopeLibraryCss } from "./build/scope-library-css.ts";
 import { ogImages } from "./build/og-images.ts";
 import { socialData } from "./src/app/social.ts";
@@ -95,16 +95,13 @@ export default defineConfig({
     ui({ colorMode: false, router: false, dts: false, autoImport: false }),
     naiveUiPreflight(),
     scopeLibraryCss(metas.map(({ id, cssMatch }) => ({ id, match: cssMatch }))),
-    // Tests don't hit the npm registry: every package's stats are missing, as if the fetch had failed.
-    npmStats(process.env.VITEST ? [] : metas.flatMap((meta) => meta.package ?? [])),
+    npmStats(process.env.VITEST ? null : STATS_FILE),
     installedVersions(metas.flatMap((meta) => meta.package ?? [])),
     // Every shipped package's license, for the licenses page.
     licenses(),
     // The packages the code page's usage files import, for compiling them in the browser.
     usageModules(),
     {
-      // `metas` is read once at startup (CSS scoping, npm stats), so adding, editing or
-      // removing a library's meta.ts needs a dev-server restart (which re-reads them) to take effect.
       name: "restart-on-library-meta-change",
       configureServer(server) {
         server.watcher.add("src/libs/*/meta.ts");
