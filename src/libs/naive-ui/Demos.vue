@@ -45,7 +45,13 @@ const open = ref(false);
       </template>
 
       <template #input="{ disabled }">
-        <n-input v-model:value="name" placeholder="Name" :size="controls.size" :disabled />
+        <n-input
+          v-model:value="name"
+          :input-props="{ name: 'name' }"
+          placeholder="Name"
+          :size="controls.size"
+          :disabled
+        />
       </template>
 
       <template #select="{ disabled }">

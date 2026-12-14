@@ -124,6 +124,7 @@ function onSubmit(e: Event) {
     <input
       ref="fileInputRef"
       type="file"
+      name="files"
       class="hidden"
       :accept="accept"
       :multiple="multiple"

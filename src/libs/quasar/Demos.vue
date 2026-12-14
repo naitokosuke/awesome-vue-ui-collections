@@ -44,7 +44,14 @@ const open = ref(false);
     </template>
 
     <template #switch="{ disabled }">
-      <q-toggle v-model="enabled" label="Notifications" :size :dark="controls.isDark" :disable="disabled" />
+      <q-toggle
+        v-model="enabled"
+        label="Notifications"
+        name="notifications"
+        :size
+        :dark="controls.isDark"
+        :disable="disabled"
+      />
     </template>
 
     <template #dialog="{ disabled }">

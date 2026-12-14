@@ -228,7 +228,7 @@ function scopeAttrs(lib: Library) {
              switch, the table's stats switch and the row's options. -->
           <div class="facet phone-only">
             <span aria-hidden="true" class="facet-label">theme</span>
-            <ToggleSwitch v-model="controls.isDark">dark</ToggleSwitch>
+            <ToggleSwitch v-model="controls.isDark" name="dark">dark</ToggleSwitch>
           </div>
           <div class="facet">
             <span aria-hidden="true" class="facet-label">size</span>
@@ -262,7 +262,7 @@ function scopeAttrs(lib: Library) {
           </div>
           <div class="facet phone-only">
             <span aria-hidden="true" class="facet-label">stats</span>
-            <ToggleSwitch v-model="controls.stats">
+            <ToggleSwitch v-model="controls.stats" name="stats">
               <span class="avc-visually-hidden">stats</span>
               <span class="stats-date">{{ npmFetchedAt ? `as of ${npmFetchedAt}` : "npm data unavailable" }}</span>
             </ToggleSwitch>
@@ -275,10 +275,15 @@ function scopeAttrs(lib: Library) {
                 v-model="controls.label"
                 aria-label="Button label"
                 class="text-input"
+                name="label"
                 placeholder="label"
                 type="text"
               >
-              <ToggleSwitch v-model="controls.disabled[phoneDemo]" :aria-label="`${DEMO_LABELS[phoneDemo]} disabled`">
+              <ToggleSwitch
+                v-model="controls.disabled[phoneDemo]"
+                :name="`${phoneDemo}-disabled`"
+                :aria-label="`${DEMO_LABELS[phoneDemo]} disabled`"
+              >
                 disabled
               </ToggleSwitch>
             </div>
@@ -305,7 +310,8 @@ function scopeAttrs(lib: Library) {
           <div class="table-row" role="row">
             <!-- The stats live in the column headers, so their switch sits at the start of that row. -->
             <div aria-colindex="1" class="head sticky corner" role="columnheader">
-              <ToggleSwitch v-model="controls.stats" :aria-describedby="`stats-date-${index}`">stats</ToggleSwitch>
+              <ToggleSwitch v-model="controls.stats" name="stats" :aria-describedby="`stats-date-${index}`"
+              >stats</ToggleSwitch>
               <span :id="`stats-date-${index}`" class="stats-date" title="npm data; downloads cover the last 7 days">
                 {{ npmFetchedAt ? `(as of ${npmFetchedAt})` : "(npm data unavailable)" }}
               </span>
@@ -391,10 +397,15 @@ function scopeAttrs(lib: Library) {
                   v-model="controls.label"
                   aria-label="Button label"
                   class="text-input"
+                  name="label"
                   placeholder="label"
                   type="text"
                 >
-                <ToggleSwitch v-model="controls.disabled[demo]" :aria-label="`${DEMO_LABELS[demo]} disabled`">
+                <ToggleSwitch
+                  v-model="controls.disabled[demo]"
+                  :name="`${demo}-disabled`"
+                  :aria-label="`${DEMO_LABELS[demo]} disabled`"
+                >
                   disabled
                 </ToggleSwitch>
               </div>
