@@ -10,7 +10,8 @@
   [data-lib="vuetify0"],
   [data-lib="akaza-ui"],
   [data-lib="ui-sdk"],
-  [data-lib="ark-ui"]
+  [data-lib="ark-ui"],
+  [data-lib="hamur"]
 ) {
   /* Tag tones: one lightness pair per mode, hue and chroma per tone. */
   --hl-tone-bg-l: 94%;
@@ -329,7 +330,8 @@
   [data-lib="vuetify0"],
   [data-lib="akaza-ui"],
   [data-lib="ui-sdk"],
-  [data-lib="ark-ui"]
+  [data-lib="ark-ui"],
+  [data-lib="hamur"]
 )[data-theme="dark"] {
   --hl-tone-bg-l: 30%;
   --hl-tone-fg-l: 84%;

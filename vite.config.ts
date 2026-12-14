@@ -204,12 +204,14 @@ export default defineConfig({
     },
     {
       // Headless demos style elements that never get the scoped attribute (portalled roots, v0's
-      // fragment roots, Akaza UI's `ui` classes, UI SDK's top-layer popups, Ark UI's teleported positioners); those rules are written under `[data-lib]` by hand instead (see each file).
+      // fragment roots, Akaza UI's `ui` classes, UI SDK's top-layer popups, Ark UI's teleported positioners,
+      // Hamur's portalled parts and Switch root); those rules are written under `[data-lib]` by hand instead (see each file).
       files: [
         "src/libs/reka-ui/Demos.vue",
         "src/libs/vuetify0/Demos.vue",
         "src/libs/akaza-ui/Demos.vue",
         "src/libs/ui-sdk/Demos.vue",
+        "src/libs/hamur/Demos.vue",
         // Workspace kits (src/features/examples/kit.ts) style their teleported popups the same way.
         "src/libs/*/kit/**",
       ],
