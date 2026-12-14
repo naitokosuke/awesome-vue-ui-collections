@@ -49,12 +49,12 @@ const open = ref(false);
     </template>
 
     <template #switch="{ disabled }">
-      <div class="v0-field v0-row">
-        <Switch.Root :id="`${id}-switch`" v-model="enabled" class="v0-switch" :disabled>
+      <label class="v0-field v0-row">
+        <Switch.Root v-model="enabled" class="v0-switch" :disabled>
           <Switch.Thumb class="v0-thumb" />
         </Switch.Root>
-        <label class="v0-label" :for="`${id}-switch`">Notifications</label>
-      </div>
+        <span class="v0-label">Notifications</span>
+      </label>
     </template>
 
     <template #dialog="{ disabled }">
