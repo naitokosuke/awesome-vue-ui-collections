@@ -43,7 +43,6 @@ export function npmStats(file: string | null): Plugin {
     load(id) {
       if (id !== `\0${MODULE_ID}`) return;
       if (!file) return `export default ${JSON.stringify({ fetchedAt: null, packages: {} } satisfies NpmStats)}`;
-      this.addWatchFile(file);
       return `export default ${readFileSync(file, "utf8")}`;
     },
   };
