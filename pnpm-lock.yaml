@@ -209,6 +209,9 @@ importers:
       '@astryx-vue/themes':
         specifier: ^0.42.4
         version: 0.42.4
+      '@hamur/ui-vue':
+        specifier: ^0.3.0
+        version: 0.3.0(vue@3.5.47(typescript@7.1.0-beta))
       '@hugeicons/core-free-icons':
         specifier: ^4.4.0
         version: 4.4.0
@@ -1283,6 +1286,17 @@ packages:
 
   '@fontsource/unifrakturmaguntia@5.3.0':
     resolution: {integrity: sha512-z8NGOUeAu0T534Z8tEyuNbuUZsUiRoQKzg3gRB5sb2o2DipxEqmYQqHdlwxsbN0gpwhgcClKrCuB/AhVeY2UOQ==}
+
+  '@hamur/ui-core@0.3.0':
+    resolution: {integrity: sha512-U0Oa5/UPs1JYCSe0BMwGJPYfcNag1DXrmFz1oBSKfsIvd3g70Zphxq/4TSkUU8FCBE+eX0v80Cavk5ijyCV3sQ==}
+
+  '@hamur/ui-dom@0.3.0':
+    resolution: {integrity: sha512-QUIfQLaryy/g8NmsZ31u0/TVen9DAAbTlhlNwu8cYKKQx+UHJDPoFMJ6tnkWIQx11XLZxONbKtZiESOAkxfMLw==}
+
+  '@hamur/ui-vue@0.3.0':
+    resolution: {integrity: sha512-i7WF5A3lcPRDOa9MUeEgtvLnNqnefWodlFpKUgi7TCtqf8TGBXTarHD/zhSka+F+d7r3ZQsOPz2xCAW88CvC9Q==}
+    peerDependencies:
+      vue: ^3.5.0
 
   '@hono/node-server@2.1.5':
     resolution: {integrity: sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==}
@@ -4993,6 +5007,11 @@ packages:
     resolution: {integrity: sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==}
     engines: {node: '>= 0.6'}
 
+  etiket@1.1.0:
+    resolution: {integrity: sha512-ZwnfqSRjjrkXoy4+R94coROTwRZUdHhiHgYGWBn33NjISHhigVMtRQVWKSID0OHIjsXaldXl+56LgswmYkgltA==}
+    engines: {node: '>=24'}
+    hasBin: true
+
   eventsource-parser@3.1.1:
     resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
     engines: {node: '>=18.0.0'}
@@ -8459,6 +8478,25 @@ snapshots:
   '@fontsource/sarina@5.3.0': {}
 
   '@fontsource/unifrakturmaguntia@5.3.0': {}
+
+  '@hamur/ui-core@0.3.0':
+    dependencies:
+      '@floating-ui/utils': 0.2.12
+      etiket: 1.1.0
+
+  '@hamur/ui-dom@0.3.0':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@floating-ui/utils': 0.2.12
+      '@hamur/ui-core': 0.3.0
+
+  '@hamur/ui-vue@0.3.0(vue@3.5.47(typescript@7.1.0-beta))':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@floating-ui/utils': 0.2.12
+      '@hamur/ui-core': 0.3.0
+      '@hamur/ui-dom': 0.3.0
+      vue: 3.5.47(typescript@7.1.0-beta)
 
   '@hono/node-server@2.1.5(hono@4.13.13)':
     dependencies:
@@ -12148,6 +12186,8 @@ snapshots:
   esutils@2.0.3: {}
 
   etag@1.8.1: {}
+
+  etiket@1.1.0: {}
 
   eventsource-parser@3.1.1: {}
 

@@ -11,7 +11,8 @@
   [data-lib="vuetify0"],
   [data-lib="akaza-ui"],
   [data-lib="ui-sdk"],
-  [data-lib="ark-ui"]
+  [data-lib="ark-ui"],
+  [data-lib="hamur"]
 ) {
   --hl-fg: oklch(20% 0 0);
   --hl-muted: oklch(52% 0 0);
@@ -32,7 +33,8 @@
   [data-lib="vuetify0"],
   [data-lib="akaza-ui"],
   [data-lib="ui-sdk"],
-  [data-lib="ark-ui"]
+  [data-lib="ark-ui"],
+  [data-lib="hamur"]
 )[data-theme="dark"] {
   --hl-fg: oklch(93% 0 0);
   --hl-muted: oklch(66% 0 0);
