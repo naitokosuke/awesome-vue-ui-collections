@@ -39,6 +39,7 @@ const name = ref("");
       <CurvedInput
         :value="name"
         aria-label="Name"
+        name="name"
         placeholder="Name"
         type="text"
         :theme="controls.isDark ? 'dark' : 'light'"

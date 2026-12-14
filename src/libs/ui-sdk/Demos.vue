@@ -57,7 +57,7 @@ const enabled = ref(true);
     <template #switch="{ disabled }">
       <!-- The field labels the switch, and pressing the label toggles it. -->
       <Field class="us-switch-row" :disabled>
-        <Switch v-model="enabled" class="us-switch">
+        <Switch v-model="enabled" class="us-switch" name="notifications">
           <SwitchThumb class="us-thumb" />
         </Switch>
         <FieldLabel>Notifications</FieldLabel>

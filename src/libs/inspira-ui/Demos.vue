@@ -34,7 +34,7 @@ const open = ref(false);
     </template>
 
     <template #input="{ disabled }">
-      <IInput v-model="name" container-class="w-full" placeholder="Name" :class="inputSize" :disabled />
+      <IInput v-model="name" container-class="w-full" name="name" placeholder="Name" :class="inputSize" :disabled />
     </template>
 
     <template #select>

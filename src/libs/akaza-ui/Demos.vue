@@ -50,6 +50,7 @@ const enabled = ref(true);
       <Switch
         v-model="enabled"
         label="Notifications"
+        name="notifications"
         :disabled
         :ui="{ wrapper: 'ak-switch-row', root: 'ak-switch', thumb: 'ak-thumb' }"
       />

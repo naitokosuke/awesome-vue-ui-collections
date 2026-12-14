@@ -6,12 +6,13 @@ defineProps<{
   /** For a switch whose label text alone doesn't say what it switches. */
   ariaLabel?: string;
   ariaDescribedby?: string;
+  name: string;
 }>();
 </script>
 
 <template>
   <label class="switch">
-    <input v-model="checked" role="switch" type="checkbox" :aria-label :aria-describedby>
+    <input v-model="checked" role="switch" type="checkbox" :name :aria-label :aria-describedby>
     <slot />
   </label>
 </template>

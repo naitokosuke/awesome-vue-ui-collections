@@ -32,7 +32,13 @@ const PAGES = [
     <!-- The page's own controls, before the theme switch. -->
     <slot />
     <!-- Theme is a page setting, not part of what is compared, so it lives up here. -->
-    <ToggleSwitch v-model="controls.isDark" aria-label="dark" class="theme" :class="{ 'in-settings': themeInSettings }">
+    <ToggleSwitch
+      v-model="controls.isDark"
+      aria-label="dark"
+      class="theme"
+      name="dark"
+      :class="{ 'in-settings': themeInSettings }"
+    >
       <span aria-hidden="true" class="theme-label">dark</span>
     </ToggleSwitch>
   </header>

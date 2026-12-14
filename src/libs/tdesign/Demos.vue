@@ -23,11 +23,18 @@ const open = ref(false);
       </template>
 
       <template #input="{ disabled }">
-        <t-input v-model="name" placeholder="Name" :size="controls.size" :disabled />
+        <t-input v-model="name" name="name" placeholder="Name" :size="controls.size" :disabled />
       </template>
 
       <template #select="{ disabled }">
-        <t-select v-model="fruit" placeholder="Fruit" :options="fruits" :size="controls.size" :disabled />
+        <t-select
+          v-model="fruit"
+          :input-props="{ name: 'fruit' }"
+          placeholder="Fruit"
+          :options="fruits"
+          :size="controls.size"
+          :disabled
+        />
       </template>
 
       <template #switch="{ disabled }">
