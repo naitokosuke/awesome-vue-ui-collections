@@ -12,7 +12,7 @@ The libraries are grouped into four tabs
 
 The page can switch dark mode (the OS's setting until one is picked), size, primary color, the button label and each row's disabled state
 Columns can be reordered per tab, by dragging a column's grip or with its arrow keys, and the order is kept
-Column headers show npm stats (version, release age, weekly downloads) fetched at build time
+Column headers show npm stats (version, release age, weekly downloads) fetched once a day
 A second page, `/libraries/`, lists every library by kind with those stats and links to its docs, npm and GitHub, without loading any of them
 A library's name there links to its column on the comparison (`/?lib=<id>` opens its tab and scrolls to it)
 
@@ -139,7 +139,9 @@ vp exec playwright install chromium
 ```
 
 `vp run build` type-checks and builds into `dist`
-It fetches npm stats (retrying failed requests) and fails if any package's stats, weekly downloads included, can't be fetched, so a build never ships with silently missing numbers
+It reads the npm stats from `build/npm-stats.json` and never calls npm: a scheduled workflow (`.github/workflows/npm-stats.yml`) fetches them once a day, commits the file and deploys
+That fetch retries failed requests and fails without committing if any package's stats, weekly downloads included, can't be fetched, so the file never has silently missing numbers
+A library added since the last fetch shows no stats until the next one
 
 ```bash
 vp run build
