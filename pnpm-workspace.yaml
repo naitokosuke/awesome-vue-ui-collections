@@ -9,6 +9,9 @@ minimumReleaseAgeExclude:
   - "@void/isr@1.13.1"
   - "@void/platform@1.13.1"
   - void@1.13.1
+  - "@hamur/ui-core@0.4.0"
+  - "@hamur/ui-dom@0.4.0"
+  - "@hamur/ui-vue@0.4.0"
 allowBuilds:
   esbuild: true
   vue-demi: false
