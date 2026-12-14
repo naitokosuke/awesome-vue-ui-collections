@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T01:46:48.64Z",
+  "fetchedAt": "2026-12-14T03:09:38.114Z",
   "packages": {
     "@arco-design/web-vue": {
       "latest": "2.59.0",
@@ -26,6 +26,15 @@
       "github": {
         "slug": "astryx-vue/astryx-vue",
         "url": "https://github.com/astryx-vue/astryx-vue"
+      }
+    },
+    "@hamur/ui-vue": {
+      "latest": "0.4.0",
+      "released": "2026-12-13T14:46:23.162Z",
+      "weeklyDownloads": 626,
+      "github": {
+        "slug": "productdevbook/hamur",
+        "url": "https://github.com/productdevbook/hamur"
       }
     },
     "@inspira-ui/plugins": {
@@ -74,8 +83,8 @@
       }
     },
     "@vizejs/ui": {
-      "latest": "0.904.0",
-      "released": "2026-12-14T01:16:59.645Z",
+      "latest": "0.905.0",
+      "released": "2026-12-14T02:44:52.123Z",
       "weeklyDownloads": 9531,
       "github": {
         "slug": "ubugeeei-prod/vize",
