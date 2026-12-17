@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-16T03:06:19.262Z",
+  "fetchedAt": "2026-12-17T03:06:03.572Z",
   "packages": {
     "@arco-design/web-vue": {
       "latest": "2.59.0",
       "released": "2026-10-20T07:07:47.376Z",
-      "weeklyDownloads": 30041,
+      "weeklyDownloads": 28952,
       "github": {
         "slug": "arco-design/arco-design-vue",
         "url": "https://github.com/arco-design/arco-design-vue"
@@ -13,16 +13,16 @@
     "@ark-ui/vue": {
       "latest": "5.40.3",
       "released": "2026-12-10T18:24:46.951Z",
-      "weeklyDownloads": 64869,
+      "weeklyDownloads": 65601,
       "github": {
         "slug": "chakra-ui/ark",
         "url": "https://github.com/chakra-ui/ark"
       }
     },
     "@astryx-vue/core": {
-      "latest": "0.56.0",
-      "released": "2026-12-15T09:46:55.741Z",
-      "weeklyDownloads": 3199,
+      "latest": "0.57.0",
+      "released": "2026-12-16T15:28:18.358Z",
+      "weeklyDownloads": 3266,
       "github": {
         "slug": "astryx-vue/astryx-vue",
         "url": "https://github.com/astryx-vue/astryx-vue"
@@ -31,7 +31,7 @@
     "@hamur/ui-vue": {
       "latest": "0.5.0",
       "released": "2026-12-15T05:35:37.633Z",
-      "weeklyDownloads": 896,
+      "weeklyDownloads": 1101,
       "github": {
         "slug": "productdevbook/hamur",
         "url": "https://github.com/productdevbook/hamur"
@@ -40,16 +40,16 @@
     "@inspira-ui/plugins": {
       "latest": "0.0.2",
       "released": "2026-03-01T15:22:23.462Z",
-      "weeklyDownloads": 10648,
+      "weeklyDownloads": 10707,
       "github": {
         "slug": "rahulv-official/inspira-ui-plugins",
         "url": "https://github.com/rahulv-official/inspira-ui-plugins"
       }
     },
     "@nuxt/ui": {
-      "latest": "4.13.2",
-      "released": "2026-12-10T13:44:48.129Z",
-      "weeklyDownloads": 1136204,
+      "latest": "4.13.3",
+      "released": "2026-12-16T13:23:30.309Z",
+      "weeklyDownloads": 1128573,
       "github": {
         "slug": "nuxt/ui",
         "url": "https://github.com/nuxt/ui"
@@ -58,7 +58,7 @@
     "@oruga-ui/oruga-next": {
       "latest": "0.14.7",
       "released": "2026-12-04T15:51:54.463Z",
-      "weeklyDownloads": 12685,
+      "weeklyDownloads": 12450,
       "github": {
         "slug": "oruga-ui/oruga",
         "url": "https://github.com/oruga-ui/oruga"
@@ -67,7 +67,7 @@
     "@ui-sdk/vue": {
       "latest": "0.1.0-beta.25",
       "released": "2026-12-10T10:24:02.24Z",
-      "weeklyDownloads": 52020,
+      "weeklyDownloads": 53234,
       "github": {
         "slug": "vercel-labs/ui",
         "url": "https://github.com/vercel-labs/ui"
@@ -76,16 +76,16 @@
     "@varlet/ui": {
       "latest": "3.20.12",
       "released": "2026-11-22T11:16:43.287Z",
-      "weeklyDownloads": 6795,
+      "weeklyDownloads": 6840,
       "github": {
         "slug": "varletjs/varlet",
         "url": "https://github.com/varletjs/varlet"
       }
     },
     "@vizejs/ui": {
-      "latest": "0.912.0",
-      "released": "2026-12-15T13:55:16.025Z",
-      "weeklyDownloads": 11151,
+      "latest": "0.915.0",
+      "released": "2026-12-16T11:09:43.749Z",
+      "weeklyDownloads": 10785,
       "github": {
         "slug": "ubugeeei-prod/vize",
         "url": "https://github.com/ubugeeei-prod/vize"
@@ -94,7 +94,7 @@
     "@vuetify/v0": {
       "latest": "1.5.0",
       "released": "2026-12-15T21:42:01.475Z",
-      "weeklyDownloads": 282406,
+      "weeklyDownloads": 281180,
       "github": {
         "slug": "vuetifyjs/0",
         "url": "https://github.com/vuetifyjs/0"
@@ -103,7 +103,7 @@
     "ai-elements-vue": {
       "latest": "1.5.2",
       "released": "2026-07-28T03:48:05.448Z",
-      "weeklyDownloads": 458,
+      "weeklyDownloads": 434,
       "github": {
         "slug": "vuepont/ai-elements-vue",
         "url": "https://github.com/vuepont/ai-elements-vue"
@@ -112,13 +112,13 @@
     "akaza-ui": {
       "latest": "0.0.11-alpha",
       "released": "2026-11-27T08:00:46.86Z",
-      "weeklyDownloads": 110,
+      "weeklyDownloads": 104,
       "github": null
     },
     "bootstrap-vue-next": {
       "latest": "1.5.0",
       "released": "2026-12-11T23:08:44.935Z",
-      "weeklyDownloads": 113292,
+      "weeklyDownloads": 111957,
       "github": {
         "slug": "bootstrap-vue-next/bootstrap-vue-next",
         "url": "https://github.com/bootstrap-vue-next/bootstrap-vue-next"
@@ -127,7 +127,7 @@
     "element-plus": {
       "latest": "2.14.9",
       "released": "2026-11-27T14:37:42.368Z",
-      "weeklyDownloads": 942791,
+      "weeklyDownloads": 945503,
       "github": {
         "slug": "element-plus/element-plus",
         "url": "https://github.com/element-plus/element-plus"
@@ -136,7 +136,7 @@
     "naive-ui": {
       "latest": "2.45.3",
       "released": "2026-08-27T20:02:50.366Z",
-      "weeklyDownloads": 262005,
+      "weeklyDownloads": 260268,
       "github": {
         "slug": "tusen-ai/naive-ui",
         "url": "https://github.com/tusen-ai/naive-ui"
@@ -145,7 +145,7 @@
     "primevue": {
       "latest": "5.0.6",
       "released": "2026-11-27T15:33:58.001Z",
-      "weeklyDownloads": 1131769,
+      "weeklyDownloads": 1141779,
       "github": {
         "slug": "primefaces/primevue-nextchapter",
         "url": "https://github.com/primefaces/primevue-nextchapter"
@@ -154,7 +154,7 @@
     "quasar": {
       "latest": "2.36.0",
       "released": "2026-11-26T11:49:44.068Z",
-      "weeklyDownloads": 628455,
+      "weeklyDownloads": 642605,
       "github": {
         "slug": "quasarframework/quasar",
         "url": "https://github.com/quasarframework/quasar"
@@ -163,7 +163,7 @@
     "reka-ui": {
       "latest": "2.12.0",
       "released": "2026-11-27T14:26:50.317Z",
-      "weeklyDownloads": 3717669,
+      "weeklyDownloads": 3722615,
       "github": {
         "slug": "unovue/reka-ui",
         "url": "https://github.com/unovue/reka-ui"
@@ -172,7 +172,7 @@
     "shadcn-vue": {
       "latest": "2.9.0",
       "released": "2026-10-28T09:18:43.747Z",
-      "weeklyDownloads": 152076,
+      "weeklyDownloads": 157916,
       "github": {
         "slug": "unovue/shadcn-vue",
         "url": "https://github.com/unovue/shadcn-vue"
@@ -181,7 +181,7 @@
     "tdesign-vue-next": {
       "latest": "1.21.1",
       "released": "2026-12-08T07:03:15.519Z",
-      "weeklyDownloads": 57449,
+      "weeklyDownloads": 58127,
       "github": {
         "slug": "Tencent/tdesign-vue-next",
         "url": "https://github.com/Tencent/tdesign-vue-next"
@@ -190,7 +190,7 @@
     "vant": {
       "latest": "4.10.2",
       "released": "2026-08-31T04:50:23.777Z",
-      "weeklyDownloads": 150008,
+      "weeklyDownloads": 143220,
       "github": {
         "slug": "vant-ui/vant",
         "url": "https://github.com/vant-ui/vant"
@@ -199,13 +199,13 @@
     "volt-vue": {
       "latest": "0.0.0-alpha.4",
       "released": "2025-03-26T15:50:40.29Z",
-      "weeklyDownloads": 93,
+      "weeklyDownloads": 90,
       "github": null
     },
     "vuetify": {
       "latest": "4.4.1",
       "released": "2026-12-15T23:23:45.192Z",
-      "weeklyDownloads": 1546261,
+      "weeklyDownloads": 1544809,
       "github": {
         "slug": "vuetifyjs/vuetify",
         "url": "https://github.com/vuetifyjs/vuetify"
