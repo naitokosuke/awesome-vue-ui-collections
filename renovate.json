@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>naitokosuke/renovate-config"]
+  "extends": ["github>naitokosuke/renovate-config", "github>naitokosuke/renovate-config:automergeNonMajor"],
+  "packageRules": [
+    {
+      "description": "Vize releases several times a day; same as minimumReleaseAgeExclude in pnpm-workspace.yaml",
+      "matchPackageNames": ["vize", "@vizejs/**", "oxlint-plugin-vize"],
+      "minimumReleaseAge": null
+    }
+  ]
 }
