@@ -19,11 +19,33 @@ allowBuilds:
   sharp: false
   workerd: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
-overrides:
-  vite@*: "catalog:"
-# Plugins' `vite` peer ranges don't cover the vite-plus-core version `vite` is overridden with.
-peerDependencyRules:
-  allowedVersions:
-    vite: "*"
+packageExtensions:
+  "@cloudflare/vite-plugin":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@nuxt/devtools-kit":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@tailwindcss/vite":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@vitejs/plugin-vue":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@vizejs/vite-plugin":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  "@void/vue":
+    peerDependenciesMeta:
+      vite:
+        optional: true
+  void:
+    peerDependenciesMeta:
+      vite:
+        optional: true
