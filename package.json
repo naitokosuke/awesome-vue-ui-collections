@@ -16,7 +16,7 @@
     "@nuxt/ui": "^4.13.3",
     "@oruga-ui/oruga-next": "^0.14.8",
     "@oruga-ui/theme-oruga": "^0.10.1",
-    "@primevue/icons": "^4.5.5",
+    "@primevue/icons": "^5.0.7",
     "@quasar/extras": "^2.1.0",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/vue": "0.1.0-beta.26",
